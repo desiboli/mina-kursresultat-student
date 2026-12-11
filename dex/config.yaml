@@ -1,0 +1,54 @@
+issuer: http://localhost:5556/dex
+
+storage:
+  type: sqlite3
+  config:
+    file: /var/dex/dex.db
+
+web:
+  http: 0.0.0.0:5556
+  allowedOrigins:
+    - http://localhost:5173
+
+oauth2:
+  responseTypes: [code]
+  grantTypes: [authorization_code]
+  skipApprovalScreen: true
+  pkce:
+    enforce: true
+    codeChallengeMethodsSupported: [S256]
+
+expiry:
+  idTokens: 30m
+
+staticClients:
+  - id: mina-kursresultat
+    name: Mina kursresultat
+    public: true
+    redirectURIs:
+      - http://localhost:5173/inloggning/klar
+
+enablePasswordDB: true
+
+# Kontona och lösenordet är skapade för den lokala övningen.
+staticPasswords:
+  - email: deltagare01@example.test
+    hash: '$2y$10$52lMWW7fVYmyx15kYkEn2e1GAEJtjb51F5Jzio97TWlqpkBEgh0bC'
+    username: Deltagare 01
+    userID: deltagare-01
+  - email: deltagare02@example.test
+    hash: '$2y$10$rYwVK8bF5boVMKjzFRdDMOG/QoLqJiWz7vMhBJ.JVxo0IklE1PNTG'
+    username: Deltagare 02
+    userID: deltagare-02
+  - email: deltagare03@example.test
+    hash: '$2y$10$f6Dcm1otJKr7yZR09XzJR.5YqqFjCSDxsyB8PWBA1nzEIzyLGvwE6'
+    username: Deltagare 03
+    userID: deltagare-03
+  - email: deltagare04@example.test
+    hash: '$2y$10$16DECipkOr3D7TZj21Uqa.173wWNYwM8viPsubDR/CQdVd1.xAHta'
+    username: Deltagare 04
+    userID: deltagare-04
+  - email: deltagare05@example.test
+    hash: '$2y$10$k.rwlVQONY/T8X7zsR/8/uowajtIR5sXAgTYvhvrg9a3zSd0BpKfu'
+    username: Deltagare 05
+    userID: deltagare-05

@@ -1,0 +1,49 @@
+services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:5173:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+        restart: true
+      dex:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+
+  api:
+    build: ./api
+    environment:
+      DEX_ISSUER: http://localhost:5556/dex
+      DEX_JWKS_URL: http://dex:5556/dex/keys
+      DEX_CLIENT_ID: mina-kursresultat
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+
+  dex:
+    build: ./dex
+    ports:
+      - "127.0.0.1:5556:5556"
+    volumes:
+      - dex-data:/var/dex
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:5556/dex/.well-known/openid-configuration"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+
+  frontend-checks:
+    build:
+      context: ./frontend
+      target: checks
+    profiles: [checks]
+
+volumes:
+  dex-data:
