@@ -1,0 +1,295 @@
+ Image mina-kursresultat-student-api-checks Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 630B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 515B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24-alpine
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 58B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 402B done
+#5 DONE 0.0s
+
+#6 [source 1/6] FROM docker.io/library/node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4
+#6 resolve docker.io/library/node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 done
+#6 DONE 0.0s
+
+#7 [source 3/6] COPY package.json package-lock.json ./
+#7 CACHED
+
+#8 [source 6/6] COPY src ./src
+#8 CACHED
+
+#9 [source 2/6] WORKDIR /app
+#9 CACHED
+
+#10 [source 5/6] COPY tsconfig.json ./
+#10 CACHED
+
+#11 [source 4/6] RUN npm ci
+#11 CACHED
+
+#12 [checks 1/1] COPY checks ./checks
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:3ac9a855545fefeb1f194ca5a39edec8323b29926a3c3367415b119169e02eca done
+#13 exporting config sha256:e0fdec985eb281f9a1263aeee10b4b1581c4222c9ea3bacbea3e2fb4c72f3b9f done
+#13 exporting attestation manifest sha256:a62771a53c5a575237c9dee690b3db330bc458f9b125440c5ccc445c9e3305dc done
+#13 exporting manifest list sha256:b7cb6a7ca2617ddff394b935b6e03e5cefe7896bcbb60431ccf8c41df4901ce5 done
+#13 naming to docker.io/library/mina-kursresultat-student-api-checks:latest
+#13 naming to docker.io/library/mina-kursresultat-student-api-checks:latest done
+#13 unpacking to docker.io/library/mina-kursresultat-student-api-checks:latest done
+#13 DONE 0.0s
+
+#14 resolving provenance for metadata file
+#14 DONE 0.0s
+ Image mina-kursresultat-student-api-checks Built 
+ Container mina-kursresultat-student-api-checks-run-1c0848b005e2 Creating 
+ Container mina-kursresultat-student-api-checks-run-1c0848b005e2 Created 
+
+> mina-kursresultat-api@1.0.0 build
+> tsc
+
+▶ F3: API-loggen innehåller aldrig studentens token
+  ▶ översikten med giltig token
+    ✖ loggen innehåller inte token (17.815125ms)
+    ✔ loggen visar GET, sökvägen och 200 (3.632375ms)
+  ✖ översikten med giltig token (21.876375ms)
+  ▶ eget resultat med giltig token
+    ✖ loggen innehåller inte token (2.353125ms)
+    ✔ loggen visar GET, sökvägen och 200 (1.283917ms)
+  ✖ eget resultat med giltig token (3.812667ms)
+  ▶ någon annans resultat med giltig token
+    ✖ loggen innehåller inte token (1.08625ms)
+    ✔ loggen visar GET, sökvägen och 404 (1.034417ms)
+  ✖ någon annans resultat med giltig token (2.303583ms)
+  ▶ resultat som inte finns med giltig token
+    ✖ loggen innehåller inte token (1.169ms)
+    ✔ loggen visar GET, sökvägen och 404 (1.092333ms)
+  ✖ resultat som inte finns med giltig token (2.4665ms)
+  ▶ token som har gått ut
+    ✖ loggen innehåller inte token (1.5225ms)
+    ✔ loggen visar GET, sökvägen och 401 (1.106125ms)
+  ✖ token som har gått ut (2.747166ms)
+  ▶ token utan federated_claims
+    ✖ loggen innehåller inte token (1.13825ms)
+    ✔ loggen visar GET, sökvägen och 401 (0.930291ms)
+  ✖ token utan federated_claims (2.173458ms)
+  ▶ token signerad med en annan nyckel
+    ✖ loggen innehåller inte token (1.314084ms)
+    ✔ loggen visar GET, sökvägen och 401 (1.159375ms)
+  ✖ token signerad med en annan nyckel (2.637375ms)
+  ▶ värde som inte är en JWT
+    ✖ loggen innehåller inte token (0.563458ms)
+    ✔ loggen visar GET, sökvägen och 401 (0.106209ms)
+  ✖ värde som inte är en JWT (0.717375ms)
+  ▶ anrop utan Authorization-huvud
+    ✔ loggen visar GET, sökvägen och 401 (0.098917ms)
+  ✔ anrop utan Authorization-huvud (0.139792ms)
+✖ F3: API-loggen innehåller aldrig studentens token (104.923125ms)
+ℹ tests 17
+ℹ suites 10
+ℹ pass 9
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 188.003126
+
+✖ failing tests:
+
+test at checks/logging.test.js:83:9
+✖ loggen innehåller inte token (17.815125ms)
+  AssertionError [ERR_ASSERTION]: token eller delar av den ska inte finnas i loggen
+  + actual - expected
+  
+  + [
+  +   '{"method":"GET","path":"/api/results","status":200,"authorization":"Bearer [TOKEN]"}'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///app/checks/logging.test.js:86:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1935:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1935:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ '{"method":"GET","path":"/api/results","status":200,"authorization":"Bearer [TOKEN]"}' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at checks/logging.test.js:83:9
+✖ loggen innehåller inte token (2.353125ms)
+  AssertionError [ERR_ASSERTION]: token eller delar av den ska inte finnas i loggen
+  + actual - expected
+  
+  + [
+  +   '{"method":"GET","path":"/api/results/resultat-01","status":200,"authorization":"Bearer [TOKEN]"}'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///app/checks/logging.test.js:86:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1935:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ '{"method":"GET","path":"/api/results/resultat-01","status":200,"authorization":"Bearer [TOKEN]"}' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at checks/logging.test.js:83:9
+✖ loggen innehåller inte token (1.08625ms)
+  AssertionError [ERR_ASSERTION]: token eller delar av den ska inte finnas i loggen
+  + actual - expected
+  
+  + [
+  +   '{"method":"GET","path":"/api/results/resultat-02","status":404,"authorization":"Bearer [TOKEN]"}'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///app/checks/logging.test.js:86:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1935:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ '{"method":"GET","path":"/api/results/resultat-02","status":404,"authorization":"Bearer [TOKEN]"}' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at checks/logging.test.js:83:9
+✖ loggen innehåller inte token (1.169ms)
+  AssertionError [ERR_ASSERTION]: token eller delar av den ska inte finnas i loggen
+  + actual - expected
+  
+  + [
+  +   '{"method":"GET","path":"/api/results/resultat-99","status":404,"authorization":"Bearer [TOKEN]"}'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///app/checks/logging.test.js:86:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1935:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ '{"method":"GET","path":"/api/results/resultat-99","status":404,"authorization":"Bearer [TOKEN]"}' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at checks/logging.test.js:83:9
+✖ loggen innehåller inte token (1.5225ms)
+  AssertionError [ERR_ASSERTION]: token eller delar av den ska inte finnas i loggen
+  + actual - expected
+  
+  + [
+  +   '{"method":"GET","path":"/api/results","status":401,"authorization":"Bearer [TOKEN]"}'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///app/checks/logging.test.js:86:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1935:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ '{"method":"GET","path":"/api/results","status":401,"authorization":"Bearer [TOKEN]"}' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at checks/logging.test.js:83:9
+✖ loggen innehåller inte token (1.13825ms)
+  AssertionError [ERR_ASSERTION]: token eller delar av den ska inte finnas i loggen
+  + actual - expected
+  
+  + [
+  +   '{"method":"GET","path":"/api/results","status":401,"authorization":"Bearer [TOKEN]"}'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///app/checks/logging.test.js:86:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1935:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ '{"method":"GET","path":"/api/results","status":401,"authorization":"Bearer [TOKEN]"}' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at checks/logging.test.js:83:9
+✖ loggen innehåller inte token (1.314084ms)
+  AssertionError [ERR_ASSERTION]: token eller delar av den ska inte finnas i loggen
+  + actual - expected
+  
+  + [
+  +   '{"method":"GET","path":"/api/results","status":401,"authorization":"Bearer [TOKEN]"}'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///app/checks/logging.test.js:86:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1935:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ '{"method":"GET","path":"/api/results","status":401,"authorization":"Bearer [TOKEN]"}' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at checks/logging.test.js:83:9
+✖ loggen innehåller inte token (0.563458ms)
+  AssertionError [ERR_ASSERTION]: token eller delar av den ska inte finnas i loggen
+  + actual - expected
+  
+  + [
+  +   '{"method":"GET","path":"/api/results/resultat-01","status":401,"authorization":"Bearer [TOKEN]"}'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///app/checks/logging.test.js:86:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1935:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ '{"method":"GET","path":"/api/results/resultat-01","status":401,"authorization":"Bearer [TOKEN]"}' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

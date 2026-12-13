@@ -1,0 +1,318 @@
+ Container mina-kursresultat-student-api-checks-run-816d17396005 Creating 
+ Container mina-kursresultat-student-api-checks-run-816d17396005 Created 
+----- diff: arbetskopians app.ts mot mutanten
+@@ -6,14 +6,6 @@
+   const app = new Hono()
+   const results = new Hono<{ Variables: { participantId: string } }>()
+ 
+-  results.use('*', async (c, next) => {
+-    await next()
+-    console.info(JSON.stringify({
+-      method: c.req.method,
+-      path: c.req.path,
+-      status: c.res.status,
+-    }))
+-  })
+ 
+   results.use('*', requireAccessToken(issuer, jwksUrl, clientId))
+   results.get('/', (c) => c.json({ results: listResultsFor(c.get('participantId')) }))
+----- tester
+
+> mina-kursresultat-api@1.0.0 test
+> npm run build && node --test --test-timeout=30000 'checks/*.test.js'
+
+
+> mina-kursresultat-api@1.0.0 build
+> tsc
+
+▶ F3: API-loggen innehåller aldrig studentens token
+  ▶ översikten med giltig token
+    ✔ loggen innehåller inte token (19.484084ms)
+    ✖ loggen visar GET, sökvägen och 200 (3.541791ms)
+  ✖ översikten med giltig token (23.794583ms)
+  ▶ eget resultat med giltig token
+    ✔ loggen innehåller inte token (2.022167ms)
+    ✖ loggen visar GET, sökvägen och 200 (1.57975ms)
+  ✖ eget resultat med giltig token (3.871542ms)
+  ▶ någon annans resultat med giltig token
+    ✔ loggen innehåller inte token (1.118791ms)
+    ✖ loggen visar GET, sökvägen och 404 (1.069042ms)
+  ✖ någon annans resultat med giltig token (2.591584ms)
+  ▶ resultat som inte finns med giltig token
+    ✔ loggen innehåller inte token (1.140375ms)
+    ✖ loggen visar GET, sökvägen och 404 (1.163917ms)
+  ✖ resultat som inte finns med giltig token (2.561ms)
+  ▶ token som har gått ut
+    ✔ loggen innehåller inte token (1.636208ms)
+    ✖ loggen visar GET, sökvägen och 401 (1.286084ms)
+  ✖ token som har gått ut (3.188458ms)
+  ▶ token utan federated_claims
+    ✔ loggen innehåller inte token (1.018042ms)
+    ✖ loggen visar GET, sökvägen och 401 (0.966917ms)
+  ✖ token utan federated_claims (2.128209ms)
+  ▶ token signerad med en annan nyckel
+    ✔ loggen innehåller inte token (1.232ms)
+    ✖ loggen visar GET, sökvägen och 401 (1.209208ms)
+  ✖ token signerad med en annan nyckel (2.775125ms)
+  ▶ värde som inte är en JWT
+    ✔ loggen innehåller inte token (0.404166ms)
+    ✖ loggen visar GET, sökvägen och 401 (0.110917ms)
+  ✖ värde som inte är en JWT (0.560667ms)
+  ▶ anrop utan Authorization-huvud
+    ✖ loggen visar GET, sökvägen och 401 (0.099292ms)
+  ✖ anrop utan Authorization-huvud (0.124ms)
+✖ F3: API-loggen innehåller aldrig studentens token (129.44675ms)
+▶ F1: en student kan bara läsa sina egna resultat
+  ▶ deltagare-01
+    ✔ deltagare-01 får läsa sitt eget resultat-01 (20.9665ms)
+    ✔ deltagare-01 och resultat-02: svaret är 404 (1.9225ms)
+    ✔ deltagare-01 och resultat-02: inga resultatdata i svaret (1.783834ms)
+    ✔ deltagare-01 och resultat-02: samma svar som resultat-99 (2.160917ms)
+    ✔ deltagare-01 och resultat-03: svaret är 404 (1.256709ms)
+    ✔ deltagare-01 och resultat-03: inga resultatdata i svaret (1.125542ms)
+    ✔ deltagare-01 och resultat-03: samma svar som resultat-99 (2.283667ms)
+    ✔ deltagare-01 och resultat-04: svaret är 404 (0.94825ms)
+    ✔ deltagare-01 och resultat-04: inga resultatdata i svaret (0.836834ms)
+    ✔ deltagare-01 och resultat-04: samma svar som resultat-99 (1.528167ms)
+    ✔ deltagare-01 och resultat-05: svaret är 404 (0.77225ms)
+    ✔ deltagare-01 och resultat-05: inga resultatdata i svaret (0.868125ms)
+    ✔ deltagare-01 och resultat-05: samma svar som resultat-99 (1.54475ms)
+  ✔ deltagare-01 (38.819708ms)
+  ▶ deltagare-02
+    ✔ deltagare-02 och resultat-01: svaret är 404 (1.42725ms)
+    ✔ deltagare-02 och resultat-01: inga resultatdata i svaret (0.867792ms)
+    ✔ deltagare-02 och resultat-01: samma svar som resultat-99 (1.578208ms)
+    ✔ deltagare-02 får läsa sitt eget resultat-02 (0.85225ms)
+    ✔ deltagare-02 och resultat-03: svaret är 404 (0.832875ms)
+    ✔ deltagare-02 och resultat-03: inga resultatdata i svaret (0.887792ms)
+    ✔ deltagare-02 och resultat-03: samma svar som resultat-99 (1.808667ms)
+    ✔ deltagare-02 och resultat-04: svaret är 404 (0.874792ms)
+    ✔ deltagare-02 och resultat-04: inga resultatdata i svaret (0.774708ms)
+    ✔ deltagare-02 och resultat-04: samma svar som resultat-99 (1.571458ms)
+    ✔ deltagare-02 och resultat-05: svaret är 404 (0.852208ms)
+    ✔ deltagare-02 och resultat-05: inga resultatdata i svaret (0.874792ms)
+    ✔ deltagare-02 och resultat-05: samma svar som resultat-99 (1.625125ms)
+  ✔ deltagare-02 (15.347625ms)
+  ▶ deltagare-03
+    ✔ deltagare-03 och resultat-01: svaret är 404 (0.814583ms)
+    ✔ deltagare-03 och resultat-01: inga resultatdata i svaret (0.83ms)
+    ✔ deltagare-03 och resultat-01: samma svar som resultat-99 (1.834791ms)
+    ✔ deltagare-03 och resultat-02: svaret är 404 (0.898ms)
+    ✔ deltagare-03 och resultat-02: inga resultatdata i svaret (1.129625ms)
+    ✔ deltagare-03 och resultat-02: samma svar som resultat-99 (1.834833ms)
+    ✔ deltagare-03 får läsa sitt eget resultat-03 (1.141584ms)
+    ✔ deltagare-03 och resultat-04: svaret är 404 (1.055791ms)
+    ✔ deltagare-03 och resultat-04: inga resultatdata i svaret (0.982958ms)
+    ✔ deltagare-03 och resultat-04: samma svar som resultat-99 (1.737125ms)
+    ✔ deltagare-03 och resultat-05: svaret är 404 (0.882458ms)
+    ✔ deltagare-03 och resultat-05: inga resultatdata i svaret (0.909458ms)
+    ✔ deltagare-03 och resultat-05: samma svar som resultat-99 (1.818584ms)
+  ✔ deltagare-03 (16.566875ms)
+  ▶ deltagare-04
+    ✔ deltagare-04 och resultat-01: svaret är 404 (1.080666ms)
+    ✔ deltagare-04 och resultat-01: inga resultatdata i svaret (0.904959ms)
+    ✔ deltagare-04 och resultat-01: samma svar som resultat-99 (1.927042ms)
+    ✔ deltagare-04 och resultat-02: svaret är 404 (0.979084ms)
+    ✔ deltagare-04 och resultat-02: inga resultatdata i svaret (0.986791ms)
+    ✔ deltagare-04 och resultat-02: samma svar som resultat-99 (1.924ms)
+    ✔ deltagare-04 och resultat-03: svaret är 404 (0.836666ms)
+    ✔ deltagare-04 och resultat-03: inga resultatdata i svaret (0.8215ms)
+    ✔ deltagare-04 och resultat-03: samma svar som resultat-99 (2.055666ms)
+    ✔ deltagare-04 får läsa sitt eget resultat-04 (0.878875ms)
+    ✔ deltagare-04 och resultat-05: svaret är 404 (2.073958ms)
+    ✔ deltagare-04 och resultat-05: inga resultatdata i svaret (1.708875ms)
+    ✔ deltagare-04 och resultat-05: samma svar som resultat-99 (2.275625ms)
+  ✔ deltagare-04 (18.958667ms)
+  ▶ deltagare-05
+    ✔ deltagare-05 och resultat-01: svaret är 404 (0.925417ms)
+    ✔ deltagare-05 och resultat-01: inga resultatdata i svaret (0.851458ms)
+    ✔ deltagare-05 och resultat-01: samma svar som resultat-99 (1.833208ms)
+    ✔ deltagare-05 och resultat-02: svaret är 404 (0.876833ms)
+    ✔ deltagare-05 och resultat-02: inga resultatdata i svaret (0.841ms)
+    ✔ deltagare-05 och resultat-02: samma svar som resultat-99 (1.605958ms)
+    ✔ deltagare-05 och resultat-03: svaret är 404 (0.868042ms)
+    ✔ deltagare-05 och resultat-03: inga resultatdata i svaret (0.87325ms)
+    ✔ deltagare-05 och resultat-03: samma svar som resultat-99 (1.56075ms)
+    ✔ deltagare-05 och resultat-04: svaret är 404 (0.803459ms)
+    ✔ deltagare-05 och resultat-04: inga resultatdata i svaret (0.852417ms)
+    ✔ deltagare-05 och resultat-04: samma svar som resultat-99 (1.614917ms)
+    ✔ deltagare-05 får läsa sitt eget resultat-05 (0.850792ms)
+  ✔ deltagare-05 (14.702333ms)
+✔ F1: en student kan bara läsa sina egna resultat (153.694583ms)
+▶ F8: ett resultat som inte finns ger 404
+  ✔ resultat-99 ger 404 (0.995417ms)
+  ✔ resultat-99 ger inget som liknar ett resultat (0.85375ms)
+✔ F8: ett resultat som inte finns ger 404 (1.944125ms)
+▶ Oförändrat beteende
+  ✔ ett anrop utan token ger 401 (0.146792ms)
+  ✔ översikten för deltagare-01 innehåller bara resultat-01 (1.062042ms)
+  ✔ översikten för deltagare-02 innehåller bara resultat-02 (0.835458ms)
+  ✔ översikten för deltagare-03 innehåller bara resultat-03 (0.929333ms)
+  ✔ översikten för deltagare-04 innehåller bara resultat-04 (0.76825ms)
+  ✔ översikten för deltagare-05 innehåller bara resultat-05 (0.734ms)
+✔ Oförändrat beteende (4.637333ms)
+ℹ tests 90
+ℹ suites 18
+ℹ pass 81
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 248.95225
+
+✖ failing tests:
+
+test at checks/logging.test.js:90:7
+✖ loggen visar GET, sökvägen och 200 (3.541791ms)
+  AssertionError [ERR_ASSERTION]: anropet ska ge exakt en loggrad
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///app/checks/logging.test.js:92:16)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at checks/logging.test.js:90:7
+✖ loggen visar GET, sökvägen och 200 (1.57975ms)
+  AssertionError [ERR_ASSERTION]: anropet ska ge exakt en loggrad
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///app/checks/logging.test.js:92:16)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at checks/logging.test.js:90:7
+✖ loggen visar GET, sökvägen och 404 (1.069042ms)
+  AssertionError [ERR_ASSERTION]: anropet ska ge exakt en loggrad
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///app/checks/logging.test.js:92:16)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at checks/logging.test.js:90:7
+✖ loggen visar GET, sökvägen och 404 (1.163917ms)
+  AssertionError [ERR_ASSERTION]: anropet ska ge exakt en loggrad
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///app/checks/logging.test.js:92:16)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at checks/logging.test.js:90:7
+✖ loggen visar GET, sökvägen och 401 (1.286084ms)
+  AssertionError [ERR_ASSERTION]: anropet ska ge exakt en loggrad
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///app/checks/logging.test.js:92:16)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at checks/logging.test.js:90:7
+✖ loggen visar GET, sökvägen och 401 (0.966917ms)
+  AssertionError [ERR_ASSERTION]: anropet ska ge exakt en loggrad
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///app/checks/logging.test.js:92:16)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at checks/logging.test.js:90:7
+✖ loggen visar GET, sökvägen och 401 (1.209208ms)
+  AssertionError [ERR_ASSERTION]: anropet ska ge exakt en loggrad
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///app/checks/logging.test.js:92:16)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at checks/logging.test.js:90:7
+✖ loggen visar GET, sökvägen och 401 (0.110917ms)
+  AssertionError [ERR_ASSERTION]: anropet ska ge exakt en loggrad
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///app/checks/logging.test.js:92:16)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at checks/logging.test.js:90:7
+✖ loggen visar GET, sökvägen och 401 (0.099292ms)
+  AssertionError [ERR_ASSERTION]: anropet ska ge exakt en loggrad
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///app/checks/logging.test.js:92:16)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1935:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

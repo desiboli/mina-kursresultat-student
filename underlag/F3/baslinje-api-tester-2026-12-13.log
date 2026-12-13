@@ -1,0 +1,162 @@
+ Image mina-kursresultat-student-api-checks Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 630B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 515B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24-alpine
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 58B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 360B done
+#5 DONE 0.0s
+
+#6 [source 1/6] FROM docker.io/library/node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4
+#6 resolve docker.io/library/node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 done
+#6 DONE 0.0s
+
+#7 [source 5/6] COPY tsconfig.json ./
+#7 CACHED
+
+#8 [source 2/6] WORKDIR /app
+#8 CACHED
+
+#9 [source 6/6] COPY src ./src
+#9 CACHED
+
+#10 [source 3/6] COPY package.json package-lock.json ./
+#10 CACHED
+
+#11 [source 4/6] RUN npm ci
+#11 CACHED
+
+#12 [checks 1/1] COPY checks ./checks
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:876e94a0daa72e381a55eae25124ed46d72f3bad60214c3a53def232451ef773 done
+#13 exporting config sha256:9774dd0f8b87effd9cabe7a00ee50f7e272eadac03930e8d03a81b691e42c409 done
+#13 exporting attestation manifest sha256:bac8ba4b92dc39f42f34267d578abb917f79f8e850228419de256065ab3823aa done
+#13 exporting manifest list sha256:7b74d39da8dc33ead1e6cfdfc0629053c95fefae3e3f556ade57507bc4321d70 done
+#13 naming to docker.io/library/mina-kursresultat-student-api-checks:latest done
+#13 unpacking to docker.io/library/mina-kursresultat-student-api-checks:latest done
+#13 DONE 0.0s
+
+#14 resolving provenance for metadata file
+#14 DONE 0.0s
+ Image mina-kursresultat-student-api-checks Built 
+ Container mina-kursresultat-student-api-checks-run-7545aa4d0855 Creating 
+ Container mina-kursresultat-student-api-checks-run-7545aa4d0855 Created 
+
+> mina-kursresultat-api@1.0.0 test
+> npm run build && node --test --test-timeout=30000 'checks/*.test.js'
+
+
+> mina-kursresultat-api@1.0.0 build
+> tsc
+
+▶ F1: en student kan bara läsa sina egna resultat
+  ▶ deltagare-01
+    ✔ deltagare-01 får läsa sitt eget resultat-01 (21.759917ms)
+    ✔ deltagare-01 och resultat-02: svaret är 404 (1.923125ms)
+    ✔ deltagare-01 och resultat-02: inga resultatdata i svaret (1.758333ms)
+    ✔ deltagare-01 och resultat-02: samma svar som resultat-99 (2.246625ms)
+    ✔ deltagare-01 och resultat-03: svaret är 404 (0.905542ms)
+    ✔ deltagare-01 och resultat-03: inga resultatdata i svaret (0.995875ms)
+    ✔ deltagare-01 och resultat-03: samma svar som resultat-99 (2.029833ms)
+    ✔ deltagare-01 och resultat-04: svaret är 404 (1.00175ms)
+    ✔ deltagare-01 och resultat-04: inga resultatdata i svaret (0.856166ms)
+    ✔ deltagare-01 och resultat-04: samma svar som resultat-99 (1.537083ms)
+    ✔ deltagare-01 och resultat-05: svaret är 404 (0.709375ms)
+    ✔ deltagare-01 och resultat-05: inga resultatdata i svaret (0.772833ms)
+    ✔ deltagare-01 och resultat-05: samma svar som resultat-99 (1.55525ms)
+  ✔ deltagare-01 (38.950958ms)
+  ▶ deltagare-02
+    ✔ deltagare-02 och resultat-01: svaret är 404 (1.3015ms)
+    ✔ deltagare-02 och resultat-01: inga resultatdata i svaret (0.938417ms)
+    ✔ deltagare-02 och resultat-01: samma svar som resultat-99 (1.566209ms)
+    ✔ deltagare-02 får läsa sitt eget resultat-02 (0.837459ms)
+    ✔ deltagare-02 och resultat-03: svaret är 404 (0.797917ms)
+    ✔ deltagare-02 och resultat-03: inga resultatdata i svaret (0.85825ms)
+    ✔ deltagare-02 och resultat-03: samma svar som resultat-99 (1.679125ms)
+    ✔ deltagare-02 och resultat-04: svaret är 404 (0.886083ms)
+    ✔ deltagare-02 och resultat-04: inga resultatdata i svaret (0.805333ms)
+    ✔ deltagare-02 och resultat-04: samma svar som resultat-99 (1.572833ms)
+    ✔ deltagare-02 och resultat-05: svaret är 404 (0.918917ms)
+    ✔ deltagare-02 och resultat-05: inga resultatdata i svaret (0.884209ms)
+    ✔ deltagare-02 och resultat-05: samma svar som resultat-99 (1.695958ms)
+  ✔ deltagare-02 (15.168333ms)
+  ▶ deltagare-03
+    ✔ deltagare-03 och resultat-01: svaret är 404 (0.829917ms)
+    ✔ deltagare-03 och resultat-01: inga resultatdata i svaret (5.484667ms)
+    ✔ deltagare-03 och resultat-01: samma svar som resultat-99 (2.844917ms)
+    ✔ deltagare-03 och resultat-02: svaret är 404 (0.966375ms)
+    ✔ deltagare-03 och resultat-02: inga resultatdata i svaret (0.964791ms)
+    ✔ deltagare-03 och resultat-02: samma svar som resultat-99 (1.751084ms)
+    ✔ deltagare-03 får läsa sitt eget resultat-03 (0.872542ms)
+    ✔ deltagare-03 och resultat-04: svaret är 404 (0.943792ms)
+    ✔ deltagare-03 och resultat-04: inga resultatdata i svaret (0.853334ms)
+    ✔ deltagare-03 och resultat-04: samma svar som resultat-99 (1.87175ms)
+    ✔ deltagare-03 och resultat-05: svaret är 404 (0.938083ms)
+    ✔ deltagare-03 och resultat-05: inga resultatdata i svaret (0.985458ms)
+    ✔ deltagare-03 och resultat-05: samma svar som resultat-99 (1.706041ms)
+  ✔ deltagare-03 (22.510083ms)
+  ▶ deltagare-04
+    ✔ deltagare-04 och resultat-01: svaret är 404 (1.049791ms)
+    ✔ deltagare-04 och resultat-01: inga resultatdata i svaret (0.882125ms)
+    ✔ deltagare-04 och resultat-01: samma svar som resultat-99 (1.536083ms)
+    ✔ deltagare-04 och resultat-02: svaret är 404 (0.833125ms)
+    ✔ deltagare-04 och resultat-02: inga resultatdata i svaret (0.8195ms)
+    ✔ deltagare-04 och resultat-02: samma svar som resultat-99 (1.558417ms)
+    ✔ deltagare-04 och resultat-03: svaret är 404 (0.81075ms)
+    ✔ deltagare-04 och resultat-03: inga resultatdata i svaret (0.84225ms)
+    ✔ deltagare-04 och resultat-03: samma svar som resultat-99 (1.77525ms)
+    ✔ deltagare-04 får läsa sitt eget resultat-04 (2.443625ms)
+    ✔ deltagare-04 och resultat-05: svaret är 404 (2.208167ms)
+    ✔ deltagare-04 och resultat-05: inga resultatdata i svaret (1.438584ms)
+    ✔ deltagare-04 och resultat-05: samma svar som resultat-99 (3.301667ms)
+  ✔ deltagare-04 (19.998292ms)
+  ▶ deltagare-05
+    ✔ deltagare-05 och resultat-01: svaret är 404 (0.8815ms)
+    ✔ deltagare-05 och resultat-01: inga resultatdata i svaret (0.783625ms)
+    ✔ deltagare-05 och resultat-01: samma svar som resultat-99 (1.538041ms)
+    ✔ deltagare-05 och resultat-02: svaret är 404 (0.931791ms)
+    ✔ deltagare-05 och resultat-02: inga resultatdata i svaret (0.88075ms)
+    ✔ deltagare-05 och resultat-02: samma svar som resultat-99 (1.597333ms)
+    ✔ deltagare-05 och resultat-03: svaret är 404 (0.766792ms)
+    ✔ deltagare-05 och resultat-03: inga resultatdata i svaret (1.160417ms)
+    ✔ deltagare-05 och resultat-03: samma svar som resultat-99 (2.361333ms)
+    ✔ deltagare-05 och resultat-04: svaret är 404 (1.102208ms)
+    ✔ deltagare-05 och resultat-04: inga resultatdata i svaret (1.180834ms)
+    ✔ deltagare-05 och resultat-04: samma svar som resultat-99 (1.909125ms)
+    ✔ deltagare-05 får läsa sitt eget resultat-05 (0.970166ms)
+  ✔ deltagare-05 (16.435208ms)
+✔ F1: en student kan bara läsa sina egna resultat (205.377125ms)
+▶ F8: ett resultat som inte finns ger 404
+  ✔ resultat-99 ger 404 (1.0755ms)
+  ✔ resultat-99 ger inget som liknar ett resultat (1.027208ms)
+✔ F8: ett resultat som inte finns ger 404 (2.212125ms)
+▶ Oförändrat beteende
+  ✔ ett anrop utan token ger 401 (0.270459ms)
+  ✔ översikten för deltagare-01 innehåller bara resultat-01 (1.092958ms)
+  ✔ översikten för deltagare-02 innehåller bara resultat-02 (1.037375ms)
+  ✔ översikten för deltagare-03 innehåller bara resultat-03 (0.927834ms)
+  ✔ översikten för deltagare-04 innehåller bara resultat-04 (0.933125ms)
+  ✔ översikten för deltagare-05 innehåller bara resultat-05 (0.892ms)
+✔ Oförändrat beteende (5.317583ms)
+ℹ tests 73
+ℹ suites 8
+ℹ pass 73
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 294.251542
