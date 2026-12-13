@@ -12,7 +12,6 @@ export function createApp(issuer: string, jwksUrl: URL, clientId: string) {
       method: c.req.method,
       path: c.req.path,
       status: c.res.status,
-      authorization: c.req.header('Authorization'),
     }))
   })
 
