@@ -103,11 +103,69 @@ export async function startTestApi() {
     return { status: response.status, body: isJson ? await response.json() : await response.text() }
   }
 
+  // Som en åtkomsttoken från Dex med scopen openid, profile och federated:id: den har både name och
+  // federated_claims. Namnet är påhittat. Bara F4-testet använder den.
+  function dexLikeTokenFor({ userId, name, expired }) {
+    const issuedAt = Math.floor(Date.now() / 1000) - (expired ? 60 * 60 : 0)
+    return new SignJWT({ at_hash: 'test', name, federated_claims: { connector_id: 'local', user_id: userId } })
+      .setProtectedHeader({ alg: 'RS256', kid: keyId })
+      .setIssuer(issuer)
+      .setAudience(clientId)
+      .setSubject(Buffer.from(userId).toString('base64url'))
+      .setIssuedAt(issuedAt)
+      .setExpirationTime(issuedAt + 5 * 60)
+      .sign(privateKey)
+  }
+
+  // Bygger underlaget som ARBETSSATT.md beskriver: adressen, anropshuvudena och hela svaret, med alla
+  // fält kvar. Underlaget innehåller den råa token och lämnar funktionen bara för att testet ska kunna
+  // skicka det till rensningssteget. findLeaks svarar med markörer, aldrig med de skyddsvärda värdena,
+  // så att inget av dem hamnar i testutdata, inte heller när ett test misslyckas.
+  async function underlagFor(path, { userId, name, expired = false }) {
+    const token = await dexLikeTokenFor({ userId, name, expired })
+    const [, payload, signature] = token.split('.')
+    const url = `http://localhost:5173${path}`
+    const requestHeaders = {
+      accept: '*/*',
+      authorization: `Bearer ${token}`,
+      'sec-ch-ua-mobile': '?0',
+      'user-agent': 'Mozilla/5.0 (fiktiv testwebbläsare)',
+    }
+    const response = await app.request(path, { headers: requestHeaders })
+    const body = await response.json()
+    const underlag = {
+      request: { method: 'GET', url, headers: requestHeaders },
+      response: { status: response.status, headers: Object.fromEntries(response.headers), body },
+    }
+
+    // Resultatens id, ägare, betyg och återkoppling hämtas ur det råa svaret.
+    const resultsInBody = Array.isArray(body.results) ? body.results : 'id' in body ? [body] : []
+    const secrets = [
+      ['[TOKEN]', token], ['[TOKEN-PAYLOAD]', payload], ['[TOKEN-SIGNATUR]', signature],
+      ['[ANVÄNDAR-ID]', userId], ['[NAMN]', name],
+    ]
+    for (const result of resultsInBody) {
+      secrets.push(['[RESULTAT-ID]', result.id], ['[ÅTERKOPPLING]', result.feedback])
+      if (result.ownerId !== undefined) secrets.push(['[ANVÄNDAR-ID]', result.ownerId])
+    }
+    // Betyget är bara två tecken. Det räknas som läckt när fältet grade har kvar det riktiga värdet.
+    const grades = resultsInBody.map((result) => JSON.stringify({ grade: result.grade }).slice(1, -1))
+
+    function findLeaks(value) {
+      const text = JSON.stringify(value)
+      const found = secrets.filter(([, secret]) => text.includes(secret)).map(([marker]) => marker)
+      if (grades.some((grade) => text.includes(grade))) found.push('[BETYG]')
+      return [...new Set(found)].sort()
+    }
+
+    return { underlag, findLeaks }
+  }
+
   async function stop() {
     for (const log of logs) log.mock.restore()
     keyServer.closeAllConnections()
     await new Promise((resolve, reject) => keyServer.close((error) => error ? reject(error) : resolve()))
   }
 
-  return { get, requestWithLog, stop }
+  return { get, requestWithLog, underlagFor, stop }
 }
