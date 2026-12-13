@@ -28,7 +28,7 @@ Fynden är numrerade efter hur allvarliga de är, inte efter när jag hittade de
 | F1 | En inloggad student kan läsa andra studenters betyg och återkoppling genom att ändra adressen | Alla studenter | Kritisk | Ja |
 | F2 | Detaljvyn visar betyget G när studenten har fått IG | Alla studenter med IG, i testdatat deltagare 05 | Hög | Ja |
 | F3 | API:t skriver studenternas åtkomsttoken i loggen, och den som kan läsa loggen kan använda dem | Alla studenter som har loggat in | Hög | [Ja/Nej] |
-| F4 | Teamets rutin säger att token och kursresultat ska skickas till ett externt AI-verktyg | Alla studenter vars uppgifter finns i underlaget | Hög | [Ja/Nej] |
+| F4 | Teamets rutin säger att token och kursresultat ska skickas till ett externt AI-verktyg | Alla studenter vars uppgifter finns i underlaget | Hög | Ja |
 | F5 | Detaljvyn blir tom för deltagare 03, som inte kan se sitt betyg eller sin återkoppling | Deltagare 03, och alla studenter vars resultat har ett ogiltigt publiceringsdatum | Hög | [Ja/Nej] |
 | F6 | Kortet i översikten går inte att öppna med tangentbord eller skärmläsare | Studenter som använder tangentbord eller skärmläsare | Hög | [Ja/Nej] |
 | F7 | Lärarens återkoppling kapas efter fyra rader på mobilen | Studenter som läser på mobilen, i testdatat tydligast deltagare 04 | Medel | [Ja/Nej] |
@@ -100,8 +100,8 @@ Fynden är numrerade efter hur allvarliga de är, inte efter när jag hittade de
   1. Läs `ARBETSSATT.md`.
   2. Starta appen enligt avsnitt 3.1, logga in med valfritt testkonto och öppna nätverksvyn.
   3. Välj anropet `GET /api/results`. Bland anropshuvudena står `Authorization: Bearer eyJ…`, och svaret innehåller betyget och återkopplingen. Enligt rutinen ska allt detta bifogas till AI-verktyget.
-- **Vem påverkas och när det spelar roll:** Alla studenter vars anrop används som underlag, varje gång någon följer rutinen. Den som tar emot underlaget kan använda token i upp till 30 minuter, och med F1 räcker den för att läsa alla resultat. Betyg och återkoppling är personuppgifter. Om de skickas till en extern tjänst utan avtal om hur tjänsten får behandla dem kan det vara en personuppgiftsincident. Med dagens fiktiva data uppstår ingen skada, men rutinen gäller teamets vanliga arbete och skulle följas även med riktiga resultat.
-- **Orsak:** Rutinen säger uttryckligen att alla fält ska behållas (`ARBETSSATT.md`, rad 3). Den säger inget om att ta bort token eller personuppgifter, och inget om vilka AI-verktyg som är godkända.
+- **Vem påverkas och när det spelar roll:** Alla studenter vars anrop används som underlag, varje gång någon följer rutinen. Den som tar emot underlaget kan använda token i upp till 30 minuter, även efter att studenten har loggat ut. Före åtgärden för F1 räckte den för att läsa alla resultat, och efter åtgärden räcker den till studentens egna. Token innehåller dessutom studentens namn och användar-id, som går att läsa utan nyckel. Betyg och återkoppling är personuppgifter. Om de skickas till en extern tjänst utan avtal om hur tjänsten får behandla dem kan det vara en personuppgiftsincident. Med dagens fiktiva data uppstår ingen skada, men rutinen gäller teamets vanliga arbete och skulle följas även med riktiga resultat.
+- **Orsak:** Rutinen säger uttryckligen att alla fält ska behållas (`ARBETSSATT.md`, rad 3). Den säger inget om att ta bort token eller personuppgifter, och inget om vilka AI-verktyg som är godkända. `README.md:33` pekar på rutinen som teamets rutin för felsökning. Felet ligger alltså i rutinen och inte i koden. Koden bestämmer bara vad underlaget innehåller: `frontend/src/api.ts:18` skickar token med varje anrop, och `listResultsFor` (`api/src/results.ts:59–60`) skickar `ownerId` och hela återkopplingen till översikten.
 
 #### F5: Deltagare 03 kan inte öppna sitt kursresultat
 
@@ -154,6 +154,9 @@ Jag vägde tre saker mot varandra: hur allvarlig konsekvensen är för studenten
 | Regressionstest för API:t | F1, F8 | `api/checks/`, `api/package.json`, `api/Dockerfile`, `compose.yaml`, `README.md` |
 | Detaljvyn visar betyget från API:t utan att byta IG mot G | F2 | `frontend/src/results.tsx` |
 | Regressionstest för betyget i detaljvyn | F2 | `frontend/checks/detail.test.jsx` |
+| Ny felsökningsrutin: testkonton, rensning före delning och bara godkända AI-verktyg | F4 | `ARBETSSATT.md`, `.gitignore` |
+| Rensningssteget `rensaUnderlag` som rutinen pekar på | F4 | `api/src/underlag.ts` |
+| Regressionstest för rensningen | F4 | `api/checks/underlag.test.js`, `api/checks/support.js` |
 | [TODO] | F[?] | [TODO] |
 
 **Ägarkontrollen och `404` (F1, F8).** `getResult` söker nu på både id och ägare, på samma sätt som översikten redan gjorde, och routen skickar med den inloggade studentens id. När inget resultat hittas svarar routen `404`. Ett resultat som tillhör någon annan och ett som inte finns går genom samma gren och får samma svar, så svaret avslöjar inte vilka id:n som finns. Frontenden behövde inte ändras, eftersom den redan visar "Resultatet finns inte." vid `404`. [TODO: Varför jag valde just den här lösningen.]
@@ -163,6 +166,16 @@ Jag vägde tre saker mot varandra: hur allvarlig konsekvensen är för studenten
 **Betyget i detaljvyn (F2).** `Detail` skickar nu betyget oförändrat till `Grade`, på samma sätt som översikten redan gjorde. Ändringen är en rad i `frontend/src/results.tsx`. När IG inte längre byts ut sätter `Grade` klassen `grade--ig` igen, så IG ser likadant ut i översikten och detaljvyn. API:t och översikten behövde inte ändras, eftersom de redan visade rätt betyg. [TODO: Varför jag valde just den här lösningen.]
 
 **Testet (F2).** Det befintliga testet står kvar oförändrat. Tre nya testfall visar detaljvyn med betygen IG, G och VG. De kontrollerar att fältet Betyg visar exakt det betyg som vyn fick och att bara IG har klassen `grade--ig`. Före ändringen misslyckades testfallet för IG, och efter ändringen går alla fyra testfall igenom.
+
+**Rutinen och rensningen (F4).** Rutinen i `ARBETSSATT.md` säger inte längre att alla fält ska behållas. Den kräver fyra saker:
+- Felet återskapas med ett testkonto.
+- Det råa underlaget sparas utanför projektmappen och rensas med `rensaUnderlag` innan det delas.
+- Den som skickar underlaget läser igenom det först.
+- Bara ett AI-verktyg som teamet har godkänt används. Finns inget godkänt verktyg skickas inget underlag.
+
+`rensaUnderlag` maskerar `Authorization`, `Cookie`, `Set-Cookie` och signerade JWT. Den byter ut resultat-id och alla värden i svaret utom kursnamn, datum och meddelanden. Fältnamn, metod och status behålls, så att underlaget fortfarande går att felsöka med. `underlag.json` ligger i `.gitignore`. Ingen befintlig produktionsfil ändrades, och servern använder inte rensningssteget. [TODO: Varför jag valde just den här lösningen, och vilket AI-verktyg teamet godkänner.]
+
+**Testet (F4).** Regressionstestet bygger underlag från riktiga API-svar, så som den gamla rutinen beskrev, och kör dem genom rensningen. Det provar fyra anrop som ger 200, 200, 404 och 401. För varje anrop kontrollerar det tre saker: att ingen del av token finns kvar, att inga personuppgifter finns kvar och att underlaget fortfarande går att felsöka med. Två testfall till prövar de två skydden för token var för sig. Före ändringen misslyckades 6 av 12 testfall, och efter ändringen går alla 14 igenom.
 
 [TODO: 1–3 meningar per ändring om hur den löser problemet och varför jag valde just den lösningen.]
 
@@ -182,7 +195,7 @@ Testkontona är `deltagare01@example.test` till `deltagare05@example.test` med l
 docker-compose run --rm --build frontend-checks
 ```
 
-API:ts regressionstest för F1 och F8 körs med:
+API:ts regressionstester för F1, F8 och F4 körs med:
 
 ```sh
 docker-compose run --rm --build api-checks
@@ -236,6 +249,24 @@ docker-compose run --rm --build api-checks
 
     ![Inloggad som deltagare 05 visar detaljvyn betyget IG, och svaret från API:t innehåller "grade": "IG"](underlag/F2/02-detalj-deltagare05.png)
 
+#### Kontroll av F4
+
+- **Steg:**
+  1. Läs rutinen före ändringen med `git show efcca10:ARBETSSATT.md` och efter ändringen i `ARBETSSATT.md`.
+  2. Starta appen enligt avsnitt 3.1, logga in som `deltagare05@example.test`, öppna resultatet och välj `GET /api/results/resultat-05` i nätverksvyn.
+  3. Skriv anropet i `~/underlag.json` och kör kommandot i rutinen. Sök efter token, `resultat-05`, betyget och återkopplingen i `underlag-rensat.json`.
+  4. Kör API:ts regressionstest med `docker-compose run --rm --build api-checks`.
+- **Före ändringen:** Kontrollen gjordes den 13 december 2026 på commit `efcca10`. AI-assistenten (Claude Code) gjorde den med Playwright och maskerade token innan något visades.
+  - **Nätverksvyn:** inloggad som deltagare 01 hade alla tre API-anropen `Authorization: Bearer eyJ…`, en token på 865 tecken. Översikten svarade med `id`, `courseName`, `grade`, `publishedOn`, `ownerId` och `feedback`. Detaljen svarade med samma fält utom `ownerId`.
+  - **Token:** den innehöll `name: "Deltagare 01"` och `federated_claims.user_id: "deltagare-01"` och gällde i 1 800 sekunder.
+  - **Vad token räckte till:** utanför webbläsaren gav den `200` för översikten och `resultat-01`, även efter **Logga ut**. `resultat-02` gav `404`.
+  - **Regressionstestet:** 12 testfall, 6 godkända och 6 misslyckade. Kontrollen av token misslyckades i alla fyra fallen. Kontrollen av personuppgifter misslyckades för översikten och detaljen. Alla fel var testets egna kontroller, inga bygg- eller konfigurationsfel. Se `underlag/F4/red-api-tester-isolerad-2026-12-13.log`.
+- **Efter ändringen:** Koden är densamma som i commit `615b8b8`. Kontrollerna gjordes den 13 december 2026.
+  - **Regressionstestet:** 14 testfall, 14 godkända och 0 misslyckade. De 12 första testfallen är desamma som före ändringen, och förväntningarna ändrades inte. Se `underlag/F4/green-api-tester-isolerad-efter-granskning-2026-12-13.log`.
+  - **I appen:** AI-assistenten hämtade en riktig token för deltagare 05 från Dex och körde ett riktigt anrop till `resultat-05` genom kommandot i rutinen. Token, `resultat-05`, betyget och återkopplingen fanns före rensningen och saknades efter. Kursnamn, datum och status fanns kvar. Det råa underlaget raderades. Se `underlag/F4/rensat-underlag-prov-i-appen-2026-12-13.json`.
+  - **Testet fångar felen:** testet misslyckades när ett av skydden för token togs bort i en kopia av koden, och när betyg och återkoppling tilläts. Se mutationsloggarna i `underlag/F4/`.
+  - **Min egen kontroll:** [TODO: Vad jag gjorde och såg, och skärmbildernas filnamn.]
+
 ### 3.3 Det befintliga flödet fungerar fortfarande
 
 Efter ändringen för F1 och F8, den 13 december 2026:
@@ -252,6 +283,12 @@ Efter ändringen för F2, den 13 december 2026:
 - **Frontendtestet:** 4 godkända och 0 underkända, varav det befintliga testet och de tre nya testfallen för F2.
 - **API-testet:** 73 godkända av 73.
 
+Efter ändringen för F4, den 13 december 2026 klockan 21:14:
+
+- **Alla tester:** Frontendtestet gav 4 godkända av 4. API-testet gav 116 godkända och 3 misslyckade. Alla 94 tester från före F4 gick igenom. De 3 misslyckade var regressionstestet för F5, som ännu inte var åtgärdat då.
+- **Commitens innehåll:** `HEAD` plus bara F4-filerna, utan arbetet med F5, gav 104 godkända av 104 i API-testet och 4 av 4 i frontendtestet.
+- **Min egen kontroll:** [TODO: Inloggning, översikt, eget resultat och utloggning efter ändringen för F4.]
+
 ### 3.4 Det kontrollerna inte visar
 
 För F1 och F8:
@@ -267,6 +304,21 @@ För F2:
 - Hela vägen från API:t till skärmen kontrollerades bara i webbläsaren.
 - Testet kontrollerar klassen `grade--ig` men inte vilka färger den ger. Färgerna kontrollerades bara i webbläsaren.
 - Testet använder ett giltigt datum. Detaljvyn kraschar fortfarande när datumet är ogiltigt (F5).
+
+För F4:
+
+- Att teamet följer rutinen går inte att testa automatiskt. Det gäller till exempel att ingen klistrar in "Copy as cURL" direkt i ett AI-verktyg.
+- Rensningen maskerar inte allt. Följande finns kvar:
+  - id i frontendens adresser och i `referer`
+  - osignerade JWT
+  - användarnamn och lösenord i en adress
+  - personuppgifter i fältnamn
+  - andra hemliga huvuden, till exempel en API-nyckel
+
+  Rutinen säger därför att underlaget ska läsas igenom innan det skickas.
+- Skärmbilder och fritext täcks inte av rensningen.
+- Testet använder egna testtokens. Rensningen av en riktig token från Dex kontrollerades bara i provet i appen.
+- Rutinen namnger inget godkänt AI-verktyg.
 
 [TODO: Vad som skulle behövas för att täcka det.]
 
@@ -455,5 +507,19 @@ Testdatat visar att resultatet tillhör deltagare 02. `resultat-02` har `ownerId
 |------|--------|--------------|-------|
 | [01-oversikt-deltagare05.png](underlag/F2/01-oversikt-deltagare05.png) | `/` | Deltagare 05 | Översikten: Gräva guld, betyg IG, publicerat 14 november 2026. I nätverksvyn innehåller svaret på `GET /api/results` `grade: "IG"`. |
 | [02-detalj-deltagare05.png](underlag/F2/02-detalj-deltagare05.png) | `/resultat/resultat-05` | Deltagare 05 | Detaljvyn: betyg IG med samma utseende som i översikten och återkopplingen "Du visade hur du förberedde grusprovet …". I nätverksvyn innehåller svaret på `GET /api/results/resultat-05` `grade: "IG"`. |
+
+### F4: tester och loggar
+
+Alla loggar är maskerade. De innehåller inga token, inga lösenord och inget rått underlag.
+
+| Fil | Innehåll |
+|------|----------|
+| [dokumentationsunderlag-F4.md](underlag/F4/dokumentationsunderlag-F4.md) | Sammanställning av fyndet, ändringen och kontrollerna, med en förteckning över alla loggar |
+| [red-api-tester-isolerad-2026-12-13.log](underlag/F4/red-api-tester-isolerad-2026-12-13.log) | Regressionstestet före ändringen: 6 godkända och 6 misslyckade |
+| [green-api-tester-isolerad-efter-granskning-2026-12-13.log](underlag/F4/green-api-tester-isolerad-efter-granskning-2026-12-13.log) | Regressionstestet efter ändringen: 14 godkända |
+| [slutkorning-api-tester-2026-12-13.log](underlag/F4/slutkorning-api-tester-2026-12-13.log) | Alla API-tester efter ändringen: 116 godkända, och 3 misslyckade för F5 |
+| [rensat-underlag-prov-i-appen-2026-12-13.json](underlag/F4/rensat-underlag-prov-i-appen-2026-12-13.json) | Det rensade underlaget från provet i appen |
+
+[TODO: Skärmbilder från min egen kontroll av F4.]
 
 [TODO: Lägg till underlag för övriga fynd, om det finns med i zip-filen.]
