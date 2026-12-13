@@ -42,7 +42,7 @@ export function Detail({ result }: { result: ResultDetail }) {
         <span className="document-icon" aria-hidden="true" />
         <h1>{result.courseName}</h1>
         <dl className="result-meta">
-          <div><dt>Betyg</dt><dd><Grade grade={result.grade === 'IG' ? 'G' : result.grade} /></dd></div>
+          <div><dt>Betyg</dt><dd><Grade grade={result.grade} /></dd></div>
           <div><dt>Publicerat</dt><dd><PublishedDate date={result.publishedOn} /></dd></div>
         </dl>
       </div>
