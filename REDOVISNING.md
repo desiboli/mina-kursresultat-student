@@ -26,7 +26,7 @@ Fynden är numrerade efter hur allvarliga de är, inte efter när jag hittade de
 | # | Fynd | Vem påverkas | Allvar | Åtgärdat? |
 |---|------|--------------|--------|-----------|
 | F1 | En inloggad student kan läsa andra studenters betyg och återkoppling genom att ändra adressen | Alla studenter | Kritisk | Ja |
-| F2 | Detaljvyn visar betyget G när studenten har fått IG | Alla studenter med IG, i testdatat deltagare 05 | Hög | [Ja/Nej] |
+| F2 | Detaljvyn visar betyget G när studenten har fått IG | Alla studenter med IG, i testdatat deltagare 05 | Hög | Ja |
 | F3 | API:t skriver studenternas åtkomsttoken i loggen, och den som kan läsa loggen kan använda dem | Alla studenter som har loggat in | Hög | [Ja/Nej] |
 | F4 | Teamets rutin säger att token och kursresultat ska skickas till ett externt AI-verktyg | Alla studenter vars uppgifter finns i underlaget | Hög | [Ja/Nej] |
 | F5 | Detaljvyn blir tom för deltagare 03, som inte kan se sitt betyg eller sin återkoppling | Deltagare 03, och alla studenter vars resultat har ett ogiltigt publiceringsdatum | Hög | [Ja/Nej] |
@@ -74,6 +74,8 @@ Fynden är numrerade efter hur allvarliga de är, inte efter när jag hittade de
 - **Vem påverkas och när det spelar roll:** Felet drabbar alla studenter med IG, varje gång. Av testkontona gäller det deltagare 05. Studenten får två olika besked i appen och kan lita på detaljvyn, eftersom den ser ut att vara den fullständiga sidan. Då kan studenten tro att kursen är godkänd och missa att komplettera eller anmäla sig till omprov. Jag bedömer felet som allvarligare än F5, fast F5 gör hela sidan oanvändbar. En tom sida ser trasig ut, och studenten hör av sig. Ett felaktigt betyg ser riktigt ut, så varken studenten eller läraren märker något.
 - **Orsak i koden:**
   - **Detaljvyn byter ut IG mot G.** `frontend/src/results.tsx:45` visar betyget med `result.grade === 'IG' ? 'G' : result.grade`. Översikten visar `result.grade` direkt (`frontend/src/results.tsx:30`). Ingen kommentar eller anteckning förklarar varför IG byts ut.
+  - **Betyget får också fel färg.** Komponenten `Grade` (`frontend/src/results.tsx:11–13`) får `'G'` och sätter därför aldrig klassen `grade--ig` (`frontend/src/style.css:149`). Betyget får samma utseende som ett godkänt betyg, så inget i vyn skiljer det från ett G.
+  - **Typkontrollen kan inte fånga felet.** `'G'` är ett giltigt värde i typen `'IG' | 'G' | 'VG'` (`frontend/src/api.ts:4`), så `tsc` godkänner raden.
   - **Testet kontrollerar inte betyget.** Det befintliga testet (`frontend/checks/detail.test.jsx`) visar detaljvyn med just `grade: 'IG'`, men kontrollerar bara kursnamn och återkoppling. Testet går igenom fast felet finns. Jag körde `docker-compose run --rm --build frontend-checks` och fick 1 godkänt och 0 underkända. Det enda automatiska testet täcker alltså exakt det fall där felet uppstår, men missar felet.
 
 #### F3: Studenternas åtkomsttoken hamnar i API-loggen
@@ -150,11 +152,17 @@ Jag vägde tre saker mot varandra: hur allvarlig konsekvensen är för studenten
 | Ägarkontroll i detaljanropet och `404` för andras och saknade resultat | F1, F8 | `api/src/results.ts`, `api/src/app.ts` |
 | Appens uppbyggnad flyttad till `createApp`, så att API:t går att testa | F1, F8 | `api/src/app.ts`, `api/src/server.ts` |
 | Regressionstest för API:t | F1, F8 | `api/checks/`, `api/package.json`, `api/Dockerfile`, `compose.yaml`, `README.md` |
+| Detaljvyn visar betyget från API:t utan att byta IG mot G | F2 | `frontend/src/results.tsx` |
+| Regressionstest för betyget i detaljvyn | F2 | `frontend/checks/detail.test.jsx` |
 | [TODO] | F[?] | [TODO] |
 
 **Ägarkontrollen och `404` (F1, F8).** `getResult` söker nu på både id och ägare, på samma sätt som översikten redan gjorde, och routen skickar med den inloggade studentens id. När inget resultat hittas svarar routen `404`. Ett resultat som tillhör någon annan och ett som inte finns går genom samma gren och får samma svar, så svaret avslöjar inte vilka id:n som finns. Frontenden behövde inte ändras, eftersom den redan visar "Resultatet finns inte." vid `404`. [TODO: Varför jag valde just den här lösningen.]
 
 **Testet (F1, F8).** Omstruktureringen ändrar inget beteende. Den gör att testet kan bygga appen utan att servern startar och utan Dex. Regressionstestet provar alla 25 kombinationer av student och resultat och ett resultat som inte finns. Före ändringen misslyckades 61 av 73 testfall, och efter ändringen går alla igenom.
+
+**Betyget i detaljvyn (F2).** `Detail` skickar nu betyget oförändrat till `Grade`, på samma sätt som översikten redan gjorde. Ändringen är en rad i `frontend/src/results.tsx`. När IG inte längre byts ut sätter `Grade` klassen `grade--ig` igen, så IG ser likadant ut i översikten och detaljvyn. API:t och översikten behövde inte ändras, eftersom de redan visade rätt betyg. [TODO: Varför jag valde just den här lösningen.]
+
+**Testet (F2).** Det befintliga testet står kvar oförändrat. Tre nya testfall visar detaljvyn med betygen IG, G och VG. De kontrollerar att fältet Betyg visar exakt det betyg som vyn fick och att bara IG har klassen `grade--ig`. Före ändringen misslyckades testfallet för IG, och efter ändringen går alla fyra testfall igenom.
 
 [TODO: 1–3 meningar per ändring om hur den löser problemet och varför jag valde just den lösningen.]
 
@@ -168,7 +176,7 @@ Starta appen enligt README:
 docker-compose up --build -d --wait
 ```
 
-Testkontona är `deltagare01@example.test` till `deltagare05@example.test` med lösenordet `Kursdemo2026!`. Frontendtestet körs med:
+Testkontona är `deltagare01@example.test` till `deltagare05@example.test` med lösenordet `Kursdemo2026!`. Frontendtestet, med regressionstestet för F2, körs med:
 
 ```sh
 docker-compose run --rm --build frontend-checks
@@ -204,9 +212,23 @@ docker-compose run --rm --build api-checks
 
 #### Kontroll av F2
 
-- **Steg:** [TODO]
-- **Före ändringen:** [TODO]
-- **Efter ändringen:** [TODO]
+- **Steg:**
+  1. Starta appen enligt avsnitt 3.1 och logga in som `deltagare05@example.test`.
+  2. Läs betyget i översikten och klicka sedan på kortet **Gräva guld**.
+  3. Jämför betyget och dess färg i detaljvyn med översikten. Läs `grade` i svaret på `GET /api/results/resultat-05` i nätverksvyn.
+  4. Kör frontendtestet med `docker-compose run --rm --build frontend-checks`.
+- **Före ändringen:** Kontrollen gjordes den 13 december 2026. Frontenden var oförändrad sedan commit `13e5d53`. API:t innehöll ändringen för F1, som inte rör betyget. AI-assistenten (Claude Code) gjorde anropen och renderingen åt mig.
+  - **API:t skickar IG.** Inloggad som deltagare 05 svarade både `GET /api/results` och `GET /api/results/resultat-05` med status 200 och `"grade": "IG"`.
+  - **Detaljvyn visar G.** `Detail` renderades med betyget IG i en tillfällig container från `frontend-checks`, utan att koden ändrades. Resultatet blev `<span class="grade ">G</span>`. Klassen `grade--ig` saknas, så betyget får samma utseende som G. Med betygen G och VG visades betyget oförändrat.
+  - **Det befintliga testet går igenom.** `docker-compose run --rm --build frontend-checks` gav 1 godkänt och 0 underkända.
+  - **Regressionstestet före ändringen:** 4 testfall, 3 godkända och 1 misslyckat. Testfallet `betyget IG visas som IG` misslyckades med `'G' !== 'IG'`. Se `underlag/F2/red-frontend-tester-2026-12-13.log`.
+  - **Det kontrollerades inte.** Sidan i webbläsaren kontrollerades inte vid det här tillfället. Iakttagelsen i webbläsaren beskrivs i avsnitt 1.3.
+- **Efter ändringen:** Koden är commit `b8743a8` plus ändringen för F2, som inte var commitad när kontrollerna gjordes. Kontrollerna gjordes den 13 december 2026.
+  - **Regressionstestet:** 4 testfall, 4 godkända och 0 misslyckade. Det är samma testfall i samma ordning som före ändringen, och testfilen ändrades inte. Se `underlag/F2/green-frontend-tester-2026-12-13.log`.
+  - **I webbläsaren:** Efter `docker-compose up --build -d --wait` visade både översikten och detaljvyn betyget IG för deltagare 05, med klassen `grade--ig` och samma färger. `GET /api/results/resultat-05` gav `200` med `"grade": "IG"`. AI-assistenten (Claude Code) gjorde kontrollen med Playwright.
+  - **Typkontrollen och API-testet:** `tsc --noEmit` gav inga fel, och API-testet gav 73 godkända av 73.
+  - **Testet fångar felet:** När IG gjordes om till G igen, när `grade--ig` togs bort eller när detaljvyn alltid visade G, i en kopia av koden, misslyckades testet. Se avsnittet Mutationskontroll i `underlag/F2/testplan-regressionstest.md`.
+  - [TODO: Min egen kontroll efter ändringen, med skärmbilder.]
 
 ### 3.3 Det befintliga flödet fungerar fortfarande
 
@@ -217,6 +239,13 @@ Efter ändringen för F1 och F8, den 13 december 2026:
 - **Frontendtestet:** `docker-compose run --rm --build frontend-checks` gav 1 godkänt och 0 underkända.
 - [TODO: Min egen kontroll av flödet för minst ett konto.]
 
+Efter ändringen för F2, den 13 december 2026:
+
+- **Alla fem konton:** AI-assistenten loggade in med varje konto, öppnade översikten och resultatet och loggade ut med Playwright. Deltagare 01, 02 och 04 såg VG, G respektive VG i båda vyerna, med samma utseende som före ändringen. Utloggningen fungerade för alla, och nästa inloggning gick via Dex.
+- **Deltagare 03:** Detaljvyn är fortfarande tom på grund av F5. Det var samma sak före ändringen, så det är ingen regression.
+- **Frontendtestet:** 4 godkända och 0 underkända, varav det befintliga testet och de tre nya testfallen för F2.
+- **API-testet:** 73 godkända av 73.
+
 ### 3.4 Det kontrollerna inte visar
 
 För F1 och F8:
@@ -225,6 +254,13 @@ För F1 och F8:
 - Att frontenden visar "Resultatet finns inte." vid `404` är inte automattestat.
 - Testet jämför status och svar, men inte svarshuvudena.
 - Testet kontrollerar inte publiceringsdatumet. Det går igenom för deltagare 03:s eget resultat, fast F5 finns kvar.
+
+För F2:
+
+- Testet renderar bara detaljvyn. Att översikten visar rätt betyg är inte automattestat, så ett fel som bara gäller översikten skulle inte märkas.
+- Hela vägen från API:t till skärmen kontrollerades bara i webbläsaren.
+- Testet kontrollerar klassen `grade--ig` men inte vilka färger den ger. Färgerna kontrollerades bara i webbläsaren.
+- Testet använder ett giltigt datum. Detaljvyn kraschar fortfarande när datumet är ogiltigt (F5).
 
 [TODO: Vad som skulle behövas för att täcka det.]
 
@@ -391,5 +427,16 @@ Testdatat visar att resultatet tillhör deltagare 02. `resultat-02` har `ownerId
 | [dokumentationsunderlag-F1-F8.md](underlag/F1/dokumentationsunderlag-F1-F8.md) | Sammanställning av fynden, ändringen och kontrollerna |
 
 [TODO: Skärmbilder från min egen kontroll efter ändringen.]
+
+### F2: tester och loggar
+
+| Fil | Innehåll |
+|------|----------|
+| [testplan-regressionstest.md](underlag/F2/testplan-regressionstest.md) | Testplanen, resultaten före och efter ändringen, den manuella kontrollen och mutationskontrollen |
+| [red-frontend-tester-2026-12-13.log](underlag/F2/red-frontend-tester-2026-12-13.log) | Utdata från frontendtestet före ändringen: 3 godkända och 1 misslyckat |
+| [green-frontend-tester-2026-12-13.log](underlag/F2/green-frontend-tester-2026-12-13.log) | Utdata från frontendtestet efter ändringen: 4 godkända |
+| [dokumentationsunderlag-F2.md](underlag/F2/dokumentationsunderlag-F2.md) | Sammanställning av fyndet, ändringen och kontrollerna |
+
+[TODO: Skärmbilder från min egen kontroll av F2 efter ändringen.]
 
 [TODO: Lägg till underlag för övriga fynd, om det finns med i zip-filen.]
