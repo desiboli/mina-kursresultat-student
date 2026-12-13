@@ -25,14 +25,14 @@ Fynden är numrerade efter hur allvarliga de är, inte efter när jag hittade de
 
 | # | Fynd | Vem påverkas | Allvar | Åtgärdat? |
 |---|------|--------------|--------|-----------|
-| F1 | En inloggad student kan läsa andra studenters betyg och återkoppling genom att ändra adressen | Alla studenter | Kritisk | [Ja/Nej] |
+| F1 | En inloggad student kan läsa andra studenters betyg och återkoppling genom att ändra adressen | Alla studenter | Kritisk | Ja |
 | F2 | Detaljvyn visar betyget G när studenten har fått IG | Alla studenter med IG, i testdatat deltagare 05 | Hög | [Ja/Nej] |
 | F3 | API:t skriver studenternas åtkomsttoken i loggen, och den som kan läsa loggen kan använda dem | Alla studenter som har loggat in | Hög | [Ja/Nej] |
 | F4 | Teamets rutin säger att token och kursresultat ska skickas till ett externt AI-verktyg | Alla studenter vars uppgifter finns i underlaget | Hög | [Ja/Nej] |
 | F5 | Detaljvyn blir tom för deltagare 03, som inte kan se sitt betyg eller sin återkoppling | Deltagare 03, och alla studenter vars resultat har ett ogiltigt publiceringsdatum | Hög | [Ja/Nej] |
 | F6 | Kortet i översikten går inte att öppna med tangentbord eller skärmläsare | Studenter som använder tangentbord eller skärmläsare | Hög | [Ja/Nej] |
 | F7 | Lärarens återkoppling kapas efter fyra rader på mobilen | Studenter som läser på mobilen, i testdatat tydligast deltagare 04 | Medel | [Ja/Nej] |
-| F8 | Ett resultat som inte finns ger en tom sida, och API:t svarar 200 i stället för 404 | Studenter som följer en felaktig eller gammal länk | Medel | [Ja/Nej] |
+| F8 | Ett resultat som inte finns ger en tom sida, och API:t svarar 200 i stället för 404 | Studenter som följer en felaktig eller gammal länk | Medel | Ja |
 | F9 | Ett tillfälligt fel i inloggningskontrollen visas som "Resultatet finns inte." | Alla studenter när Dex inte svarar | Medel | [Ja/Nej] |
 | F10 | Översikten säger "Du har inga publicerade resultat än." medan resultaten hämtas | Alla studenter, tydligast med långsam uppkoppling | Medel | [Ja/Nej] |
 | F11 | Det enda automatiska testet går igenom fast F1, F2, F5 och F8 finns, och API:t saknar tester | Teamet direkt, alla studenter indirekt | Medel | [Ja/Nej] |
@@ -47,7 +47,7 @@ Fynden är numrerade efter hur allvarliga de är, inte efter när jag hittade de
 #### F1: Studenter kan läsa varandras kursresultat
 
 - **Vad händer:** När en student öppnar sitt resultat blir adressen `/resultat/resultat-01`, och id:t följer samma mönster för alla konton. Inloggad som deltagare 01 ändrade jag adressen till `/resultat/resultat-02` och fick se deltagare 02:s kurs, betyg och hela återkoppling. Samma sak fungerar för alla fem resultat. Med deltagare 01:s åtkomsttoken svarar API:t med status 200 och hela resultatet för `resultat-01` till `resultat-05`, fast översikten bara listar `resultat-01`. Bland annat går det att läsa deltagare 05:s IG och lärarens förklaring av vad som saknas.
-- **Förväntat:** En student ser bara sina egna resultat. API:t ska svara `404` både när resultatet tillhör någon annan och när det inte finns, så att svaren inte går att skilja åt. Annars avslöjar svaret vilka id:n som finns. I dag svarar API:t status 200 även för ett resultat som inte finns, se F8.
+- **Förväntat:** En student ser bara sina egna resultat. API:t ska svara `404` både när resultatet tillhör någon annan och när det inte finns, så att svaren inte går att skilja åt. Annars avslöjar svaret vilka id:n som finns. Före ändringen svarade API:t status 200 även för ett resultat som inte finns, se F8.
 - **Så återskapar du det:**
   1. Starta appen enligt avsnitt 3.1 och öppna <http://localhost:5173>.
   2. Logga in som `deltagare01@example.test` med lösenordet `Kursdemo2026!`.
@@ -147,7 +147,14 @@ Jag vägde tre saker mot varandra: hur allvarlig konsekvensen är för studenten
 
 | Ändring | Löser | Filer |
 |---------|-------|-------|
+| Ägarkontroll i detaljanropet och `404` för andras och saknade resultat | F1, F8 | `api/src/results.ts`, `api/src/app.ts` |
+| Appens uppbyggnad flyttad till `createApp`, så att API:t går att testa | F1, F8 | `api/src/app.ts`, `api/src/server.ts` |
+| Regressionstest för API:t | F1, F8 | `api/checks/`, `api/package.json`, `api/Dockerfile`, `compose.yaml`, `README.md` |
 | [TODO] | F[?] | [TODO] |
+
+**Ägarkontrollen och `404` (F1, F8).** `getResult` söker nu på både id och ägare, på samma sätt som översikten redan gjorde, och routen skickar med den inloggade studentens id. När inget resultat hittas svarar routen `404`. Ett resultat som tillhör någon annan och ett som inte finns går genom samma gren och får samma svar, så svaret avslöjar inte vilka id:n som finns. Frontenden behövde inte ändras, eftersom den redan visar "Resultatet finns inte." vid `404`. [TODO: Varför jag valde just den här lösningen.]
+
+**Testet (F1, F8).** Omstruktureringen ändrar inget beteende. Den gör att testet kan bygga appen utan att servern startar och utan Dex. Regressionstestet provar alla 25 kombinationer av student och resultat och ett resultat som inte finns. Före ändringen misslyckades 61 av 73 testfall, och efter ändringen går alla igenom.
 
 [TODO: 1–3 meningar per ändring om hur den löser problemet och varför jag valde just den lösningen.]
 
@@ -167,15 +174,33 @@ Testkontona är `deltagare01@example.test` till `deltagare05@example.test` med l
 docker-compose run --rm --build frontend-checks
 ```
 
+API:ts regressionstest för F1 och F8 körs med:
+
+```sh
+docker-compose run --rm --build api-checks
+```
+
 ### 3.2 Före och efter
 
-#### Kontroll av F1
+#### Kontroll av F1 och F8
 
-- **Steg:** [TODO: exakt vad man gör, så att någon annan kan upprepa det]
+- **Steg:**
+  1. Starta appen enligt avsnitt 3.1 och logga in som `deltagare01@example.test`.
+  2. Öppna nätverksvyn. Gå till `/resultat/resultat-02` och sedan till `/resultat/resultat-03`, `/resultat/resultat-04` och `/resultat/resultat-05`.
+  3. Gå till `/resultat/resultat-99` (F8) och jämför svaret med svaret för `resultat-02`.
+  4. Kör API:ts regressionstest med `docker-compose run --rm --build api-checks`.
 - **Före ändringen:** Inloggad som deltagare 01 gav adressen `/resultat/resultat-02` deltagare 02:s resultat, med betyget G och återkopplingen "Du fick bort grus och ljus sand …". Sidhuvudet visade fortfarande Deltagare 01. `GET /api/results/resultat-02` svarade `200 OK`. Kontrollen gjordes den 12 december 2026 på commit `13e5d53`. Skärmbilderna finns i bilaga B.
 
   ![Inloggad som deltagare 01 visar detaljvyn deltagare 02:s resultat](underlag/F1/03-deltagare01-ser-resultat-02.png)
-- **Efter ändringen:** [TODO]
+
+  - **F8 före ändringen:** `/resultat/resultat-99` gav en tom sida och `RangeError: Invalid time value` i konsolen. `GET /api/results/resultat-99` svarade `200` med `{"message":"Resultatet finns inte."}`. Kontrollerat den 13 december 2026.
+  - **Regressionstestet före ändringen:** 73 testfall, 12 godkända och 61 misslyckade. De 61 är de 60 kontrollerna av andras resultat och kontrollen att `resultat-99` ger `404`. Se `underlag/F1/red-api-tester-2026-12-13.log`.
+- **Efter ändringen:** Koden är densamma som i commit `8bc61c1`. Kontrollerna gjordes den 13 december 2026.
+  - **Regressionstestet:** 73 testfall, 73 godkända och 0 misslyckade. Det är samma testfall i samma ordning som före ändringen, och förväntningarna ändrades inte. Se `underlag/F1/green-api-tester-2026-12-13.log`.
+  - **I webbläsaren:** Inloggad som deltagare 01 gav både `/resultat/resultat-02` och `/resultat/resultat-99` sidan "Resultatet finns inte." med länken tillbaka till översikten. Båda anropen gav `404`. Sidhuvudet med Deltagare 01 och **Logga ut** fanns kvar, och konsolen visade inget `RangeError`. AI-assistenten (Claude Code) gjorde kontrollen med Playwright. Inga skärmbilder sparades.
+  - **Svaren går inte att skilja åt:** Ett resultat som tillhör någon annan och ett som inte finns gav samma status, samma svarshuvuden och samma svar. Det kontrollerades med testtokens mot den byggda API-koden.
+  - **Testet fångar felen:** När ägarkontrollen eller statuskoden `404` togs bort i en kopia av koden, eller när ägaren togs från fel fält i token, misslyckades testet. Se avsnittet Mutationskontroll i `underlag/F1/testplan-regressionstest.md`.
+  - [TODO: Min egen kontroll efter ändringen, med skärmbilder.]
 
 #### Kontroll av F2
 
@@ -185,11 +210,23 @@ docker-compose run --rm --build frontend-checks
 
 ### 3.3 Det befintliga flödet fungerar fortfarande
 
-[TODO: Logga in, se översikten, öppna resultatet och logga ut för minst ett konto. Resultatet av frontendtestet.]
+Efter ändringen för F1 och F8, den 13 december 2026:
+
+- **Inloggning, översikt, eget resultat och utloggning:** AI-assistenten loggade in som deltagare 01 med Playwright. Översikten visade Gräva guld med betyget VG. Det egna `resultat-01` gav `200` och visades som förut, och **Logga ut** ledde tillbaka till inloggningssidan.
+- **API-testet:** De 11 testfallen för beteende som inte ska ändras gick igenom: `401` utan token, översikten för alla fem konton och alla fem kontons egna resultat.
+- **Frontendtestet:** `docker-compose run --rm --build frontend-checks` gav 1 godkänt och 0 underkända.
+- [TODO: Min egen kontroll av flödet för minst ett konto.]
 
 ### 3.4 Det kontrollerna inte visar
 
-[TODO: Vad kontrollerna inte täcker och vad som skulle behövas för det.]
+För F1 och F8:
+
+- API-testet använder egna testtokens och inte riktiga tokens från Dex. Inloggningen via Dex kontrollerades bara i webbläsaren.
+- Att frontenden visar "Resultatet finns inte." vid `404` är inte automattestat.
+- Testet jämför status och svar, men inte svarshuvudena.
+- Testet kontrollerar inte publiceringsdatumet. Det går igenom för deltagare 03:s eget resultat, fast F5 finns kvar.
+
+[TODO: Vad som skulle behövas för att täcka det.]
 
 ## 4. AI och ansvar
 
@@ -343,5 +380,16 @@ Jag bad AI-assistenten (Claude Code) att återskapa F1 och ta skärmbilder av pr
 | [03-deltagare01-ser-resultat-02.png](underlag/F1/03-deltagare01-ser-resultat-02.png) | `/resultat/resultat-02` | Deltagare 01 | Felet. Sidhuvudet visar Deltagare 01, men sidan visar deltagare 02:s resultat: betyg G och återkopplingen "Du fick bort grus och ljus sand …". Anropet `GET /api/results/resultat-02` gav `200 OK`. |
 
 Testdatat visar att resultatet tillhör deltagare 02. `resultat-02` har `ownerId: 'deltagare-02'`, betyget G och samma återkoppling som i bild 03 (`api/src/results.ts:22–27`).
+
+### F1 och F8: tester och loggar
+
+| Fil | Innehåll |
+|------|----------|
+| [testplan-regressionstest.md](underlag/F1/testplan-regressionstest.md) | Testplanen, resultaten före och efter ändringen och mutationskontrollen |
+| [red-api-tester-2026-12-13.log](underlag/F1/red-api-tester-2026-12-13.log) | Utdata från API-testet före ändringen: 12 godkända och 61 misslyckade |
+| [green-api-tester-2026-12-13.log](underlag/F1/green-api-tester-2026-12-13.log) | Utdata från API-testet efter ändringen: 73 godkända |
+| [dokumentationsunderlag-F1-F8.md](underlag/F1/dokumentationsunderlag-F1-F8.md) | Sammanställning av fynden, ändringen och kontrollerna |
+
+[TODO: Skärmbilder från min egen kontroll efter ändringen.]
 
 [TODO: Lägg till underlag för övriga fynd, om det finns med i zip-filen.]

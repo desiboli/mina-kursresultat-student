@@ -163,7 +163,7 @@ AI-assistenten var Claude Code.
 ## 12. Kvarvarande risker
 
 1. **Alla filer måste följa med i inlämningen.** När underlaget skrevs (2026-12-13) var `api/src/app.ts`, som innehåller ändringen i routen, `api/checks/` och filerna i `underlag/F1/` inte spårade i Git. Utan `app.ts` går API:t inte att bygga. Kontrollera med `git status` att filerna är commitade innan zip-filen skapas.
-2. **Redovisningen är inte ifylld.** "Åtgärdat?" i 1.2 och avsnitten 2.3 och 3.2 saknar fortfarande text för F1 och F8.
+2. **Min egen kontroll saknas i redovisningen.** Avsnitten 3.2 och 3.3 och bilaga B har TODO för min manuella kontroll efter ändringen och skärmbilderna.
 3. **Närliggande fynd finns kvar.**
    - **F5:** deltagare 03 får en tom sida för sitt eget resultat. API-testet går ändå igenom, eftersom det inte kontrollerar datumet.
    - **F2:** deltagare 05 ser G i stället för IG.
