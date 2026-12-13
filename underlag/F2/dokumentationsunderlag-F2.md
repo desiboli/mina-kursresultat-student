@@ -119,12 +119,11 @@ Testskriptet, Dockerfile, `compose.yaml`, `Grade`, `Summary` och API:t ändrades
 
 ## 10. Manuell verifiering
 
-**[KOMPLETTERA: min egen kontroll. Den är inte dokumenterad i underlaget än.]** Fyll i:
+Min egen kontroll efter ändringen, i Chrome:
 
-- Datum, webbläsare och kodläge.
-- Deltagare 05: betyget och färgen i översikten och i detaljvyn, `grade` i svaret på `GET /api/results/resultat-05` och att detaljvyn visar IG efter omladdning.
-- Det befintliga flödet: deltagare 02 och 01 i översikten och detaljvyn, och utloggningen.
-- Skärmdumparna `01` till `04` och eventuella avvikelser.
+- **Deltagare 05:** Både översikten och detaljvyn visade betyget IG. I nätverksvyn innehöll svaren på `GET /api/results` och `GET /api/results/resultat-05` `"grade": "IG"`. Det syns i bilderna `01-oversikt-deltagare05.png` och `02-detalj-deltagare05.png`.
+- **Det befintliga flödet:** Deltagare 01 och 02 såg sina betyg, och utloggningen fungerade. Den kontrollen har ingen skärmbild.
+- **Avvikelser:** inga.
 
 ## 11. AI:s bidrag
 
@@ -151,8 +150,8 @@ AI-assistenten var Claude Code.
 
 ## 12. Kvarvarande risker
 
-1. **Inget är commitat.** När underlaget skrevs var `frontend/src/results.tsx`, `frontend/checks/detail.test.jsx` och `REDOVISNING.md` ändrade men inte commitade, och `underlag/F2/` var inte spårad i Git. Kontrollera med `git status` innan zip-filen skapas.
-2. **Min egen kontroll saknas i redovisningen.** Avsnitten 3.2 och 3.3 och bilaga B har TODO för den. Avsnitt 1.2 säger redan "Åtgärdat: Ja".
+1. **Allt måste vara commitat.** Ändringen och testet finns i commit `ab78574` och dokumentationen i `1ee2792`. Min egen kontroll och skärmbilderna lades till efteråt. Kontrollera med `git status` innan zip-filen skapas.
+2. **Bara deltagare 05 har skärmbilder.** Kontrollen av deltagare 01 och 02 är bara beskriven i text.
 3. **Begränsningar i testerna.**
    - Testet renderar bara detaljvyn. Ett fel som bara gäller översikten märks inte.
    - Färgerna kontrolleras bara genom klassnamnet.

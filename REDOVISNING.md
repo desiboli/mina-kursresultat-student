@@ -228,7 +228,9 @@ docker-compose run --rm --build api-checks
   - **I webbläsaren:** Efter `docker-compose up --build -d --wait` visade både översikten och detaljvyn betyget IG för deltagare 05, med klassen `grade--ig` och samma färger. `GET /api/results/resultat-05` gav `200` med `"grade": "IG"`. AI-assistenten (Claude Code) gjorde kontrollen med Playwright.
   - **Typkontrollen och API-testet:** `tsc --noEmit` gav inga fel, och API-testet gav 73 godkända av 73.
   - **Testet fångar felet:** När IG gjordes om till G igen, när `grade--ig` togs bort eller när detaljvyn alltid visade G, i en kopia av koden, misslyckades testet. Se avsnittet Mutationskontroll i `underlag/F2/testplan-regressionstest.md`.
-  - [TODO: Min egen kontroll efter ändringen, med skärmbilder.]
+  - **Min egen kontroll:** Jag loggade in i Chrome som deltagare 05. Både översikten och detaljvyn visade betyget IG. I nätverksvyn innehöll svaren på `GET /api/results` och `GET /api/results/resultat-05` `"grade": "IG"`. Jag såg inga avvikelser. Skärmbilderna finns i bilaga B.
+
+    ![Inloggad som deltagare 05 visar detaljvyn betyget IG, och svaret från API:t innehåller "grade": "IG"](underlag/F2/02-detalj-deltagare05.png)
 
 ### 3.3 Det befintliga flödet fungerar fortfarande
 
@@ -237,7 +239,7 @@ Efter ändringen för F1 och F8, den 13 december 2026:
 - **Inloggning, översikt, eget resultat och utloggning:** AI-assistenten loggade in som deltagare 01 med Playwright. Översikten visade Gräva guld med betyget VG. Det egna `resultat-01` gav `200` och visades som förut, och **Logga ut** ledde tillbaka till inloggningssidan.
 - **API-testet:** De 11 testfallen för beteende som inte ska ändras gick igenom: `401` utan token, översikten för alla fem konton och alla fem kontons egna resultat.
 - **Frontendtestet:** `docker-compose run --rm --build frontend-checks` gav 1 godkänt och 0 underkända.
-- [TODO: Min egen kontroll av flödet för minst ett konto.]
+- **Min egen kontroll:** Efter ändringarna för F1, F8 och F2 loggade jag in i Chrome som deltagare 01 och som deltagare 02. Båda såg sina betyg, och utloggningen fungerade. Jag såg inga avvikelser. Den här kontrollen har ingen skärmbild.
 
 Efter ändringen för F2, den 13 december 2026:
 
@@ -437,6 +439,11 @@ Testdatat visar att resultatet tillhör deltagare 02. `resultat-02` har `ownerId
 | [green-frontend-tester-2026-12-13.log](underlag/F2/green-frontend-tester-2026-12-13.log) | Utdata från frontendtestet efter ändringen: 4 godkända |
 | [dokumentationsunderlag-F2.md](underlag/F2/dokumentationsunderlag-F2.md) | Sammanställning av fyndet, ändringen och kontrollerna |
 
-[TODO: Skärmbilder från min egen kontroll av F2 efter ändringen.]
+**Skärmbilder från min egen kontroll efter ändringen.** Jag tog bilderna i Chrome som deltagare 05. De visar sidan och fliken Preview i utvecklarverktygens nätverksvy, men inte adressfältet, så adressen står i tabellen. Fliken Headers, som visar token, är inte öppen på bilderna.
+
+| Bild | Adress | Inloggad som | Visar |
+|------|--------|--------------|-------|
+| [01-oversikt-deltagare05.png](underlag/F2/01-oversikt-deltagare05.png) | `/` | Deltagare 05 | Översikten: Gräva guld, betyg IG, publicerat 14 november 2026. I nätverksvyn innehåller svaret på `GET /api/results` `grade: "IG"`. |
+| [02-detalj-deltagare05.png](underlag/F2/02-detalj-deltagare05.png) | `/resultat/resultat-05` | Deltagare 05 | Detaljvyn: betyg IG med samma utseende som i översikten och återkopplingen "Du visade hur du förberedde grusprovet …". I nätverksvyn innehåller svaret på `GET /api/results/resultat-05` `grade: "IG"`. |
 
 [TODO: Lägg till underlag för övriga fynd, om det finns med i zip-filen.]
