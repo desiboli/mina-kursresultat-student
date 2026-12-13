@@ -45,5 +45,11 @@ services:
       target: checks
     profiles: [checks]
 
+  api-checks:
+    build:
+      context: ./api
+      target: checks
+    profiles: [checks]
+
 volumes:
   dex-data:

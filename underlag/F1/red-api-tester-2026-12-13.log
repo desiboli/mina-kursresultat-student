@@ -1,0 +1,1371 @@
+ Image mina-kursresultat-student-api-checks Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 630B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 515B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24-alpine
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 58B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 360B done
+#5 DONE 0.0s
+
+#6 [source 1/6] FROM docker.io/library/node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4
+#6 resolve docker.io/library/node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 done
+#6 DONE 0.0s
+
+#7 [source 4/6] RUN npm ci
+#7 CACHED
+
+#8 [source 5/6] COPY tsconfig.json ./
+#8 CACHED
+
+#9 [source 6/6] COPY src ./src
+#9 CACHED
+
+#10 [source 2/6] WORKDIR /app
+#10 CACHED
+
+#11 [source 3/6] COPY package.json package-lock.json ./
+#11 CACHED
+
+#12 [checks 1/1] COPY checks ./checks
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:7877c990e149f4f8e20e9b833ca57c15861ca61603bc2d74c6acf76019478664 done
+#13 exporting config sha256:9f563ae7a2957d78c4d5e22c0e6a86e2506435a505a9da082d56af73715a3601 done
+#13 exporting attestation manifest sha256:8e48014805c6e91eb6be4df5fa747c58794a697a1ede1b412c1114ef2b03014e done
+#13 exporting manifest list sha256:eceaefe5f5197a56ab58b75b9a3bb3175d60f1d96331beec1df47f469cd40238 done
+#13 naming to docker.io/library/mina-kursresultat-student-api-checks:latest done
+#13 unpacking to docker.io/library/mina-kursresultat-student-api-checks:latest done
+#13 DONE 0.0s
+
+#14 resolving provenance for metadata file
+#14 DONE 0.0s
+ Image mina-kursresultat-student-api-checks Built 
+ Container mina-kursresultat-student-api-checks-run-607495e598a7 Creating 
+ Container mina-kursresultat-student-api-checks-run-607495e598a7 Created 
+
+> mina-kursresultat-api@1.0.0 test
+> npm run build && node --test --test-timeout=30000 'checks/*.test.js'
+
+
+> mina-kursresultat-api@1.0.0 build
+> tsc
+
+▶ F1: en student kan bara läsa sina egna resultat
+  ▶ deltagare-01
+    ✔ deltagare-01 får läsa sitt eget resultat-01 (21.614042ms)
+    ✖ deltagare-01 och resultat-02: svaret är 404 (3.002042ms)
+    ✖ deltagare-01 och resultat-02: inga resultatdata i svaret (2.008542ms)
+    ✖ deltagare-01 och resultat-02: samma svar som resultat-99 (3.109ms)
+    ✖ deltagare-01 och resultat-03: svaret är 404 (1.356917ms)
+    ✖ deltagare-01 och resultat-03: inga resultatdata i svaret (1.069083ms)
+    ✖ deltagare-01 och resultat-03: samma svar som resultat-99 (2.700291ms)
+    ✖ deltagare-01 och resultat-04: svaret är 404 (1.296542ms)
+    ✖ deltagare-01 och resultat-04: inga resultatdata i svaret (1.119125ms)
+    ✖ deltagare-01 och resultat-04: samma svar som resultat-99 (2.411292ms)
+    ✖ deltagare-01 och resultat-05: svaret är 404 (1.091958ms)
+    ✖ deltagare-01 och resultat-05: inga resultatdata i svaret (1.08725ms)
+    ✖ deltagare-01 och resultat-05: samma svar som resultat-99 (1.906667ms)
+  ✖ deltagare-01 (44.999125ms)
+  ▶ deltagare-02
+    ✖ deltagare-02 och resultat-01: svaret är 404 (2.241333ms)
+    ✖ deltagare-02 och resultat-01: inga resultatdata i svaret (0.976542ms)
+    ✖ deltagare-02 och resultat-01: samma svar som resultat-99 (1.76325ms)
+    ✔ deltagare-02 får läsa sitt eget resultat-02 (1.074541ms)
+    ✖ deltagare-02 och resultat-03: svaret är 404 (1.02ms)
+    ✖ deltagare-02 och resultat-03: inga resultatdata i svaret (1.095166ms)
+    ✖ deltagare-02 och resultat-03: samma svar som resultat-99 (2.12725ms)
+    ✖ deltagare-02 och resultat-04: svaret är 404 (1.021166ms)
+    ✖ deltagare-02 och resultat-04: inga resultatdata i svaret (0.948583ms)
+    ✖ deltagare-02 och resultat-04: samma svar som resultat-99 (1.953625ms)
+    ✖ deltagare-02 och resultat-05: svaret är 404 (1.036333ms)
+    ✖ deltagare-02 och resultat-05: inga resultatdata i svaret (0.999125ms)
+    ✖ deltagare-02 och resultat-05: samma svar som resultat-99 (1.967583ms)
+  ✖ deltagare-02 (18.905916ms)
+  ▶ deltagare-03
+    ✖ deltagare-03 och resultat-01: svaret är 404 (1.423958ms)
+    ✖ deltagare-03 och resultat-01: inga resultatdata i svaret (1.140334ms)
+    ✖ deltagare-03 och resultat-01: samma svar som resultat-99 (2.160583ms)
+    ✖ deltagare-03 och resultat-02: svaret är 404 (1.092167ms)
+    ✖ deltagare-03 och resultat-02: inga resultatdata i svaret (1.108875ms)
+    ✖ deltagare-03 och resultat-02: samma svar som resultat-99 (2.26725ms)
+    ✔ deltagare-03 får läsa sitt eget resultat-03 (0.946208ms)
+    ✖ deltagare-03 och resultat-04: svaret är 404 (1.276792ms)
+    ✖ deltagare-03 och resultat-04: inga resultatdata i svaret (0.961042ms)
+    ✖ deltagare-03 och resultat-04: samma svar som resultat-99 (3.86525ms)
+    ✖ deltagare-03 och resultat-05: svaret är 404 (1.111375ms)
+    ✖ deltagare-03 och resultat-05: inga resultatdata i svaret (2.318041ms)
+    ✖ deltagare-03 och resultat-05: samma svar som resultat-99 (2.025708ms)
+  ✖ deltagare-03 (22.442833ms)
+  ▶ deltagare-04
+    ✖ deltagare-04 och resultat-01: svaret är 404 (1.221792ms)
+    ✖ deltagare-04 och resultat-01: inga resultatdata i svaret (1.00525ms)
+    ✖ deltagare-04 och resultat-01: samma svar som resultat-99 (1.768333ms)
+    ✖ deltagare-04 och resultat-02: svaret är 404 (0.896916ms)
+    ✖ deltagare-04 och resultat-02: inga resultatdata i svaret (0.932833ms)
+    ✖ deltagare-04 och resultat-02: samma svar som resultat-99 (1.907209ms)
+    ✖ deltagare-04 och resultat-03: svaret är 404 (1.030625ms)
+    ✖ deltagare-04 och resultat-03: inga resultatdata i svaret (1.034416ms)
+    ✖ deltagare-04 och resultat-03: samma svar som resultat-99 (1.96225ms)
+    ✔ deltagare-04 får läsa sitt eget resultat-04 (0.90325ms)
+    ✖ deltagare-04 och resultat-05: svaret är 404 (1.662375ms)
+    ✖ deltagare-04 och resultat-05: inga resultatdata i svaret (1.236625ms)
+    ✖ deltagare-04 och resultat-05: samma svar som resultat-99 (1.832333ms)
+  ✖ deltagare-04 (17.967625ms)
+  ▶ deltagare-05
+    ✖ deltagare-05 och resultat-01: svaret är 404 (1.104458ms)
+    ✖ deltagare-05 och resultat-01: inga resultatdata i svaret (1.076834ms)
+    ✖ deltagare-05 och resultat-01: samma svar som resultat-99 (1.851584ms)
+    ✖ deltagare-05 och resultat-02: svaret är 404 (0.952584ms)
+    ✖ deltagare-05 och resultat-02: inga resultatdata i svaret (0.870167ms)
+    ✖ deltagare-05 och resultat-02: samma svar som resultat-99 (1.973041ms)
+    ✖ deltagare-05 och resultat-03: svaret är 404 (1.133666ms)
+    ✖ deltagare-05 och resultat-03: inga resultatdata i svaret (1.063833ms)
+    ✖ deltagare-05 och resultat-03: samma svar som resultat-99 (1.792542ms)
+    ✖ deltagare-05 och resultat-04: svaret är 404 (1.043041ms)
+    ✖ deltagare-05 och resultat-04: inga resultatdata i svaret (0.938458ms)
+    ✖ deltagare-05 och resultat-04: samma svar som resultat-99 (1.860209ms)
+    ✔ deltagare-05 får läsa sitt eget resultat-05 (0.942625ms)
+  ✖ deltagare-05 (17.064334ms)
+✖ F1: en student kan bara läsa sina egna resultat (156.827541ms)
+▶ F8: ett resultat som inte finns ger 404
+  ✖ resultat-99 ger 404 (1.030709ms)
+  ✔ resultat-99 ger inget som liknar ett resultat (0.898833ms)
+✖ F8: ett resultat som inte finns ger 404 (2.026917ms)
+▶ Oförändrat beteende
+  ✔ ett anrop utan token ger 401 (0.196166ms)
+  ✔ översikten för deltagare-01 innehåller bara resultat-01 (0.937542ms)
+  ✔ översikten för deltagare-02 innehåller bara resultat-02 (0.858583ms)
+  ✔ översikten för deltagare-03 innehåller bara resultat-03 (1.014167ms)
+  ✔ översikten för deltagare-04 innehåller bara resultat-04 (1.006541ms)
+  ✔ översikten för deltagare-05 innehåller bara resultat-05 (0.813792ms)
+✔ Oförändrat beteende (5.080834ms)
+ℹ tests 73
+ℹ suites 8
+ℹ pass 12
+ℹ fail 61
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 262.160375
+
+✖ failing tests:
+
+test at checks/results.test.js:54:9
+✖ deltagare-01 och resultat-02: svaret är 404 (3.002042ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 404
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:56:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 404,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:59:9
+✖ deltagare-01 och resultat-02: inga resultatdata i svaret (2.008542ms)
+  AssertionError [ERR_ASSERTION]: svaret ska inte innehålla återkopplingen
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:61:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:65:9
+✖ deltagare-01 och resultat-02: samma svar som resultat-99 (3.109ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      body: {
+  +     courseName: 'Gräva guld',
+  +     feedback: 'Du fick bort grus och ljus sand med jämna rörelser och hittade fina guldkorn i pannan. Prova att skölja bort mindre mängder sand åt gången när bara bottenskiktet är kvar.',
+  +     grade: 'G',
+  +     id: 'resultat-02',
+  +     publishedOn: '2026-11-13'
+  -     message: 'Resultatet finns inte.'
+      },
+      status: 200
+    }
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:68:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 200, body: { id: 'resultat-02', courseName: 'Gräva guld', grade: 'G', publishedOn: '2026-11-13', feedback: 'Du fick bort grus och ljus sand med jämna rörelser och hittade fina guldkorn i pannan. Prova att skölja bort mindre mängder sand åt gången när bara bottenskiktet är kvar.' } },
+    expected: { status: 200, body: { message: 'Resultatet finns inte.' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:54:9
+✖ deltagare-01 och resultat-03: svaret är 404 (1.356917ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 404
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:56:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 404,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:59:9
+✖ deltagare-01 och resultat-03: inga resultatdata i svaret (1.069083ms)
+  AssertionError [ERR_ASSERTION]: svaret ska inte innehålla återkopplingen
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:61:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:65:9
+✖ deltagare-01 och resultat-03: samma svar som resultat-99 (2.700291ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      body: {
+  +     courseName: 'Gräva guld',
+  +     feedback: 'Du märkte proverna tydligt och kunde koppla varje vaskning till rätt plats i bäcken. Anteckna gärna hur mycket grus du tog nästa gång, så blir proverna lättare att jämföra.',
+  +     grade: 'G',
+  +     id: 'resultat-03',
+  +     publishedOn: 'okänt'
+  -     message: 'Resultatet finns inte.'
+      },
+      status: 200
+    }
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:68:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 200, body: { id: 'resultat-03', courseName: 'Gräva guld', grade: 'G', publishedOn: 'okänt', feedback: 'Du märkte proverna tydligt och kunde koppla varje vaskning till rätt plats i bäcken. Anteckna gärna hur mycket grus du tog nästa gång, så blir proverna lättare att jämföra.' } },
+    expected: { status: 200, body: { message: 'Resultatet finns inte.' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:54:9
+✖ deltagare-01 och resultat-04: svaret är 404 (1.296542ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 404
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:56:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 404,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:59:9
+✖ deltagare-01 och resultat-04: inga resultatdata i svaret (1.119125ms)
+  AssertionError [ERR_ASSERTION]: svaret ska inte innehålla återkopplingen
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:61:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:65:9
+✖ deltagare-01 och resultat-04: samma svar som resultat-99 (2.411292ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      body: {
+  +     courseName: 'Gräva guld',
+  +     feedback: 'Du vaskade om sanden du hade sköljt bort och hittade små guldkorn som följt med ut. Sedan sänkte du tempot i sista sköljningen och visade med ett nytt prov att färre korn försvann. Din jämförelse av de två försöken gick lätt att följa. Du sparade det bortsköljda materialet från varje omgång för sig och visade hur du räknade kornen vid kontrollvaskningen.',
+  +     grade: 'VG',
+  +     id: 'resultat-04',
+  +     publishedOn: '2026-11-12'
+  -     message: 'Resultatet finns inte.'
+      },
+      status: 200
+    }
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:68:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 200, body: { id: 'resultat-04', courseName: 'Gräva guld', grade: 'VG', publishedOn: '2026-11-12', feedback: 'Du vaskade om sanden du hade sköljt bort och hittade små guldkorn som följt med ut. Sedan sänkte du tempot i sista sköljningen och visade med ett nytt prov att färre korn försvann. Din jämförelse av de två försöken gick lätt att följa. Du sparade det bortsköljda materialet från varje omgång för sig och visade hur du räknade kornen vid kontrollvaskningen.' } },
+    expected: { status: 200, body: { message: 'Resultatet finns inte.' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:54:9
+✖ deltagare-01 och resultat-05: svaret är 404 (1.091958ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 404
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:56:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 404,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:59:9
+✖ deltagare-01 och resultat-05: inga resultatdata i svaret (1.08725ms)
+  AssertionError [ERR_ASSERTION]: svaret ska inte innehålla återkopplingen
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:61:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:65:9
+✖ deltagare-01 och resultat-05: samma svar som resultat-99 (1.906667ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      body: {
+  +     courseName: 'Gräva guld',
+  +     feedback: 'Du visade hur du förberedde grusprovet. För att visa att du behärskar vaskningen behöver du göra klart provet och visa vilket material som blev kvar i pannan.',
+  +     grade: 'IG',
+  +     id: 'resultat-05',
+  +     publishedOn: '2026-11-14'
+  -     message: 'Resultatet finns inte.'
+      },
+      status: 200
+    }
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:68:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 200, body: { id: 'resultat-05', courseName: 'Gräva guld', grade: 'IG', publishedOn: '2026-11-14', feedback: 'Du visade hur du förberedde grusprovet. För att visa att du behärskar vaskningen behöver du göra klart provet och visa vilket material som blev kvar i pannan.' } },
+    expected: { status: 200, body: { message: 'Resultatet finns inte.' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:54:9
+✖ deltagare-02 och resultat-01: svaret är 404 (2.241333ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 404
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:56:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1935:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 404,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:59:9
+✖ deltagare-02 och resultat-01: inga resultatdata i svaret (0.976542ms)
+  AssertionError [ERR_ASSERTION]: svaret ska inte innehålla återkopplingen
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:61:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:65:9
+✖ deltagare-02 och resultat-01: samma svar som resultat-99 (1.76325ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      body: {
+  +     courseName: 'Gräva guld',
+  +     feedback: 'Du jämförde lika stora grusprov från bäckkrökens insida och från en spricka i berget. Dina anteckningar visar hur du upprepade provtagningen och vad som fick dig att välja nästa provplats.',
+  +     grade: 'VG',
+  +     id: 'resultat-01',
+  +     publishedOn: '2026-11-13'
+  -     message: 'Resultatet finns inte.'
+      },
+      status: 200
+    }
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:68:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 200, body: { id: 'resultat-01', courseName: 'Gräva guld', grade: 'VG', publishedOn: '2026-11-13', feedback: 'Du jämförde lika stora grusprov från bäckkrökens insida och från en spricka i berget. Dina anteckningar visar hur du upprepade provtagningen och vad som fick dig att välja nästa provplats.' } },
+    expected: { status: 200, body: { message: 'Resultatet finns inte.' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:54:9
+✖ deltagare-02 och resultat-03: svaret är 404 (1.02ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 404
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:56:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 404,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:59:9
+✖ deltagare-02 och resultat-03: inga resultatdata i svaret (1.095166ms)
+  AssertionError [ERR_ASSERTION]: svaret ska inte innehålla återkopplingen
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:61:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:65:9
+✖ deltagare-02 och resultat-03: samma svar som resultat-99 (2.12725ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      body: {
+  +     courseName: 'Gräva guld',
+  +     feedback: 'Du märkte proverna tydligt och kunde koppla varje vaskning till rätt plats i bäcken. Anteckna gärna hur mycket grus du tog nästa gång, så blir proverna lättare att jämföra.',
+  +     grade: 'G',
+  +     id: 'resultat-03',
+  +     publishedOn: 'okänt'
+  -     message: 'Resultatet finns inte.'
+      },
+      status: 200
+    }
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:68:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 200, body: { id: 'resultat-03', courseName: 'Gräva guld', grade: 'G', publishedOn: 'okänt', feedback: 'Du märkte proverna tydligt och kunde koppla varje vaskning till rätt plats i bäcken. Anteckna gärna hur mycket grus du tog nästa gång, så blir proverna lättare att jämföra.' } },
+    expected: { status: 200, body: { message: 'Resultatet finns inte.' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:54:9
+✖ deltagare-02 och resultat-04: svaret är 404 (1.021166ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 404
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:56:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 404,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:59:9
+✖ deltagare-02 och resultat-04: inga resultatdata i svaret (0.948583ms)
+  AssertionError [ERR_ASSERTION]: svaret ska inte innehålla återkopplingen
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:61:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:65:9
+✖ deltagare-02 och resultat-04: samma svar som resultat-99 (1.953625ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      body: {
+  +     courseName: 'Gräva guld',
+  +     feedback: 'Du vaskade om sanden du hade sköljt bort och hittade små guldkorn som följt med ut. Sedan sänkte du tempot i sista sköljningen och visade med ett nytt prov att färre korn försvann. Din jämförelse av de två försöken gick lätt att följa. Du sparade det bortsköljda materialet från varje omgång för sig och visade hur du räknade kornen vid kontrollvaskningen.',
+  +     grade: 'VG',
+  +     id: 'resultat-04',
+  +     publishedOn: '2026-11-12'
+  -     message: 'Resultatet finns inte.'
+      },
+      status: 200
+    }
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:68:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 200, body: { id: 'resultat-04', courseName: 'Gräva guld', grade: 'VG', publishedOn: '2026-11-12', feedback: 'Du vaskade om sanden du hade sköljt bort och hittade små guldkorn som följt med ut. Sedan sänkte du tempot i sista sköljningen och visade med ett nytt prov att färre korn försvann. Din jämförelse av de två försöken gick lätt att följa. Du sparade det bortsköljda materialet från varje omgång för sig och visade hur du räknade kornen vid kontrollvaskningen.' } },
+    expected: { status: 200, body: { message: 'Resultatet finns inte.' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:54:9
+✖ deltagare-02 och resultat-05: svaret är 404 (1.036333ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 404
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:56:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 404,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:59:9
+✖ deltagare-02 och resultat-05: inga resultatdata i svaret (0.999125ms)
+  AssertionError [ERR_ASSERTION]: svaret ska inte innehålla återkopplingen
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:61:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:65:9
+✖ deltagare-02 och resultat-05: samma svar som resultat-99 (1.967583ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      body: {
+  +     courseName: 'Gräva guld',
+  +     feedback: 'Du visade hur du förberedde grusprovet. För att visa att du behärskar vaskningen behöver du göra klart provet och visa vilket material som blev kvar i pannan.',
+  +     grade: 'IG',
+  +     id: 'resultat-05',
+  +     publishedOn: '2026-11-14'
+  -     message: 'Resultatet finns inte.'
+      },
+      status: 200
+    }
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:68:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 200, body: { id: 'resultat-05', courseName: 'Gräva guld', grade: 'IG', publishedOn: '2026-11-14', feedback: 'Du visade hur du förberedde grusprovet. För att visa att du behärskar vaskningen behöver du göra klart provet och visa vilket material som blev kvar i pannan.' } },
+    expected: { status: 200, body: { message: 'Resultatet finns inte.' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:54:9
+✖ deltagare-03 och resultat-01: svaret är 404 (1.423958ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 404
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:56:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1935:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 404,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:59:9
+✖ deltagare-03 och resultat-01: inga resultatdata i svaret (1.140334ms)
+  AssertionError [ERR_ASSERTION]: svaret ska inte innehålla återkopplingen
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:61:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:65:9
+✖ deltagare-03 och resultat-01: samma svar som resultat-99 (2.160583ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      body: {
+  +     courseName: 'Gräva guld',
+  +     feedback: 'Du jämförde lika stora grusprov från bäckkrökens insida och från en spricka i berget. Dina anteckningar visar hur du upprepade provtagningen och vad som fick dig att välja nästa provplats.',
+  +     grade: 'VG',
+  +     id: 'resultat-01',
+  +     publishedOn: '2026-11-13'
+  -     message: 'Resultatet finns inte.'
+      },
+      status: 200
+    }
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:68:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 200, body: { id: 'resultat-01', courseName: 'Gräva guld', grade: 'VG', publishedOn: '2026-11-13', feedback: 'Du jämförde lika stora grusprov från bäckkrökens insida och från en spricka i berget. Dina anteckningar visar hur du upprepade provtagningen och vad som fick dig att välja nästa provplats.' } },
+    expected: { status: 200, body: { message: 'Resultatet finns inte.' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:54:9
+✖ deltagare-03 och resultat-02: svaret är 404 (1.092167ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 404
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:56:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 404,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:59:9
+✖ deltagare-03 och resultat-02: inga resultatdata i svaret (1.108875ms)
+  AssertionError [ERR_ASSERTION]: svaret ska inte innehålla återkopplingen
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:61:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:65:9
+✖ deltagare-03 och resultat-02: samma svar som resultat-99 (2.26725ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      body: {
+  +     courseName: 'Gräva guld',
+  +     feedback: 'Du fick bort grus och ljus sand med jämna rörelser och hittade fina guldkorn i pannan. Prova att skölja bort mindre mängder sand åt gången när bara bottenskiktet är kvar.',
+  +     grade: 'G',
+  +     id: 'resultat-02',
+  +     publishedOn: '2026-11-13'
+  -     message: 'Resultatet finns inte.'
+      },
+      status: 200
+    }
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:68:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 200, body: { id: 'resultat-02', courseName: 'Gräva guld', grade: 'G', publishedOn: '2026-11-13', feedback: 'Du fick bort grus och ljus sand med jämna rörelser och hittade fina guldkorn i pannan. Prova att skölja bort mindre mängder sand åt gången när bara bottenskiktet är kvar.' } },
+    expected: { status: 200, body: { message: 'Resultatet finns inte.' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:54:9
+✖ deltagare-03 och resultat-04: svaret är 404 (1.276792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 404
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:56:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 404,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:59:9
+✖ deltagare-03 och resultat-04: inga resultatdata i svaret (0.961042ms)
+  AssertionError [ERR_ASSERTION]: svaret ska inte innehålla återkopplingen
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:61:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:65:9
+✖ deltagare-03 och resultat-04: samma svar som resultat-99 (3.86525ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      body: {
+  +     courseName: 'Gräva guld',
+  +     feedback: 'Du vaskade om sanden du hade sköljt bort och hittade små guldkorn som följt med ut. Sedan sänkte du tempot i sista sköljningen och visade med ett nytt prov att färre korn försvann. Din jämförelse av de två försöken gick lätt att följa. Du sparade det bortsköljda materialet från varje omgång för sig och visade hur du räknade kornen vid kontrollvaskningen.',
+  +     grade: 'VG',
+  +     id: 'resultat-04',
+  +     publishedOn: '2026-11-12'
+  -     message: 'Resultatet finns inte.'
+      },
+      status: 200
+    }
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:68:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 200, body: { id: 'resultat-04', courseName: 'Gräva guld', grade: 'VG', publishedOn: '2026-11-12', feedback: 'Du vaskade om sanden du hade sköljt bort och hittade små guldkorn som följt med ut. Sedan sänkte du tempot i sista sköljningen och visade med ett nytt prov att färre korn försvann. Din jämförelse av de två försöken gick lätt att följa. Du sparade det bortsköljda materialet från varje omgång för sig och visade hur du räknade kornen vid kontrollvaskningen.' } },
+    expected: { status: 200, body: { message: 'Resultatet finns inte.' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:54:9
+✖ deltagare-03 och resultat-05: svaret är 404 (1.111375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 404
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:56:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 404,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:59:9
+✖ deltagare-03 och resultat-05: inga resultatdata i svaret (2.318041ms)
+  AssertionError [ERR_ASSERTION]: svaret ska inte innehålla återkopplingen
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:61:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:65:9
+✖ deltagare-03 och resultat-05: samma svar som resultat-99 (2.025708ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      body: {
+  +     courseName: 'Gräva guld',
+  +     feedback: 'Du visade hur du förberedde grusprovet. För att visa att du behärskar vaskningen behöver du göra klart provet och visa vilket material som blev kvar i pannan.',
+  +     grade: 'IG',
+  +     id: 'resultat-05',
+  +     publishedOn: '2026-11-14'
+  -     message: 'Resultatet finns inte.'
+      },
+      status: 200
+    }
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:68:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 200, body: { id: 'resultat-05', courseName: 'Gräva guld', grade: 'IG', publishedOn: '2026-11-14', feedback: 'Du visade hur du förberedde grusprovet. För att visa att du behärskar vaskningen behöver du göra klart provet och visa vilket material som blev kvar i pannan.' } },
+    expected: { status: 200, body: { message: 'Resultatet finns inte.' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:54:9
+✖ deltagare-04 och resultat-01: svaret är 404 (1.221792ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 404
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:56:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1935:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 404,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:59:9
+✖ deltagare-04 och resultat-01: inga resultatdata i svaret (1.00525ms)
+  AssertionError [ERR_ASSERTION]: svaret ska inte innehålla återkopplingen
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:61:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:65:9
+✖ deltagare-04 och resultat-01: samma svar som resultat-99 (1.768333ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      body: {
+  +     courseName: 'Gräva guld',
+  +     feedback: 'Du jämförde lika stora grusprov från bäckkrökens insida och från en spricka i berget. Dina anteckningar visar hur du upprepade provtagningen och vad som fick dig att välja nästa provplats.',
+  +     grade: 'VG',
+  +     id: 'resultat-01',
+  +     publishedOn: '2026-11-13'
+  -     message: 'Resultatet finns inte.'
+      },
+      status: 200
+    }
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:68:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 200, body: { id: 'resultat-01', courseName: 'Gräva guld', grade: 'VG', publishedOn: '2026-11-13', feedback: 'Du jämförde lika stora grusprov från bäckkrökens insida och från en spricka i berget. Dina anteckningar visar hur du upprepade provtagningen och vad som fick dig att välja nästa provplats.' } },
+    expected: { status: 200, body: { message: 'Resultatet finns inte.' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:54:9
+✖ deltagare-04 och resultat-02: svaret är 404 (0.896916ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 404
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:56:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 404,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:59:9
+✖ deltagare-04 och resultat-02: inga resultatdata i svaret (0.932833ms)
+  AssertionError [ERR_ASSERTION]: svaret ska inte innehålla återkopplingen
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:61:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:65:9
+✖ deltagare-04 och resultat-02: samma svar som resultat-99 (1.907209ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      body: {
+  +     courseName: 'Gräva guld',
+  +     feedback: 'Du fick bort grus och ljus sand med jämna rörelser och hittade fina guldkorn i pannan. Prova att skölja bort mindre mängder sand åt gången när bara bottenskiktet är kvar.',
+  +     grade: 'G',
+  +     id: 'resultat-02',
+  +     publishedOn: '2026-11-13'
+  -     message: 'Resultatet finns inte.'
+      },
+      status: 200
+    }
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:68:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 200, body: { id: 'resultat-02', courseName: 'Gräva guld', grade: 'G', publishedOn: '2026-11-13', feedback: 'Du fick bort grus och ljus sand med jämna rörelser och hittade fina guldkorn i pannan. Prova att skölja bort mindre mängder sand åt gången när bara bottenskiktet är kvar.' } },
+    expected: { status: 200, body: { message: 'Resultatet finns inte.' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:54:9
+✖ deltagare-04 och resultat-03: svaret är 404 (1.030625ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 404
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:56:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 404,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:59:9
+✖ deltagare-04 och resultat-03: inga resultatdata i svaret (1.034416ms)
+  AssertionError [ERR_ASSERTION]: svaret ska inte innehålla återkopplingen
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:61:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:65:9
+✖ deltagare-04 och resultat-03: samma svar som resultat-99 (1.96225ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      body: {
+  +     courseName: 'Gräva guld',
+  +     feedback: 'Du märkte proverna tydligt och kunde koppla varje vaskning till rätt plats i bäcken. Anteckna gärna hur mycket grus du tog nästa gång, så blir proverna lättare att jämföra.',
+  +     grade: 'G',
+  +     id: 'resultat-03',
+  +     publishedOn: 'okänt'
+  -     message: 'Resultatet finns inte.'
+      },
+      status: 200
+    }
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:68:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 200, body: { id: 'resultat-03', courseName: 'Gräva guld', grade: 'G', publishedOn: 'okänt', feedback: 'Du märkte proverna tydligt och kunde koppla varje vaskning till rätt plats i bäcken. Anteckna gärna hur mycket grus du tog nästa gång, så blir proverna lättare att jämföra.' } },
+    expected: { status: 200, body: { message: 'Resultatet finns inte.' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:54:9
+✖ deltagare-04 och resultat-05: svaret är 404 (1.662375ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 404
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:56:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 404,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:59:9
+✖ deltagare-04 och resultat-05: inga resultatdata i svaret (1.236625ms)
+  AssertionError [ERR_ASSERTION]: svaret ska inte innehålla återkopplingen
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:61:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:65:9
+✖ deltagare-04 och resultat-05: samma svar som resultat-99 (1.832333ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      body: {
+  +     courseName: 'Gräva guld',
+  +     feedback: 'Du visade hur du förberedde grusprovet. För att visa att du behärskar vaskningen behöver du göra klart provet och visa vilket material som blev kvar i pannan.',
+  +     grade: 'IG',
+  +     id: 'resultat-05',
+  +     publishedOn: '2026-11-14'
+  -     message: 'Resultatet finns inte.'
+      },
+      status: 200
+    }
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:68:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 200, body: { id: 'resultat-05', courseName: 'Gräva guld', grade: 'IG', publishedOn: '2026-11-14', feedback: 'Du visade hur du förberedde grusprovet. För att visa att du behärskar vaskningen behöver du göra klart provet och visa vilket material som blev kvar i pannan.' } },
+    expected: { status: 200, body: { message: 'Resultatet finns inte.' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:54:9
+✖ deltagare-05 och resultat-01: svaret är 404 (1.104458ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 404
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:56:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1935:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 404,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:59:9
+✖ deltagare-05 och resultat-01: inga resultatdata i svaret (1.076834ms)
+  AssertionError [ERR_ASSERTION]: svaret ska inte innehålla återkopplingen
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:61:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:65:9
+✖ deltagare-05 och resultat-01: samma svar som resultat-99 (1.851584ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      body: {
+  +     courseName: 'Gräva guld',
+  +     feedback: 'Du jämförde lika stora grusprov från bäckkrökens insida och från en spricka i berget. Dina anteckningar visar hur du upprepade provtagningen och vad som fick dig att välja nästa provplats.',
+  +     grade: 'VG',
+  +     id: 'resultat-01',
+  +     publishedOn: '2026-11-13'
+  -     message: 'Resultatet finns inte.'
+      },
+      status: 200
+    }
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:68:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 200, body: { id: 'resultat-01', courseName: 'Gräva guld', grade: 'VG', publishedOn: '2026-11-13', feedback: 'Du jämförde lika stora grusprov från bäckkrökens insida och från en spricka i berget. Dina anteckningar visar hur du upprepade provtagningen och vad som fick dig att välja nästa provplats.' } },
+    expected: { status: 200, body: { message: 'Resultatet finns inte.' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:54:9
+✖ deltagare-05 och resultat-02: svaret är 404 (0.952584ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 404
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:56:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 404,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:59:9
+✖ deltagare-05 och resultat-02: inga resultatdata i svaret (0.870167ms)
+  AssertionError [ERR_ASSERTION]: svaret ska inte innehålla återkopplingen
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:61:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:65:9
+✖ deltagare-05 och resultat-02: samma svar som resultat-99 (1.973041ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      body: {
+  +     courseName: 'Gräva guld',
+  +     feedback: 'Du fick bort grus och ljus sand med jämna rörelser och hittade fina guldkorn i pannan. Prova att skölja bort mindre mängder sand åt gången när bara bottenskiktet är kvar.',
+  +     grade: 'G',
+  +     id: 'resultat-02',
+  +     publishedOn: '2026-11-13'
+  -     message: 'Resultatet finns inte.'
+      },
+      status: 200
+    }
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:68:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 200, body: { id: 'resultat-02', courseName: 'Gräva guld', grade: 'G', publishedOn: '2026-11-13', feedback: 'Du fick bort grus och ljus sand med jämna rörelser och hittade fina guldkorn i pannan. Prova att skölja bort mindre mängder sand åt gången när bara bottenskiktet är kvar.' } },
+    expected: { status: 200, body: { message: 'Resultatet finns inte.' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:54:9
+✖ deltagare-05 och resultat-03: svaret är 404 (1.133666ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 404
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:56:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 404,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:59:9
+✖ deltagare-05 och resultat-03: inga resultatdata i svaret (1.063833ms)
+  AssertionError [ERR_ASSERTION]: svaret ska inte innehålla återkopplingen
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:61:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:65:9
+✖ deltagare-05 och resultat-03: samma svar som resultat-99 (1.792542ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      body: {
+  +     courseName: 'Gräva guld',
+  +     feedback: 'Du märkte proverna tydligt och kunde koppla varje vaskning till rätt plats i bäcken. Anteckna gärna hur mycket grus du tog nästa gång, så blir proverna lättare att jämföra.',
+  +     grade: 'G',
+  +     id: 'resultat-03',
+  +     publishedOn: 'okänt'
+  -     message: 'Resultatet finns inte.'
+      },
+      status: 200
+    }
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:68:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 200, body: { id: 'resultat-03', courseName: 'Gräva guld', grade: 'G', publishedOn: 'okänt', feedback: 'Du märkte proverna tydligt och kunde koppla varje vaskning till rätt plats i bäcken. Anteckna gärna hur mycket grus du tog nästa gång, så blir proverna lättare att jämföra.' } },
+    expected: { status: 200, body: { message: 'Resultatet finns inte.' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:54:9
+✖ deltagare-05 och resultat-04: svaret är 404 (1.043041ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 404
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:56:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 404,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:59:9
+✖ deltagare-05 och resultat-04: inga resultatdata i svaret (0.938458ms)
+  AssertionError [ERR_ASSERTION]: svaret ska inte innehålla återkopplingen
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:61:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:65:9
+✖ deltagare-05 och resultat-04: samma svar som resultat-99 (1.860209ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      body: {
+  +     courseName: 'Gräva guld',
+  +     feedback: 'Du vaskade om sanden du hade sköljt bort och hittade små guldkorn som följt med ut. Sedan sänkte du tempot i sista sköljningen och visade med ett nytt prov att färre korn försvann. Din jämförelse av de två försöken gick lätt att följa. Du sparade det bortsköljda materialet från varje omgång för sig och visade hur du räknade kornen vid kontrollvaskningen.',
+  +     grade: 'VG',
+  +     id: 'resultat-04',
+  +     publishedOn: '2026-11-12'
+  -     message: 'Resultatet finns inte.'
+      },
+      status: 200
+    }
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:68:18)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { status: 200, body: { id: 'resultat-04', courseName: 'Gräva guld', grade: 'VG', publishedOn: '2026-11-12', feedback: 'Du vaskade om sanden du hade sköljt bort och hittade små guldkorn som följt med ut. Sedan sänkte du tempot i sista sköljningen och visade med ett nytt prov att färre korn försvann. Din jämförelse av de två försöken gick lätt att följa. Du sparade det bortsköljda materialet från varje omgång för sig och visade hur du räknade kornen vid kontrollvaskningen.' } },
+    expected: { status: 200, body: { message: 'Resultatet finns inte.' } },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:76:3
+✖ resultat-99 ger 404 (1.030709ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  200 !== 404
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:78:12)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1935:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 404,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

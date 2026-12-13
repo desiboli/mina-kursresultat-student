@@ -47,7 +47,7 @@ Fynden är numrerade efter hur allvarliga de är, inte efter när jag hittade de
 #### F1: Studenter kan läsa varandras kursresultat
 
 - **Vad händer:** När en student öppnar sitt resultat blir adressen `/resultat/resultat-01`, och id:t följer samma mönster för alla konton. Inloggad som deltagare 01 ändrade jag adressen till `/resultat/resultat-02` och fick se deltagare 02:s kurs, betyg och hela återkoppling. Samma sak fungerar för alla fem resultat. Med deltagare 01:s åtkomsttoken svarar API:t med status 200 och hela resultatet för `resultat-01` till `resultat-05`, fast översikten bara listar `resultat-01`. Bland annat går det att läsa deltagare 05:s IG och lärarens förklaring av vad som saknas.
-- **Förväntat:** En student ser bara sina egna resultat. API:t ska neka anrop till någon annans resultat och svara likadant som för ett resultat som inte finns, alltså `404`. Annars avslöjar svaret vilka id:n som finns.
+- **Förväntat:** En student ser bara sina egna resultat. API:t ska svara `404` både när resultatet tillhör någon annan och när det inte finns, så att svaren inte går att skilja åt. Annars avslöjar svaret vilka id:n som finns. I dag svarar API:t status 200 även för ett resultat som inte finns, se F8.
 - **Så återskapar du det:**
   1. Starta appen enligt avsnitt 3.1 och öppna <http://localhost:5173>.
   2. Logga in som `deltagare01@example.test` med lösenordet `Kursdemo2026!`.
@@ -57,8 +57,8 @@ Fynden är numrerade efter hur allvarliga de är, inte efter när jag hittade de
 - **Vem påverkas och när det spelar roll:** Alla studenter. Varje students betyg och återkoppling kan läsas av vilken annan inloggad student som helst. Det enda som krävs är ett konto. Mönstret syns i den egna adressraden, så ingen teknisk kunskap behövs. Utan inloggning svarar API:t `401`, så risken gäller inloggade användare. Betyg och lärarens återkoppling är personuppgifter, och ett IG med en beskrivning av vad studenten inte klarade är känsligt för den enskilde. Med riktiga resultat skulle det vara en personuppgiftsincident. Det bryter också mot appens grundkrav, att varje student bara ska komma åt sina egna uppgifter.
 - **Orsak i koden:** Inloggningen kontrolleras, men inte vem resultatet tillhör.
   - **Detaljanropet frågar inte efter ägaren.** `api/src/server.ts:26–31` anropar `getResult(c.req.param('id'))` utan den inloggade studentens id.
-  - **Resultatet hämtas bara på id.** `getResult` (`api/src/results.ts:63–64`) söker på id och jämför aldrig med `ownerId`.
-  - **Översikten har kontrollen, men detaljanropet saknar den.** Översikten filtrerar på `participantId` (`api/src/server.ts:25`).
+  - **Resultatet hämtas bara på id.** `getResult` (`api/src/results.ts:63–64`) söker på id och jämför aldrig med `ownerId`. Funktionen tar dessutom bort `ownerId` ur svaret (`api/src/results.ts:67–68`), så routen kan inte heller kontrollera ägaren i efterhand.
+  - **Översikten har kontrollen, men detaljanropet saknar den.** `api/src/server.ts:25` skickar den inloggade studentens id till `listResultsFor`, som filtrerar på `ownerId` (`api/src/results.ts:58`).
   - **Adressen är inte felet.** Att varje resultat har en egen adress är normalt. De förutsägbara id:na gör felet lätt att hitta, men de är inte orsaken. Slumpmässiga id:n skulle bara dölja problemet, eftersom en adress som sprids, till exempel i en skärmbild eller en webbläsarhistorik, fortfarande skulle visa resultatet. Därför ska kontrollen ligga i API:t.
 
 #### F2: Detaljvyn visar G när studenten har fått IG

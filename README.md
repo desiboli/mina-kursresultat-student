@@ -47,3 +47,9 @@ Kör frontendens detaljtest med Docker.
 ```sh
 docker-compose run --rm --build frontend-checks
 ```
+
+Kör API:ts tester med Docker.
+
+```sh
+docker-compose run --rm --build api-checks
+```

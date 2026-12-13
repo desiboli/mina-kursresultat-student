@@ -60,8 +60,8 @@ export function listResultsFor(participantId: string) {
       ({ id, courseName, grade, publishedOn, ownerId, feedback }))
 }
 
-export function getResult(id: string) {
-  const result = results.find((result) => result.id === id)
+export function getResult(id: string, participantId: string) {
+  const result = results.find((result) => result.id === id && result.ownerId === participantId)
   if (!result) return undefined
 
   const { courseName, grade, publishedOn, detailPublishedOn, feedback } = result

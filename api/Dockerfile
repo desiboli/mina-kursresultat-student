@@ -1,9 +1,15 @@
-FROM node:24-alpine AS build
+FROM node:24-alpine AS source
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY tsconfig.json ./
 COPY src ./src
+
+FROM source AS checks
+COPY checks ./checks
+CMD ["npm", "test"]
+
+FROM source AS build
 RUN npm run build && npm prune --omit=dev
 
 FROM node:24-alpine

@@ -6,7 +6,8 @@
   "scripts": {
     "check": "tsc --noEmit",
     "build": "tsc",
-    "start": "node dist/server.js"
+    "start": "node dist/server.js",
+    "test": "npm run build && node --test --test-timeout=30000 'checks/*.test.js'"
   },
   "dependencies": {
     "@hono/node-server": "2.1.8",
