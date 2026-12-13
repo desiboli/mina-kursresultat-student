@@ -4,7 +4,6 @@ type CourseResult = {
   courseName: string
   grade: 'IG' | 'G' | 'VG'
   publishedOn: string
-  detailPublishedOn?: string
   feedback: string
 }
 
@@ -32,7 +31,6 @@ const results: readonly CourseResult[] = [
     courseName: 'Gräva guld',
     grade: 'G',
     publishedOn: '2026-11-12',
-    detailPublishedOn: 'okänt',
     feedback: 'Du märkte proverna tydligt och kunde koppla varje vaskning till rätt plats i bäcken. Anteckna gärna hur mycket grus du tog nästa gång, så blir proverna lättare att jämföra.',
   },
   {
@@ -64,6 +62,6 @@ export function getResult(id: string, participantId: string) {
   const result = results.find((result) => result.id === id && result.ownerId === participantId)
   if (!result) return undefined
 
-  const { courseName, grade, publishedOn, detailPublishedOn, feedback } = result
-  return { id, courseName, grade, publishedOn: detailPublishedOn ?? publishedOn, feedback }
+  const { courseName, grade, publishedOn, feedback } = result
+  return { id, courseName, grade, publishedOn, feedback }
 }

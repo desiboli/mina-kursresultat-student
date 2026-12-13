@@ -3,12 +3,13 @@ import { after, before, describe, test } from 'node:test'
 import { startTestApi } from './support.js'
 
 // Testdata från api/src/results.ts. Varje ägare är userID för samma konto i dex/config.yaml.
+// publishedOn är publiceringsdatumet som översikten visar.
 const results = [
-  { id: 'resultat-01', ownerId: 'deltagare-01', grade: 'VG', feedbackStart: 'Du jämförde lika stora grusprov' },
-  { id: 'resultat-02', ownerId: 'deltagare-02', grade: 'G', feedbackStart: 'Du fick bort grus och ljus sand' },
-  { id: 'resultat-03', ownerId: 'deltagare-03', grade: 'G', feedbackStart: 'Du märkte proverna tydligt' },
-  { id: 'resultat-04', ownerId: 'deltagare-04', grade: 'VG', feedbackStart: 'Du vaskade om sanden' },
-  { id: 'resultat-05', ownerId: 'deltagare-05', grade: 'IG', feedbackStart: 'Du visade hur du förberedde grusprovet' },
+  { id: 'resultat-01', ownerId: 'deltagare-01', grade: 'VG', publishedOn: '2026-11-13', feedbackStart: 'Du jämförde lika stora grusprov' },
+  { id: 'resultat-02', ownerId: 'deltagare-02', grade: 'G', publishedOn: '2026-11-13', feedbackStart: 'Du fick bort grus och ljus sand' },
+  { id: 'resultat-03', ownerId: 'deltagare-03', grade: 'G', publishedOn: '2026-11-12', feedbackStart: 'Du märkte proverna tydligt' },
+  { id: 'resultat-04', ownerId: 'deltagare-04', grade: 'VG', publishedOn: '2026-11-12', feedbackStart: 'Du vaskade om sanden' },
+  { id: 'resultat-05', ownerId: 'deltagare-05', grade: 'IG', publishedOn: '2026-11-14', feedbackStart: 'Du visade hur du förberedde grusprovet' },
 ]
 const students = results.map((result) => result.ownerId)
 const courseName = 'Gräva guld'
@@ -82,6 +83,43 @@ describe('F8: ett resultat som inte finns ger 404', () => {
     const { body } = await api.get(`/api/results/${missingId}`, 'deltagare-01')
     assertNoResultFields(body)
   })
+})
+
+// Detaljvyn formaterar datumet med new Date (frontend/src/results.tsx:8). Ett värde som inte är
+// ett verkligt kalenderdatum på formen ÅÅÅÅ-MM-DD får vyn att krascha.
+function isCalendarDate(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false
+  const date = new Date(value)
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value
+}
+
+describe('F5: detaljvyn får samma giltiga publiceringsdatum som översikten', () => {
+  for (const result of results) {
+    const path = `/api/results/${result.id}`
+
+    test(`${result.ownerId} och ${result.id}: publiceringsdatumet är ${result.publishedOn}`, async () => {
+      const { status, body } = await api.get(path, result.ownerId)
+      assert.equal(status, 200)
+      assert.equal(body.publishedOn, result.publishedOn)
+    })
+
+    test(`${result.ownerId} och ${result.id}: publiceringsdatumet är ett giltigt datum`, async () => {
+      const { body } = await api.get(path, result.ownerId)
+      assert.ok(
+        isCalendarDate(body.publishedOn),
+        `publiceringsdatumet ska vara ett datum på formen ÅÅÅÅ-MM-DD, inte ${JSON.stringify(body.publishedOn)}`,
+      )
+    })
+
+    test(`${result.ownerId} och ${result.id}: samma publiceringsdatum som i översikten`, async () => {
+      const detail = await api.get(path, result.ownerId)
+      const overview = await api.get('/api/results', result.ownerId)
+      assert.equal(overview.status, 200)
+      const listed = overview.body.results.find(({ id }) => id === result.id)
+      assert.ok(listed, `översikten ska innehålla ${result.id}`)
+      assert.equal(detail.body.publishedOn, listed.publishedOn)
+    })
+  }
 })
 
 describe('Oförändrat beteende', () => {
