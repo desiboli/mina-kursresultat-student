@@ -1,0 +1,95 @@
+ Image mina-kursresultat-student-api-checks Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 630B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 515B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24-alpine
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 58B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 480B done
+#5 DONE 0.0s
+
+#6 [source 1/6] FROM docker.io/library/node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4
+#6 resolve docker.io/library/node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 done
+#6 DONE 0.0s
+
+#7 [source 2/6] WORKDIR /app
+#7 CACHED
+
+#8 [source 4/6] RUN npm ci
+#8 CACHED
+
+#9 [source 3/6] COPY package.json package-lock.json ./
+#9 CACHED
+
+#10 [source 6/6] COPY src ./src
+#10 CACHED
+
+#11 [source 5/6] COPY tsconfig.json ./
+#11 CACHED
+
+#12 [checks 1/1] COPY checks ./checks
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:7048a299bc196180750a8d7121bd5be69848442a8705b9793b087f6ea779fe8b done
+#13 exporting config sha256:a34985fb713d7f9a76f1c54bab0a6a45489b5e385823cca680e9baca75a121ee done
+#13 exporting attestation manifest sha256:e20e1a01edb860e7f5e28458851c5ab85a1bf9d413df65e9c5daf2a768e704de done
+#13 exporting manifest list sha256:e14fddb921b9fe5357630468b1746b15b90afd3018904a3a3fae88692094997a done
+#13 naming to docker.io/library/mina-kursresultat-student-api-checks:latest done
+#13 unpacking to docker.io/library/mina-kursresultat-student-api-checks:latest done
+#13 DONE 0.0s
+
+#14 resolving provenance for metadata file
+#14 DONE 0.0s
+ Image mina-kursresultat-student-api-checks Built 
+ Container mina-kursresultat-student-api-checks-run-2049f8305976 Creating 
+ Container mina-kursresultat-student-api-checks-run-2049f8305976 Created 
+
+> mina-kursresultat-api@1.0.0 build
+> tsc
+
+▶ F4: underlag som lämnar teamet innehåller ingen token och inga personuppgifter
+  ▶ översikten, 200
+    ✔ ingen del av token finns kvar (0.737958ms)
+    ℹ rensningssteg: dist/underlag.js
+    ✔ inga personuppgifter finns kvar (0.152166ms)
+    ✔ underlaget går fortfarande att felsöka med (1.254125ms)
+  ✔ översikten, 200 (20.276792ms)
+  ▶ eget resultat, 200
+    ✔ ingen del av token finns kvar (0.134417ms)
+    ℹ rensningssteg: dist/underlag.js
+    ✔ inga personuppgifter finns kvar (0.059166ms)
+    ✔ underlaget går fortfarande att felsöka med (0.114041ms)
+  ✔ eget resultat, 200 (4.298041ms)
+  ▶ resultat som inte finns, 404
+    ✔ ingen del av token finns kvar (0.104375ms)
+    ℹ rensningssteg: dist/underlag.js
+    ✔ inga personuppgifter finns kvar (0.035417ms)
+    ✔ underlaget går fortfarande att felsöka med (0.061667ms)
+  ✔ resultat som inte finns, 404 (1.769833ms)
+  ▶ token som har gått ut, 401
+    ✔ ingen del av token finns kvar (0.08775ms)
+    ℹ rensningssteg: dist/underlag.js
+    ✔ inga personuppgifter finns kvar (0.026ms)
+    ✔ underlaget går fortfarande att felsöka med (0.035792ms)
+  ✔ token som har gått ut, 401 (1.576292ms)
+✔ F4: underlag som lämnar teamet innehåller ingen token och inga personuppgifter (90.513458ms)
+ℹ tests 12
+ℹ suites 5
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 172.500709

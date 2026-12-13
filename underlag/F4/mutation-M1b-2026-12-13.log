@@ -1,0 +1,207 @@
+# Mutation M1b kl. 21:05: 'authorization' borttagen ur credentialHeaders och JWT-mönstret avstängt i src/underlag.ts (sed i testcontainern, repot oförändrat).
+
+ Image mina-kursresultat-student-api-checks Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 630B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 515B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24-alpine
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 58B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 480B done
+#5 DONE 0.0s
+
+#6 [source 1/6] FROM docker.io/library/node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4
+#6 resolve docker.io/library/node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 done
+#6 DONE 0.0s
+
+#7 [source 5/6] COPY tsconfig.json ./
+#7 CACHED
+
+#8 [source 6/6] COPY src ./src
+#8 CACHED
+
+#9 [source 2/6] WORKDIR /app
+#9 CACHED
+
+#10 [source 3/6] COPY package.json package-lock.json ./
+#10 CACHED
+
+#11 [source 4/6] RUN npm ci
+#11 CACHED
+
+#12 [checks 1/1] COPY checks ./checks
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:7048a299bc196180750a8d7121bd5be69848442a8705b9793b087f6ea779fe8b done
+#13 exporting config sha256:a34985fb713d7f9a76f1c54bab0a6a45489b5e385823cca680e9baca75a121ee done
+#13 exporting attestation manifest sha256:827464a0b3ceee3cd06a5142f0db7d0a8c02b798d56a3907ca2c8e65234ec3c4 done
+#13 exporting manifest list sha256:b813ca84482455939c0cd076dad108f6e790448b11adb4a29f4dc25777c646a8 done
+#13 naming to docker.io/library/mina-kursresultat-student-api-checks:latest done
+#13 unpacking to docker.io/library/mina-kursresultat-student-api-checks:latest done
+#13 DONE 0.0s
+
+#14 resolving provenance for metadata file
+#14 DONE 0.0s
+ Image mina-kursresultat-student-api-checks Built 
+ Container mina-kursresultat-student-api-checks-run-5bf3e22fed25 Creating 
+ Container mina-kursresultat-student-api-checks-run-5bf3e22fed25 Created 
+11:const credentialHeaders = new Set(['cookie', 'set-cookie'])
+17:const maskTokens = (text: string) => text
+
+> mina-kursresultat-api@1.0.0 build
+> tsc
+
+▶ F4: underlag som lämnar teamet innehåller ingen token och inga personuppgifter
+  ▶ översikten, 200
+    ✖ ingen del av token finns kvar (0.878167ms)
+    ℹ rensningssteg: dist/underlag.js
+    ✔ inga personuppgifter finns kvar (0.144583ms)
+    ✔ underlaget går fortfarande att felsöka med (0.748333ms)
+  ✖ översikten, 200 (19.251834ms)
+  ▶ eget resultat, 200
+    ✖ ingen del av token finns kvar (0.226208ms)
+    ℹ rensningssteg: dist/underlag.js
+    ✔ inga personuppgifter finns kvar (0.085416ms)
+    ✔ underlaget går fortfarande att felsöka med (0.104209ms)
+  ✖ eget resultat, 200 (4.755875ms)
+  ▶ resultat som inte finns, 404
+    ✖ ingen del av token finns kvar (0.196416ms)
+    ℹ rensningssteg: dist/underlag.js
+    ✔ inga personuppgifter finns kvar (0.057792ms)
+    ✔ underlaget går fortfarande att felsöka med (0.06575ms)
+  ✖ resultat som inte finns, 404 (1.818208ms)
+  ▶ token som har gått ut, 401
+    ✖ ingen del av token finns kvar (0.18775ms)
+    ℹ rensningssteg: dist/underlag.js
+    ✔ inga personuppgifter finns kvar (0.050458ms)
+    ✔ underlaget går fortfarande att felsöka med (0.033625ms)
+  ✖ token som har gått ut, 401 (2.011584ms)
+✖ F4: underlag som lämnar teamet innehåller ingen token och inga personuppgifter (128.616584ms)
+ℹ tests 12
+ℹ suites 5
+ℹ pass 8
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 216.07475
+
+✖ failing tests:
+
+test at checks/underlag.test.js:67:7
+✖ ingen del av token finns kvar (0.878167ms)
+  AssertionError [ERR_ASSERTION]: token eller delar av den ska inte finnas i underlaget
+  + actual - expected
+  
+  + [
+  +   '[TOKEN-PAYLOAD]',
+  +   '[TOKEN-SIGNATUR]',
+  +   '[TOKEN]'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///app/checks/underlag.test.js:70:16)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1935:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1935:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ '[TOKEN-PAYLOAD]', '[TOKEN-SIGNATUR]', '[TOKEN]' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at checks/underlag.test.js:67:7
+✖ ingen del av token finns kvar (0.226208ms)
+  AssertionError [ERR_ASSERTION]: token eller delar av den ska inte finnas i underlaget
+  + actual - expected
+  
+  + [
+  +   '[TOKEN-PAYLOAD]',
+  +   '[TOKEN-SIGNATUR]',
+  +   '[TOKEN]'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///app/checks/underlag.test.js:70:16)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1935:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ '[TOKEN-PAYLOAD]', '[TOKEN-SIGNATUR]', '[TOKEN]' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at checks/underlag.test.js:67:7
+✖ ingen del av token finns kvar (0.196416ms)
+  AssertionError [ERR_ASSERTION]: token eller delar av den ska inte finnas i underlaget
+  + actual - expected
+  
+  + [
+  +   '[TOKEN-PAYLOAD]',
+  +   '[TOKEN-SIGNATUR]',
+  +   '[TOKEN]'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///app/checks/underlag.test.js:70:16)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1935:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ '[TOKEN-PAYLOAD]', '[TOKEN-SIGNATUR]', '[TOKEN]' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at checks/underlag.test.js:67:7
+✖ ingen del av token finns kvar (0.18775ms)
+  AssertionError [ERR_ASSERTION]: token eller delar av den ska inte finnas i underlaget
+  + actual - expected
+  
+  + [
+  +   '[TOKEN-PAYLOAD]',
+  +   '[TOKEN-SIGNATUR]',
+  +   '[TOKEN]'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///app/checks/underlag.test.js:70:16)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1935:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ '[TOKEN-PAYLOAD]', '[TOKEN-SIGNATUR]', '[TOKEN]' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

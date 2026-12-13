@@ -1,0 +1,146 @@
+# Mutation M2 kl. 21:04: 'grade' och 'feedback' tillagda i safeFields i src/underlag.ts (sed i testcontainern, repot oförändrat).
+
+ Image mina-kursresultat-student-api-checks Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 630B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 515B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24-alpine
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 58B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 480B done
+#5 DONE 0.0s
+
+#6 [source 1/6] FROM docker.io/library/node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4
+#6 resolve docker.io/library/node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 done
+#6 DONE 0.0s
+
+#7 [source 2/6] WORKDIR /app
+#7 CACHED
+
+#8 [source 3/6] COPY package.json package-lock.json ./
+#8 CACHED
+
+#9 [source 4/6] RUN npm ci
+#9 CACHED
+
+#10 [source 5/6] COPY tsconfig.json ./
+#10 CACHED
+
+#11 [source 6/6] COPY src ./src
+#11 CACHED
+
+#12 [checks 1/1] COPY checks ./checks
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:7048a299bc196180750a8d7121bd5be69848442a8705b9793b087f6ea779fe8b done
+#13 exporting config sha256:a34985fb713d7f9a76f1c54bab0a6a45489b5e385823cca680e9baca75a121ee done
+#13 exporting attestation manifest sha256:f74a0569294691ce3fd72d6ea2470aa757b7b235340e858b81a9444fb743ce72 done
+#13 exporting manifest list sha256:eb1df35abd7ab4be80189defa62f30f1988ca47b21e5dae0816ca631ebc16bf6 done
+#13 naming to docker.io/library/mina-kursresultat-student-api-checks:latest done
+#13 unpacking to docker.io/library/mina-kursresultat-student-api-checks:latest done
+#13 DONE 0.0s
+
+#14 resolving provenance for metadata file
+#14 DONE 0.0s
+ Image mina-kursresultat-student-api-checks Built 
+ Container mina-kursresultat-student-api-checks-run-16cd9b7e582c Creating 
+ Container mina-kursresultat-student-api-checks-run-16cd9b7e582c Created 
+3
+
+> mina-kursresultat-api@1.0.0 build
+> tsc
+
+▶ F4: underlag som lämnar teamet innehåller ingen token och inga personuppgifter
+  ▶ översikten, 200
+    ✔ ingen del av token finns kvar (0.333167ms)
+    ℹ rensningssteg: dist/underlag.js
+    ✖ inga personuppgifter finns kvar (0.7115ms)
+    ✔ underlaget går fortfarande att felsöka med (0.918375ms)
+  ✖ översikten, 200 (18.316833ms)
+  ▶ eget resultat, 200
+    ✔ ingen del av token finns kvar (0.122625ms)
+    ℹ rensningssteg: dist/underlag.js
+    ✖ inga personuppgifter finns kvar (0.166291ms)
+    ✔ underlaget går fortfarande att felsöka med (0.115667ms)
+  ✖ eget resultat, 200 (4.7825ms)
+  ▶ resultat som inte finns, 404
+    ✔ ingen del av token finns kvar (0.102ms)
+    ℹ rensningssteg: dist/underlag.js
+    ✔ inga personuppgifter finns kvar (0.042625ms)
+    ✔ underlaget går fortfarande att felsöka med (0.060667ms)
+  ✔ resultat som inte finns, 404 (1.850125ms)
+  ▶ token som har gått ut, 401
+    ✔ ingen del av token finns kvar (0.105292ms)
+    ℹ rensningssteg: dist/underlag.js
+    ✔ inga personuppgifter finns kvar (0.03275ms)
+    ✔ underlaget går fortfarande att felsöka med (0.038917ms)
+  ✔ token som har gått ut, 401 (1.653958ms)
+✖ F4: underlag som lämnar teamet innehåller ingen token och inga personuppgifter (83.511959ms)
+ℹ tests 12
+ℹ suites 5
+ℹ pass 10
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 170.982416
+
+✖ failing tests:
+
+test at checks/underlag.test.js:75:7
+✖ inga personuppgifter finns kvar (0.7115ms)
+  AssertionError [ERR_ASSERTION]: id, namn, betyg och återkoppling ska vara utbytta
+  + actual - expected
+  
+  + [
+  +   '[BETYG]',
+  +   '[ÅTERKOPPLING]'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///app/checks/underlag.test.js:77:16)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ '[BETYG]', '[ÅTERKOPPLING]' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at checks/underlag.test.js:75:7
+✖ inga personuppgifter finns kvar (0.166291ms)
+  AssertionError [ERR_ASSERTION]: id, namn, betyg och återkoppling ska vara utbytta
+  + actual - expected
+  
+  + [
+  +   '[BETYG]',
+  +   '[ÅTERKOPPLING]'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///app/checks/underlag.test.js:77:16)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ '[BETYG]', '[ÅTERKOPPLING]' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

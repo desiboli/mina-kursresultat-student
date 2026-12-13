@@ -1,0 +1,128 @@
+# Mutation M3 kl. 21:13: JWT-mönstret avstängt, maskTokens returnerar texten oförändrad (sed i testcontainern, repot oförändrat).
+
+ Image mina-kursresultat-student-api-checks Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 630B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 515B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24-alpine
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 58B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 480B done
+#5 DONE 0.0s
+
+#6 [source 1/6] FROM docker.io/library/node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4
+#6 resolve docker.io/library/node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 done
+#6 DONE 0.0s
+
+#7 [source 2/6] WORKDIR /app
+#7 CACHED
+
+#8 [source 4/6] RUN npm ci
+#8 CACHED
+
+#9 [source 6/6] COPY src ./src
+#9 CACHED
+
+#10 [source 3/6] COPY package.json package-lock.json ./
+#10 CACHED
+
+#11 [source 5/6] COPY tsconfig.json ./
+#11 CACHED
+
+#12 [checks 1/1] COPY checks ./checks
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:8c774022afd63a3350b242b57f0be9832bade600223ee7349c6a4bce164410ea done
+#13 exporting config sha256:adb6ebc14d67f5c7d1fd21571a3c7c52611a8022ce7b6fe329d9fe6b06eb8869 done
+#13 exporting attestation manifest sha256:d7a2c448d6671528fd3949188c6faf99d8845c26d568adbe86b7d4a99f2ecd3e
+#13 exporting attestation manifest sha256:d7a2c448d6671528fd3949188c6faf99d8845c26d568adbe86b7d4a99f2ecd3e done
+#13 exporting manifest list sha256:759ed48b6a00be902a0c5ea00df615e2a97547ff8cb9bc50eff616a99e27e3d7 done
+#13 naming to docker.io/library/mina-kursresultat-student-api-checks:latest done
+#13 unpacking to docker.io/library/mina-kursresultat-student-api-checks:latest done
+#13 DONE 0.0s
+
+#14 resolving provenance for metadata file
+#14 DONE 0.0s
+ Image mina-kursresultat-student-api-checks Built 
+ Container mina-kursresultat-student-api-checks-run-8f8b40a74c13 Creating 
+ Container mina-kursresultat-student-api-checks-run-8f8b40a74c13 Created 
+1
+
+> mina-kursresultat-api@1.0.0 build
+> tsc
+
+▶ F4: underlag som lämnar teamet innehåller ingen token och inga personuppgifter
+  ▶ översikten, 200
+    ✔ ingen del av token finns kvar (0.404375ms)
+    ℹ rensningssteg: dist/underlag.js
+    ✔ inga personuppgifter finns kvar (0.090875ms)
+    ✔ underlaget går fortfarande att felsöka med (0.791875ms)
+  ✔ översikten, 200 (18.430958ms)
+  ▶ eget resultat, 200
+    ✔ ingen del av token finns kvar (0.145ms)
+    ℹ rensningssteg: dist/underlag.js
+    ✔ inga personuppgifter finns kvar (0.054792ms)
+    ✔ underlaget går fortfarande att felsöka med (0.123667ms)
+  ✔ eget resultat, 200 (4.270584ms)
+  ▶ resultat som inte finns, 404
+    ✔ ingen del av token finns kvar (0.098042ms)
+    ℹ rensningssteg: dist/underlag.js
+    ✔ inga personuppgifter finns kvar (0.068292ms)
+    ✔ underlaget går fortfarande att felsöka med (0.080083ms)
+  ✔ resultat som inte finns, 404 (1.84575ms)
+  ▶ token som har gått ut, 401
+    ✔ ingen del av token finns kvar (0.0935ms)
+    ℹ rensningssteg: dist/underlag.js
+    ✔ inga personuppgifter finns kvar (0.028209ms)
+    ✔ underlaget går fortfarande att felsöka med (0.031166ms)
+  ✔ token som har gått ut, 401 (1.528917ms)
+✔ F4: underlag som lämnar teamet innehåller ingen token och inga personuppgifter (84.767917ms)
+▶ F4: rensningssteget maskerar token med båda sina skydd
+  ✔ Authorization maskeras även när token inte är en JWT (1.884041ms)
+  ✖ en JWT maskeras även i ett annat huvud än Authorization (1.835833ms)
+✖ F4: rensningssteget maskerar token med båda sina skydd (4.076291ms)
+ℹ tests 14
+ℹ suites 6
+ℹ pass 13
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 176.451458
+
+✖ failing tests:
+
+test at checks/underlag.test.js:109:3
+✖ en JWT maskeras även i ett annat huvud än Authorization (1.835833ms)
+  AssertionError [ERR_ASSERTION]: en JWT i ett annat huvud ska vara maskerad
+  + actual - expected
+  
+  + [
+  +   '[TOKEN-PAYLOAD]',
+  +   '[TOKEN-SIGNATUR]',
+  +   '[TOKEN]'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///app/checks/underlag.test.js:115:12)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ '[TOKEN-PAYLOAD]', '[TOKEN-SIGNATUR]', '[TOKEN]' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

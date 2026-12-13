@@ -1,0 +1,238 @@
+ Image mina-kursresultat-student-api-checks Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 630B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 515B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24-alpine
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 58B done
+#4 DONE 0.0s
+
+#5 [source 1/6] FROM docker.io/library/node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4
+#5 resolve docker.io/library/node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 done
+#5 DONE 0.0s
+
+#6 [checks 1/1] COPY checks ./checks
+#6 CACHED
+
+#7 [internal] load build context
+#7 transferring context: 445B done
+#7 DONE 0.0s
+
+#8 exporting to image
+#8 exporting layers done
+#8 exporting manifest sha256:66e8ebfb49f61f4c5cc869c30f168b36a6d1a9e41d131ed0c9d91f27bafc026f done
+#8 exporting config sha256:cf0647f5c9988b3351829774d5bb9acd1d4570121272cef3b649c00583c1878c done
+#8 exporting attestation manifest sha256:6cc22c74b47f8998281cd0a75813bae3fa7ea3bad0fb7559f71ff02249ce9e3d
+#8 exporting attestation manifest sha256:6cc22c74b47f8998281cd0a75813bae3fa7ea3bad0fb7559f71ff02249ce9e3d done
+#8 exporting manifest list sha256:da8ad3d21717d1e7d9285fea77cdca0e5ab0087a9353df8c6f8812f1e83e4f9d done
+#8 naming to docker.io/library/mina-kursresultat-student-api-checks:latest done
+#8 unpacking to docker.io/library/mina-kursresultat-student-api-checks:latest done
+#8 DONE 0.1s
+
+#9 resolving provenance for metadata file
+#9 DONE 0.0s
+ Image mina-kursresultat-student-api-checks Built 
+ Container mina-kursresultat-student-api-checks-run-0eed2f5c6657 Creating 
+ Container mina-kursresultat-student-api-checks-run-0eed2f5c6657 Created 
+
+> mina-kursresultat-api@1.0.0 build
+> tsc
+
+▶ F4: underlag som lämnar teamet innehåller ingen token och inga personuppgifter
+  ▶ översikten, 200
+    ✖ ingen del av token finns kvar (0.877875ms)
+    ℹ rensningssteg: dagens rutin: behåll alla fält
+    ✖ inga personuppgifter finns kvar (0.211416ms)
+    ✔ underlaget går fortfarande att felsöka med (1.021042ms)
+  ✖ översikten, 200 (19.999625ms)
+  ▶ eget resultat, 200
+    ✖ ingen del av token finns kvar (0.185958ms)
+    ℹ rensningssteg: dagens rutin: behåll alla fält
+    ✖ inga personuppgifter finns kvar (0.13275ms)
+    ✔ underlaget går fortfarande att felsöka med (0.113458ms)
+  ✖ eget resultat, 200 (4.58025ms)
+  ▶ resultat som inte finns, 404
+    ✖ ingen del av token finns kvar (0.165458ms)
+    ℹ rensningssteg: dagens rutin: behåll alla fält
+    ✔ inga personuppgifter finns kvar (0.057875ms)
+    ✔ underlaget går fortfarande att felsöka med (0.070792ms)
+  ✖ resultat som inte finns, 404 (1.851417ms)
+  ▶ token som har gått ut, 401
+    ✖ ingen del av token finns kvar (0.157375ms)
+    ℹ rensningssteg: dagens rutin: behåll alla fält
+    ✔ inga personuppgifter finns kvar (0.056042ms)
+    ✔ underlaget går fortfarande att felsöka med (0.041833ms)
+  ✖ token som har gått ut, 401 (2.023042ms)
+✖ F4: underlag som lämnar teamet innehåller ingen token och inga personuppgifter (85.645083ms)
+ℹ tests 12
+ℹ suites 5
+ℹ pass 6
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 173.132041
+
+✖ failing tests:
+
+test at checks/underlag.test.js:67:7
+✖ ingen del av token finns kvar (0.877875ms)
+  AssertionError [ERR_ASSERTION]: token eller delar av den ska inte finnas i underlaget
+  + actual - expected
+  
+  + [
+  +   '[TOKEN-PAYLOAD]',
+  +   '[TOKEN-SIGNATUR]',
+  +   '[TOKEN]'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///app/checks/underlag.test.js:70:16)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1935:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1935:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ '[TOKEN-PAYLOAD]', '[TOKEN-SIGNATUR]', '[TOKEN]' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at checks/underlag.test.js:75:7
+✖ inga personuppgifter finns kvar (0.211416ms)
+  AssertionError [ERR_ASSERTION]: id, namn, betyg och återkoppling ska vara utbytta
+  + actual - expected
+  
+  + [
+  +   '[ANVÄNDAR-ID]',
+  +   '[BETYG]',
+  +   '[RESULTAT-ID]',
+  +   '[ÅTERKOPPLING]'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///app/checks/underlag.test.js:77:16)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ '[ANVÄNDAR-ID]', '[BETYG]', '[RESULTAT-ID]', '[ÅTERKOPPLING]' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at checks/underlag.test.js:67:7
+✖ ingen del av token finns kvar (0.185958ms)
+  AssertionError [ERR_ASSERTION]: token eller delar av den ska inte finnas i underlaget
+  + actual - expected
+  
+  + [
+  +   '[TOKEN-PAYLOAD]',
+  +   '[TOKEN-SIGNATUR]',
+  +   '[TOKEN]'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///app/checks/underlag.test.js:70:16)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1935:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ '[TOKEN-PAYLOAD]', '[TOKEN-SIGNATUR]', '[TOKEN]' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at checks/underlag.test.js:75:7
+✖ inga personuppgifter finns kvar (0.13275ms)
+  AssertionError [ERR_ASSERTION]: id, namn, betyg och återkoppling ska vara utbytta
+  + actual - expected
+  
+  + [
+  +   '[BETYG]',
+  +   '[RESULTAT-ID]',
+  +   '[ÅTERKOPPLING]'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///app/checks/underlag.test.js:77:16)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ '[BETYG]', '[RESULTAT-ID]', '[ÅTERKOPPLING]' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at checks/underlag.test.js:67:7
+✖ ingen del av token finns kvar (0.165458ms)
+  AssertionError [ERR_ASSERTION]: token eller delar av den ska inte finnas i underlaget
+  + actual - expected
+  
+  + [
+  +   '[TOKEN-PAYLOAD]',
+  +   '[TOKEN-SIGNATUR]',
+  +   '[TOKEN]'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///app/checks/underlag.test.js:70:16)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1935:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ '[TOKEN-PAYLOAD]', '[TOKEN-SIGNATUR]', '[TOKEN]' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at checks/underlag.test.js:67:7
+✖ ingen del av token finns kvar (0.157375ms)
+  AssertionError [ERR_ASSERTION]: token eller delar av den ska inte finnas i underlaget
+  + actual - expected
+  
+  + [
+  +   '[TOKEN-PAYLOAD]',
+  +   '[TOKEN-SIGNATUR]',
+  +   '[TOKEN]'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///app/checks/underlag.test.js:70:16)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1935:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ '[TOKEN-PAYLOAD]', '[TOKEN-SIGNATUR]', '[TOKEN]' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

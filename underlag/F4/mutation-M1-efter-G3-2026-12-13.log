@@ -1,0 +1,120 @@
+# Mutation M1 kl. 21:13, efter G3: samma ändring som M1 (sed i testcontainern, repot oförändrat).
+
+ Image mina-kursresultat-student-api-checks Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 630B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 515B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24-alpine
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 58B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 480B done
+#5 DONE 0.0s
+
+#6 [source 1/6] FROM docker.io/library/node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4
+#6 resolve docker.io/library/node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 done
+#6 DONE 0.0s
+
+#7 [source 3/6] COPY package.json package-lock.json ./
+#7 CACHED
+
+#8 [source 4/6] RUN npm ci
+#8 CACHED
+
+#9 [source 6/6] COPY src ./src
+#9 CACHED
+
+#10 [source 2/6] WORKDIR /app
+#10 CACHED
+
+#11 [source 5/6] COPY tsconfig.json ./
+#11 CACHED
+
+#12 [checks 1/1] COPY checks ./checks
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:8c774022afd63a3350b242b57f0be9832bade600223ee7349c6a4bce164410ea done
+#13 exporting config sha256:adb6ebc14d67f5c7d1fd21571a3c7c52611a8022ce7b6fe329d9fe6b06eb8869 done
+#13 exporting attestation manifest sha256:a718972feac1a2d56b799bb198467783b1ee7c18d70be39afa9e6c533d368a08 done
+#13 exporting manifest list sha256:173f7fccc5a3ae620283fa6e3354156b75170656f0f31c1d531452059dd0b964 done
+#13 naming to docker.io/library/mina-kursresultat-student-api-checks:latest done
+#13 unpacking to docker.io/library/mina-kursresultat-student-api-checks:latest done
+#13 DONE 0.0s
+
+#14 resolving provenance for metadata file
+#14 DONE 0.0s
+ Image mina-kursresultat-student-api-checks Built 
+ Container mina-kursresultat-student-api-checks-run-82aa97451278 Creating 
+ Container mina-kursresultat-student-api-checks-run-82aa97451278 Created 
+1
+
+> mina-kursresultat-api@1.0.0 build
+> tsc
+
+▶ F4: underlag som lämnar teamet innehåller ingen token och inga personuppgifter
+  ▶ översikten, 200
+    ✔ ingen del av token finns kvar (0.423625ms)
+    ℹ rensningssteg: dist/underlag.js
+    ✔ inga personuppgifter finns kvar (0.088584ms)
+    ✔ underlaget går fortfarande att felsöka med (0.64875ms)
+  ✔ översikten, 200 (18.8815ms)
+  ▶ eget resultat, 200
+    ✔ ingen del av token finns kvar (0.12625ms)
+    ℹ rensningssteg: dist/underlag.js
+    ✔ inga personuppgifter finns kvar (0.062666ms)
+    ✔ underlaget går fortfarande att felsöka med (0.121917ms)
+  ✔ eget resultat, 200 (4.224084ms)
+  ▶ resultat som inte finns, 404
+    ✔ ingen del av token finns kvar (0.105667ms)
+    ℹ rensningssteg: dist/underlag.js
+    ✔ inga personuppgifter finns kvar (0.079084ms)
+    ✔ underlaget går fortfarande att felsöka med (0.078084ms)
+  ✔ resultat som inte finns, 404 (1.946209ms)
+  ▶ token som har gått ut, 401
+    ✔ ingen del av token finns kvar (0.097084ms)
+    ℹ rensningssteg: dist/underlag.js
+    ✔ inga personuppgifter finns kvar (0.026625ms)
+    ✔ underlaget går fortfarande att felsöka med (0.032959ms)
+  ✔ token som har gått ut, 401 (1.633458ms)
+✔ F4: underlag som lämnar teamet innehåller ingen token och inga personuppgifter (84.729791ms)
+▶ F4: rensningssteget maskerar token med båda sina skydd
+  ✖ Authorization maskeras även när token inte är en JWT (2.470375ms)
+  ✔ en JWT maskeras även i ett annat huvud än Authorization (1.069708ms)
+✖ F4: rensningssteget maskerar token med båda sina skydd (3.674708ms)
+ℹ tests 14
+ℹ suites 6
+ℹ pass 13
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 173.101542
+
+✖ failing tests:
+
+test at checks/underlag.test.js:101:3
+✖ Authorization maskeras även när token inte är en JWT (2.470375ms)
+  AssertionError [ERR_ASSERTION]: token i Authorization ska vara maskerad
+      at TestContext.<anonymous> (file:///app/checks/underlag.test.js:106:12)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Promise.all (index 0)
+      at async Suite.run (node:internal/test_runner/test:1935:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

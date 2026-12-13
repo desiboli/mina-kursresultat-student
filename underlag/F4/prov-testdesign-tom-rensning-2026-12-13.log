@@ -1,0 +1,371 @@
+# Kontroll av testdesignen kl. 20:57: en tillfällig rensning som tömmer allt monterades som dist/underlag.js i testcontainern (utanför repot). Kontrollen 'går att felsöka med' ska misslyckas.
+
+ Image mina-kursresultat-student-api-checks Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 630B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 515B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24-alpine
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 58B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 445B done
+#5 DONE 0.0s
+
+#6 [source 1/6] FROM docker.io/library/node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4
+#6 resolve docker.io/library/node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 done
+#6 DONE 0.0s
+
+#7 [source 3/6] COPY package.json package-lock.json ./
+#7 CACHED
+
+#8 [source 4/6] RUN npm ci
+#8 CACHED
+
+#9 [source 5/6] COPY tsconfig.json ./
+#9 CACHED
+
+#10 [source 6/6] COPY src ./src
+#10 CACHED
+
+#11 [source 2/6] WORKDIR /app
+#11 CACHED
+
+#12 [checks 1/1] COPY checks ./checks
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:66e8ebfb49f61f4c5cc869c30f168b36a6d1a9e41d131ed0c9d91f27bafc026f done
+#13 exporting config sha256:cf0647f5c9988b3351829774d5bb9acd1d4570121272cef3b649c00583c1878c done
+#13 exporting attestation manifest sha256:3fc2bc55a94a4e782aee3311b61a279f8d09b162478a68f10f0fa5abaa05c239
+#13 exporting attestation manifest sha256:3fc2bc55a94a4e782aee3311b61a279f8d09b162478a68f10f0fa5abaa05c239 done
+#13 exporting manifest list sha256:509b4366b743d831f2fe767fb8f95c18b9dc9e8161aaf3ad72df202d5cc09643 done
+#13 naming to docker.io/library/mina-kursresultat-student-api-checks:latest done
+#13 unpacking to docker.io/library/mina-kursresultat-student-api-checks:latest done
+#13 DONE 0.0s
+
+#14 resolving provenance for metadata file
+#14 DONE 0.0s
+ Image mina-kursresultat-student-api-checks Built 
+ Container mina-kursresultat-student-api-checks-run-a03249eebca7 Creating 
+ Container mina-kursresultat-student-api-checks-run-a03249eebca7 Created 
+
+> mina-kursresultat-api@1.0.0 test
+> npm run build && node --test --test-timeout=30000 'checks/*.test.js'
+
+
+> mina-kursresultat-api@1.0.0 build
+> tsc
+
+▶ F3: API-loggen innehåller aldrig studentens token
+  ▶ översikten med giltig token
+    ✔ loggen innehåller inte token (18.226167ms)
+    ✔ loggen visar GET, sökvägen och 200 (2.985375ms)
+  ✔ översikten med giltig token (21.597792ms)
+  ▶ eget resultat med giltig token
+    ✔ loggen innehåller inte token (2.043667ms)
+    ✔ loggen visar GET, sökvägen och 200 (1.659125ms)
+  ✔ eget resultat med giltig token (3.903709ms)
+  ▶ någon annans resultat med giltig token
+    ✔ loggen innehåller inte token (1.062209ms)
+    ✔ loggen visar GET, sökvägen och 404 (1.155125ms)
+  ✔ någon annans resultat med giltig token (2.479708ms)
+  ▶ resultat som inte finns med giltig token
+    ✔ loggen innehåller inte token (1.2695ms)
+    ✔ loggen visar GET, sökvägen och 404 (1.195458ms)
+  ✔ resultat som inte finns med giltig token (2.629375ms)
+  ▶ token som har gått ut
+    ✔ loggen innehåller inte token (1.726292ms)
+    ✔ loggen visar GET, sökvägen och 401 (1.324583ms)
+  ✔ token som har gått ut (3.261042ms)
+  ▶ token utan federated_claims
+    ✔ loggen innehåller inte token (1.232ms)
+    ✔ loggen visar GET, sökvägen och 401 (1.088083ms)
+  ✔ token utan federated_claims (2.435042ms)
+  ▶ token signerad med en annan nyckel
+    ✔ loggen innehåller inte token (1.290625ms)
+    ✔ loggen visar GET, sökvägen och 401 (1.207375ms)
+  ✔ token signerad med en annan nyckel (2.69475ms)
+  ▶ värde som inte är en JWT
+    ✔ loggen innehåller inte token (0.461667ms)
+    ✔ loggen visar GET, sökvägen och 401 (0.093834ms)
+  ✔ värde som inte är en JWT (0.611584ms)
+  ▶ anrop utan Authorization-huvud
+    ✔ loggen visar GET, sökvägen och 401 (0.08425ms)
+  ✔ anrop utan Authorization-huvud (0.11625ms)
+✔ F3: API-loggen innehåller aldrig studentens token (107.780667ms)
+▶ F1: en student kan bara läsa sina egna resultat
+  ▶ deltagare-01
+    ✔ deltagare-01 får läsa sitt eget resultat-01 (17.403708ms)
+    ✔ deltagare-01 och resultat-02: svaret är 404 (1.871167ms)
+    ✔ deltagare-01 och resultat-02: inga resultatdata i svaret (1.521167ms)
+    ✔ deltagare-01 och resultat-02: samma svar som resultat-99 (2.543333ms)
+    ✔ deltagare-01 och resultat-03: svaret är 404 (1.054584ms)
+    ✔ deltagare-01 och resultat-03: inga resultatdata i svaret (1.081625ms)
+    ✔ deltagare-01 och resultat-03: samma svar som resultat-99 (2.191375ms)
+    ✔ deltagare-01 och resultat-04: svaret är 404 (1.024542ms)
+    ✔ deltagare-01 och resultat-04: inga resultatdata i svaret (0.978042ms)
+    ✔ deltagare-01 och resultat-04: samma svar som resultat-99 (1.665792ms)
+    ✔ deltagare-01 och resultat-05: svaret är 404 (0.826292ms)
+    ✔ deltagare-01 och resultat-05: inga resultatdata i svaret (0.870167ms)
+    ✔ deltagare-01 och resultat-05: samma svar som resultat-99 (1.939875ms)
+  ✔ deltagare-01 (35.803042ms)
+  ▶ deltagare-02
+    ✔ deltagare-02 och resultat-01: svaret är 404 (0.988875ms)
+    ✔ deltagare-02 och resultat-01: inga resultatdata i svaret (0.899375ms)
+    ✔ deltagare-02 och resultat-01: samma svar som resultat-99 (1.555333ms)
+    ✔ deltagare-02 får läsa sitt eget resultat-02 (0.842333ms)
+    ✔ deltagare-02 och resultat-03: svaret är 404 (0.832375ms)
+    ✔ deltagare-02 och resultat-03: inga resultatdata i svaret (1.071792ms)
+    ✔ deltagare-02 och resultat-03: samma svar som resultat-99 (1.631042ms)
+    ✔ deltagare-02 och resultat-04: svaret är 404 (0.810041ms)
+    ✔ deltagare-02 och resultat-04: inga resultatdata i svaret (0.79775ms)
+    ✔ deltagare-02 och resultat-04: samma svar som resultat-99 (1.492458ms)
+    ✔ deltagare-02 och resultat-05: svaret är 404 (0.838208ms)
+    ✔ deltagare-02 och resultat-05: inga resultatdata i svaret (0.841583ms)
+    ✔ deltagare-02 och resultat-05: samma svar som resultat-99 (1.536708ms)
+  ✔ deltagare-02 (14.506333ms)
+  ▶ deltagare-03
+    ✔ deltagare-03 och resultat-01: svaret är 404 (0.823292ms)
+    ✔ deltagare-03 och resultat-01: inga resultatdata i svaret (0.942583ms)
+    ✔ deltagare-03 och resultat-01: samma svar som resultat-99 (1.609083ms)
+    ✔ deltagare-03 och resultat-02: svaret är 404 (0.846375ms)
+    ✔ deltagare-03 och resultat-02: inga resultatdata i svaret (0.87825ms)
+    ✔ deltagare-03 och resultat-02: samma svar som resultat-99 (1.576709ms)
+    ✔ deltagare-03 får läsa sitt eget resultat-03 (0.837334ms)
+    ✔ deltagare-03 och resultat-04: svaret är 404 (0.92675ms)
+    ✔ deltagare-03 och resultat-04: inga resultatdata i svaret (0.829208ms)
+    ✔ deltagare-03 och resultat-04: samma svar som resultat-99 (1.607167ms)
+    ✔ deltagare-03 och resultat-05: svaret är 404 (0.786ms)
+    ✔ deltagare-03 och resultat-05: inga resultatdata i svaret (0.813791ms)
+    ✔ deltagare-03 och resultat-05: samma svar som resultat-99 (1.649917ms)
+  ✔ deltagare-03 (14.532375ms)
+  ▶ deltagare-04
+    ✔ deltagare-04 och resultat-01: svaret är 404 (1.034292ms)
+    ✔ deltagare-04 och resultat-01: inga resultatdata i svaret (0.846ms)
+    ✔ deltagare-04 och resultat-01: samma svar som resultat-99 (1.581916ms)
+    ✔ deltagare-04 och resultat-02: svaret är 404 (0.779792ms)
+    ✔ deltagare-04 och resultat-02: inga resultatdata i svaret (0.818666ms)
+    ✔ deltagare-04 och resultat-02: samma svar som resultat-99 (1.582292ms)
+    ✔ deltagare-04 och resultat-03: svaret är 404 (0.837709ms)
+    ✔ deltagare-04 och resultat-03: inga resultatdata i svaret (0.795459ms)
+    ✔ deltagare-04 och resultat-03: samma svar som resultat-99 (2.706791ms)
+    ✔ deltagare-04 får läsa sitt eget resultat-04 (0.904291ms)
+    ✔ deltagare-04 och resultat-05: svaret är 404 (1.049792ms)
+    ✔ deltagare-04 och resultat-05: inga resultatdata i svaret (2.2995ms)
+    ✔ deltagare-04 och resultat-05: samma svar som resultat-99 (1.627417ms)
+  ✔ deltagare-04 (17.186792ms)
+  ▶ deltagare-05
+    ✔ deltagare-05 och resultat-01: svaret är 404 (0.969666ms)
+    ✔ deltagare-05 och resultat-01: inga resultatdata i svaret (0.935291ms)
+    ✔ deltagare-05 och resultat-01: samma svar som resultat-99 (1.639042ms)
+    ✔ deltagare-05 och resultat-02: svaret är 404 (0.810208ms)
+    ✔ deltagare-05 och resultat-02: inga resultatdata i svaret (0.802625ms)
+    ✔ deltagare-05 och resultat-02: samma svar som resultat-99 (1.441708ms)
+    ✔ deltagare-05 och resultat-03: svaret är 404 (0.783541ms)
+    ✔ deltagare-05 och resultat-03: inga resultatdata i svaret (0.8275ms)
+    ✔ deltagare-05 och resultat-03: samma svar som resultat-99 (1.682083ms)
+    ✔ deltagare-05 och resultat-04: svaret är 404 (0.777542ms)
+    ✔ deltagare-05 och resultat-04: inga resultatdata i svaret (0.862667ms)
+    ✔ deltagare-05 och resultat-04: samma svar som resultat-99 (1.454416ms)
+    ✔ deltagare-05 får läsa sitt eget resultat-05 (0.773375ms)
+  ✔ deltagare-05 (14.046584ms)
+✔ F1: en student kan bara läsa sina egna resultat (252.548792ms)
+▶ F8: ett resultat som inte finns ger 404
+  ✔ resultat-99 ger 404 (0.895584ms)
+  ✔ resultat-99 ger inget som liknar ett resultat (0.741291ms)
+✔ F8: ett resultat som inte finns ger 404 (1.712291ms)
+▶ F5: detaljvyn får samma giltiga publiceringsdatum som översikten
+  ✔ deltagare-01 och resultat-01: publiceringsdatumet är 2026-11-13 (0.845875ms)
+  ✔ deltagare-01 och resultat-01: publiceringsdatumet är ett giltigt datum (0.899458ms)
+  ✔ deltagare-01 och resultat-01: samma publiceringsdatum som i översikten (1.828167ms)
+  ✔ deltagare-02 och resultat-02: publiceringsdatumet är 2026-11-13 (0.952042ms)
+  ✔ deltagare-02 och resultat-02: publiceringsdatumet är ett giltigt datum (0.9605ms)
+  ✔ deltagare-02 och resultat-02: samma publiceringsdatum som i översikten (1.496625ms)
+  ✖ deltagare-03 och resultat-03: publiceringsdatumet är 2026-11-12 (1.382459ms)
+  ✖ deltagare-03 och resultat-03: publiceringsdatumet är ett giltigt datum (0.93625ms)
+  ✖ deltagare-03 och resultat-03: samma publiceringsdatum som i översikten (1.548042ms)
+  ✔ deltagare-04 och resultat-04: publiceringsdatumet är 2026-11-12 (0.788083ms)
+  ✔ deltagare-04 och resultat-04: publiceringsdatumet är ett giltigt datum (0.8145ms)
+  ✔ deltagare-04 och resultat-04: samma publiceringsdatum som i översikten (1.734292ms)
+  ✔ deltagare-05 och resultat-05: publiceringsdatumet är 2026-11-14 (0.781792ms)
+  ✔ deltagare-05 och resultat-05: publiceringsdatumet är ett giltigt datum (0.738ms)
+  ✔ deltagare-05 och resultat-05: samma publiceringsdatum som i översikten (1.4375ms)
+✖ F5: detaljvyn får samma giltiga publiceringsdatum som översikten (17.485625ms)
+▶ Oförändrat beteende
+  ✔ ett anrop utan token ger 401 (0.157709ms)
+  ✔ översikten för deltagare-01 innehåller bara resultat-01 (0.869ms)
+  ✔ översikten för deltagare-02 innehåller bara resultat-02 (0.760042ms)
+  ✔ översikten för deltagare-03 innehåller bara resultat-03 (0.754042ms)
+  ✔ översikten för deltagare-04 innehåller bara resultat-04 (0.809917ms)
+  ✔ översikten för deltagare-05 innehåller bara resultat-05 (0.78525ms)
+✔ Oförändrat beteende (4.281125ms)
+▶ F4: underlag som lämnar teamet innehåller ingen token och inga personuppgifter
+  ▶ översikten, 200
+    ✔ ingen del av token finns kvar (0.353959ms)
+    ℹ rensningssteg: dist/underlag.js
+    ✔ inga personuppgifter finns kvar (0.093625ms)
+    ✖ underlaget går fortfarande att felsöka med (0.578458ms)
+  ✖ översikten, 200 (18.725666ms)
+  ▶ eget resultat, 200
+    ✔ ingen del av token finns kvar (0.1535ms)
+    ℹ rensningssteg: dist/underlag.js
+    ✔ inga personuppgifter finns kvar (0.054625ms)
+    ✖ underlaget går fortfarande att felsöka med (0.110417ms)
+  ✖ eget resultat, 200 (4.122333ms)
+  ▶ resultat som inte finns, 404
+    ✔ ingen del av token finns kvar (0.242167ms)
+    ℹ rensningssteg: dist/underlag.js
+    ✔ inga personuppgifter finns kvar (0.060875ms)
+    ✖ underlaget går fortfarande att felsöka med (0.106541ms)
+  ✖ resultat som inte finns, 404 (2.512667ms)
+  ▶ token som har gått ut, 401
+    ✔ ingen del av token finns kvar (0.107083ms)
+    ℹ rensningssteg: dist/underlag.js
+    ✔ inga personuppgifter finns kvar (0.023ms)
+    ✖ underlaget går fortfarande att felsöka med (0.058791ms)
+  ✖ token som har gått ut, 401 (1.675667ms)
+✖ F4: underlag som lämnar teamet innehåller ingen token och inga personuppgifter (62.188416ms)
+ℹ tests 117
+ℹ suites 24
+ℹ pass 110
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 370.403584
+
+✖ failing tests:
+
+test at checks/results.test.js:100:5
+✖ deltagare-03 och resultat-03: publiceringsdatumet är 2026-11-12 (1.382459ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'okänt'
+  - '2026-11-12'
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:103:14)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'okänt',
+    expected: '2026-11-12',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:106:5
+✖ deltagare-03 och resultat-03: publiceringsdatumet är ett giltigt datum (0.93625ms)
+  AssertionError [ERR_ASSERTION]: publiceringsdatumet ska vara ett datum på formen ÅÅÅÅ-MM-DD, inte "okänt"
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:108:14)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:114:5
+✖ deltagare-03 och resultat-03: samma publiceringsdatum som i översikten (1.548042ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'okänt'
+  - '2026-11-12'
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:119:14)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'okänt',
+    expected: '2026-11-12',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at checks/underlag.test.js:80:7
+✖ underlaget går fortfarande att felsöka med (0.578458ms)
+  AssertionError [ERR_ASSERTION]: metoden ska finnas kvar
+  
+  '' !== 'GET'
+  
+      at TestContext.<anonymous> (file:///app/checks/underlag.test.js:81:16)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: 'GET',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at checks/underlag.test.js:80:7
+✖ underlaget går fortfarande att felsöka med (0.110417ms)
+  AssertionError [ERR_ASSERTION]: metoden ska finnas kvar
+  
+  '' !== 'GET'
+  
+      at TestContext.<anonymous> (file:///app/checks/underlag.test.js:81:16)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: 'GET',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at checks/underlag.test.js:80:7
+✖ underlaget går fortfarande att felsöka med (0.106541ms)
+  AssertionError [ERR_ASSERTION]: metoden ska finnas kvar
+  
+  '' !== 'GET'
+  
+      at TestContext.<anonymous> (file:///app/checks/underlag.test.js:81:16)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: 'GET',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at checks/underlag.test.js:80:7
+✖ underlaget går fortfarande att felsöka med (0.058791ms)
+  AssertionError [ERR_ASSERTION]: metoden ska finnas kvar
+  
+  '' !== 'GET'
+  
+      at TestContext.<anonymous> (file:///app/checks/underlag.test.js:81:16)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: 'GET',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

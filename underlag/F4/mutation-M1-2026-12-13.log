@@ -1,0 +1,98 @@
+# Mutation M1 kl. 21:04, före G3: 'authorization' borttagen ur credentialHeaders i src/underlag.ts (sed i testcontainern, repot oförändrat).
+
+ Image mina-kursresultat-student-api-checks Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 630B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 515B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24-alpine
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 58B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 480B done
+#5 DONE 0.0s
+
+#6 [source 1/6] FROM docker.io/library/node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4
+#6 resolve docker.io/library/node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 done
+#6 DONE 0.0s
+
+#7 [source 3/6] COPY package.json package-lock.json ./
+#7 CACHED
+
+#8 [source 4/6] RUN npm ci
+#8 CACHED
+
+#9 [source 2/6] WORKDIR /app
+#9 CACHED
+
+#10 [source 5/6] COPY tsconfig.json ./
+#10 CACHED
+
+#11 [source 6/6] COPY src ./src
+#11 CACHED
+
+#12 [checks 1/1] COPY checks ./checks
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:7048a299bc196180750a8d7121bd5be69848442a8705b9793b087f6ea779fe8b done
+#13 exporting config sha256:a34985fb713d7f9a76f1c54bab0a6a45489b5e385823cca680e9baca75a121ee done
+#13 exporting attestation manifest sha256:ca28e580f0d082b02698d7ba208801435581c5ade29c86add2a6b5a05bb515ca done
+#13 exporting manifest list sha256:9879518faf24d2d08f96867599b025397484cd0ce70b00fbd81dbed5d2169b7c done
+#13 naming to docker.io/library/mina-kursresultat-student-api-checks:latest done
+#13 unpacking to docker.io/library/mina-kursresultat-student-api-checks:latest done
+#13 DONE 0.0s
+
+#14 resolving provenance for metadata file
+#14 DONE 0.0s
+ Image mina-kursresultat-student-api-checks Built 
+ Container mina-kursresultat-student-api-checks-run-d6195e202011 Creating 
+ Container mina-kursresultat-student-api-checks-run-d6195e202011 Created 
+1
+
+> mina-kursresultat-api@1.0.0 build
+> tsc
+
+▶ F4: underlag som lämnar teamet innehåller ingen token och inga personuppgifter
+  ▶ översikten, 200
+    ✔ ingen del av token finns kvar (0.408125ms)
+    ℹ rensningssteg: dist/underlag.js
+    ✔ inga personuppgifter finns kvar (0.12225ms)
+    ✔ underlaget går fortfarande att felsöka med (1.117084ms)
+  ✔ översikten, 200 (18.641ms)
+  ▶ eget resultat, 200
+    ✔ ingen del av token finns kvar (0.125ms)
+    ℹ rensningssteg: dist/underlag.js
+    ✔ inga personuppgifter finns kvar (0.048791ms)
+    ✔ underlaget går fortfarande att felsöka med (0.112292ms)
+  ✔ eget resultat, 200 (4.02675ms)
+  ▶ resultat som inte finns, 404
+    ✔ ingen del av token finns kvar (0.078708ms)
+    ℹ rensningssteg: dist/underlag.js
+    ✔ inga personuppgifter finns kvar (0.028917ms)
+    ✔ underlaget går fortfarande att felsöka med (0.059333ms)
+  ✔ resultat som inte finns, 404 (1.502459ms)
+  ▶ token som har gått ut, 401
+    ✔ ingen del av token finns kvar (0.091833ms)
+    ℹ rensningssteg: dist/underlag.js
+    ✔ inga personuppgifter finns kvar (0.03075ms)
+    ✔ underlaget går fortfarande att felsöka med (0.032708ms)
+  ✔ token som har gått ut, 401 (1.521166ms)
+✔ F4: underlag som lämnar teamet innehåller ingen token och inga personuppgifter (79.390166ms)
+ℹ tests 12
+ℹ suites 5
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 163.443541
