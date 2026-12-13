@@ -1,0 +1,175 @@
+ Image mina-kursresultat-student-api-checks Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 630B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 515B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24-alpine
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 58B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 24.31kB done
+#5 DONE 0.0s
+
+#6 [source 1/6] FROM docker.io/library/node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4
+#6 resolve docker.io/library/node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 done
+#6 DONE 0.0s
+
+#7 [source 5/6] COPY tsconfig.json ./
+#7 CACHED
+
+#8 [source 4/6] RUN npm ci
+#8 CACHED
+
+#9 [source 2/6] WORKDIR /app
+#9 CACHED
+
+#10 [source 3/6] COPY package.json package-lock.json ./
+#10 CACHED
+
+#11 [source 6/6] COPY src ./src
+#11 CACHED
+
+#12 [checks 1/1] COPY checks ./checks
+#12 DONE 0.0s
+
+#13 exporting to image
+#13 exporting layers 0.0s done
+#13 exporting manifest sha256:7ff3d48d5e134f04b93a3de335f6c0344164b7d486b0c6d229d936ff7b3be39e done
+#13 exporting config sha256:d4ac80be8e462ac1d9c826ebcda78893f99844a7b50fa64802b5a99d40a9162e done
+#13 exporting attestation manifest sha256:03a2cb41ff5c0c7579e7e478c44b83136b636931aa5bc38c490ae09fb34fded3 done
+#13 exporting manifest list sha256:c04832cbef172748a201fd3fe619d1639542e9bf05c33c9a3f64e90608f836ff done
+#13 naming to docker.io/library/mina-kursresultat-student-api-checks:latest done
+#13 unpacking to docker.io/library/mina-kursresultat-student-api-checks:latest done
+#13 DONE 0.1s
+
+#14 resolving provenance for metadata file
+#14 DONE 0.0s
+ Image mina-kursresultat-student-api-checks Built 
+ Container mina-kursresultat-student-api-checks-run-bbd6e3361da6 Creating 
+ Container mina-kursresultat-student-api-checks-run-bbd6e3361da6 Created 
+
+> mina-kursresultat-api@1.0.0 build
+> tsc
+
+▶ F1: en student kan bara läsa sina egna resultat
+  ▶ deltagare-01
+    ✔ deltagare-01 får läsa sitt eget resultat-01 (17.488291ms)
+    ✔ deltagare-01 och resultat-02: svaret är 404 (1.870167ms)
+    ✔ deltagare-01 och resultat-02: inga resultatdata i svaret (1.61975ms)
+    ✔ deltagare-01 och resultat-02: samma svar som resultat-99 (2.222708ms)
+    ✔ deltagare-01 och resultat-03: svaret är 404 (0.947667ms)
+    ✔ deltagare-01 och resultat-03: inga resultatdata i svaret (1.085708ms)
+    ✔ deltagare-01 och resultat-03: samma svar som resultat-99 (2.177417ms)
+    ✔ deltagare-01 och resultat-04: svaret är 404 (1.029833ms)
+    ✔ deltagare-01 och resultat-04: inga resultatdata i svaret (0.89575ms)
+    ✔ deltagare-01 och resultat-04: samma svar som resultat-99 (1.849125ms)
+    ✔ deltagare-01 och resultat-05: svaret är 404 (0.849667ms)
+    ✔ deltagare-01 och resultat-05: inga resultatdata i svaret (0.806ms)
+    ✔ deltagare-01 och resultat-05: samma svar som resultat-99 (1.712958ms)
+  ✔ deltagare-01 (35.339875ms)
+  ▶ deltagare-02
+    ✔ deltagare-02 och resultat-01: svaret är 404 (1.011ms)
+    ✔ deltagare-02 och resultat-01: inga resultatdata i svaret (0.888791ms)
+    ✔ deltagare-02 och resultat-01: samma svar som resultat-99 (1.475917ms)
+    ✔ deltagare-02 får läsa sitt eget resultat-02 (0.771042ms)
+    ✔ deltagare-02 och resultat-03: svaret är 404 (0.788375ms)
+    ✔ deltagare-02 och resultat-03: inga resultatdata i svaret (1.139333ms)
+    ✔ deltagare-02 och resultat-03: samma svar som resultat-99 (1.715958ms)
+    ✔ deltagare-02 och resultat-04: svaret är 404 (0.813375ms)
+    ✔ deltagare-02 och resultat-04: inga resultatdata i svaret (0.801916ms)
+    ✔ deltagare-02 och resultat-04: samma svar som resultat-99 (1.555083ms)
+    ✔ deltagare-02 och resultat-05: svaret är 404 (0.826ms)
+    ✔ deltagare-02 och resultat-05: inga resultatdata i svaret (0.813417ms)
+    ✔ deltagare-02 och resultat-05: samma svar som resultat-99 (1.472167ms)
+  ✔ deltagare-02 (14.456ms)
+  ▶ deltagare-03
+    ✔ deltagare-03 och resultat-01: svaret är 404 (0.802833ms)
+    ✔ deltagare-03 och resultat-01: inga resultatdata i svaret (0.875208ms)
+    ✔ deltagare-03 och resultat-01: samma svar som resultat-99 (1.612041ms)
+    ✔ deltagare-03 och resultat-02: svaret är 404 (0.77625ms)
+    ✔ deltagare-03 och resultat-02: inga resultatdata i svaret (0.877458ms)
+    ✔ deltagare-03 och resultat-02: samma svar som resultat-99 (1.6595ms)
+    ✔ deltagare-03 får läsa sitt eget resultat-03 (0.852167ms)
+    ✔ deltagare-03 och resultat-04: svaret är 404 (0.951833ms)
+    ✔ deltagare-03 och resultat-04: inga resultatdata i svaret (0.795625ms)
+    ✔ deltagare-03 och resultat-04: samma svar som resultat-99 (1.608917ms)
+    ✔ deltagare-03 och resultat-05: svaret är 404 (0.831667ms)
+    ✔ deltagare-03 och resultat-05: inga resultatdata i svaret (0.780875ms)
+    ✔ deltagare-03 och resultat-05: samma svar som resultat-99 (1.555416ms)
+  ✔ deltagare-03 (14.369959ms)
+  ▶ deltagare-04
+    ✔ deltagare-04 och resultat-01: svaret är 404 (0.905458ms)
+    ✔ deltagare-04 och resultat-01: inga resultatdata i svaret (0.916542ms)
+    ✔ deltagare-04 och resultat-01: samma svar som resultat-99 (1.660833ms)
+    ✔ deltagare-04 och resultat-02: svaret är 404 (0.812583ms)
+    ✔ deltagare-04 och resultat-02: inga resultatdata i svaret (0.826833ms)
+    ✔ deltagare-04 och resultat-02: samma svar som resultat-99 (1.536ms)
+    ✔ deltagare-04 och resultat-03: svaret är 404 (0.791208ms)
+    ✔ deltagare-04 och resultat-03: inga resultatdata i svaret (0.786541ms)
+    ✔ deltagare-04 och resultat-03: samma svar som resultat-99 (1.614708ms)
+    ✔ deltagare-04 får läsa sitt eget resultat-04 (1.581375ms)
+    ✔ deltagare-04 och resultat-05: svaret är 404 (1.210208ms)
+    ✔ deltagare-04 och resultat-05: inga resultatdata i svaret (1.108791ms)
+    ✔ deltagare-04 och resultat-05: samma svar som resultat-99 (2.863209ms)
+  ✔ deltagare-04 (17.003833ms)
+  ▶ deltagare-05
+    ✔ deltagare-05 och resultat-01: svaret är 404 (0.879875ms)
+    ✔ deltagare-05 och resultat-01: inga resultatdata i svaret (0.821583ms)
+    ✔ deltagare-05 och resultat-01: samma svar som resultat-99 (1.523334ms)
+    ✔ deltagare-05 och resultat-02: svaret är 404 (0.811917ms)
+    ✔ deltagare-05 och resultat-02: inga resultatdata i svaret (0.812292ms)
+    ✔ deltagare-05 och resultat-02: samma svar som resultat-99 (1.472875ms)
+    ✔ deltagare-05 och resultat-03: svaret är 404 (0.818167ms)
+    ✔ deltagare-05 och resultat-03: inga resultatdata i svaret (0.783417ms)
+    ✔ deltagare-05 och resultat-03: samma svar som resultat-99 (1.602833ms)
+    ✔ deltagare-05 och resultat-04: svaret är 404 (0.804917ms)
+    ✔ deltagare-05 och resultat-04: inga resultatdata i svaret (0.843792ms)
+    ✔ deltagare-05 och resultat-04: samma svar som resultat-99 (1.661083ms)
+    ✔ deltagare-05 får läsa sitt eget resultat-05 (0.85925ms)
+  ✔ deltagare-05 (13.964833ms)
+✔ F1: en student kan bara läsa sina egna resultat (154.453375ms)
+▶ F8: ett resultat som inte finns ger 404
+  ✔ resultat-99 ger 404 (0.8995ms)
+  ✔ resultat-99 ger inget som liknar ett resultat (0.784667ms)
+✔ F8: ett resultat som inte finns ger 404 (1.764333ms)
+▶ F5: detaljvyn får samma giltiga publiceringsdatum som översikten
+  ✔ deltagare-01 och resultat-01: publiceringsdatumet är 2026-11-13 (0.828417ms)
+  ✔ deltagare-01 och resultat-01: publiceringsdatumet är ett giltigt datum (0.852958ms)
+  ✔ deltagare-01 och resultat-01: samma publiceringsdatum som i översikten (1.723666ms)
+  ✔ deltagare-02 och resultat-02: publiceringsdatumet är 2026-11-13 (0.803667ms)
+  ✔ deltagare-02 och resultat-02: publiceringsdatumet är ett giltigt datum (0.835083ms)
+  ✔ deltagare-02 och resultat-02: samma publiceringsdatum som i översikten (1.425125ms)
+  ✔ deltagare-03 och resultat-03: publiceringsdatumet är 2026-11-12 (0.733833ms)
+  ✔ deltagare-03 och resultat-03: publiceringsdatumet är ett giltigt datum (0.759083ms)
+  ✔ deltagare-03 och resultat-03: samma publiceringsdatum som i översikten (1.475334ms)
+  ✔ deltagare-04 och resultat-04: publiceringsdatumet är 2026-11-12 (0.783291ms)
+  ✔ deltagare-04 och resultat-04: publiceringsdatumet är ett giltigt datum (0.818791ms)
+  ✔ deltagare-04 och resultat-04: samma publiceringsdatum som i översikten (1.604041ms)
+  ✔ deltagare-05 och resultat-05: publiceringsdatumet är 2026-11-14 (0.741ms)
+  ✔ deltagare-05 och resultat-05: publiceringsdatumet är ett giltigt datum (0.791292ms)
+  ✔ deltagare-05 och resultat-05: samma publiceringsdatum som i översikten (1.572667ms)
+✔ F5: detaljvyn får samma giltiga publiceringsdatum som översikten (16.006667ms)
+▶ Oförändrat beteende
+  ✔ ett anrop utan token ger 401 (0.161083ms)
+  ✔ översikten för deltagare-01 innehåller bara resultat-01 (0.858291ms)
+  ✔ översikten för deltagare-02 innehåller bara resultat-02 (0.775042ms)
+  ✔ översikten för deltagare-03 innehåller bara resultat-03 (0.766584ms)
+  ✔ översikten för deltagare-04 innehåller bara resultat-04 (0.766375ms)
+  ✔ översikten för deltagare-05 innehåller bara resultat-05 (0.770625ms)
+✔ Oförändrat beteende (4.212ms)
+ℹ tests 88
+ℹ suites 9
+ℹ pass 88
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 257.945542

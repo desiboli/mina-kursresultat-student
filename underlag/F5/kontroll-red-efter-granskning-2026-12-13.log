@@ -1,0 +1,172 @@
+
+> mina-kursresultat-api@1.0.0 build
+> tsc
+
+▶ F1: en student kan bara läsa sina egna resultat
+  ▶ deltagare-01
+    ✔ deltagare-01 får läsa sitt eget resultat-01 (17.441167ms)
+    ✔ deltagare-01 och resultat-02: svaret är 404 (2.075625ms)
+    ✔ deltagare-01 och resultat-02: inga resultatdata i svaret (1.767ms)
+    ✔ deltagare-01 och resultat-02: samma svar som resultat-99 (2.593875ms)
+    ✔ deltagare-01 och resultat-03: svaret är 404 (0.979958ms)
+    ✔ deltagare-01 och resultat-03: inga resultatdata i svaret (1.051917ms)
+    ✔ deltagare-01 och resultat-03: samma svar som resultat-99 (2.21175ms)
+    ✔ deltagare-01 och resultat-04: svaret är 404 (1.00775ms)
+    ✔ deltagare-01 och resultat-04: inga resultatdata i svaret (0.898458ms)
+    ✔ deltagare-01 och resultat-04: samma svar som resultat-99 (1.613958ms)
+    ✔ deltagare-01 och resultat-05: svaret är 404 (0.80625ms)
+    ✔ deltagare-01 och resultat-05: inga resultatdata i svaret (0.866667ms)
+    ✔ deltagare-01 och resultat-05: samma svar som resultat-99 (2.049625ms)
+  ✔ deltagare-01 (36.196666ms)
+  ▶ deltagare-02
+    ✔ deltagare-02 och resultat-01: svaret är 404 (1.058208ms)
+    ✔ deltagare-02 och resultat-01: inga resultatdata i svaret (1.014209ms)
+    ✔ deltagare-02 och resultat-01: samma svar som resultat-99 (1.583875ms)
+    ✔ deltagare-02 får läsa sitt eget resultat-02 (0.865334ms)
+    ✔ deltagare-02 och resultat-03: svaret är 404 (0.870083ms)
+    ✔ deltagare-02 och resultat-03: inga resultatdata i svaret (1.060292ms)
+    ✔ deltagare-02 och resultat-03: samma svar som resultat-99 (1.727417ms)
+    ✔ deltagare-02 och resultat-04: svaret är 404 (0.7615ms)
+    ✔ deltagare-02 och resultat-04: inga resultatdata i svaret (0.813666ms)
+    ✔ deltagare-02 och resultat-04: samma svar som resultat-99 (1.618375ms)
+    ✔ deltagare-02 och resultat-05: svaret är 404 (0.904542ms)
+    ✔ deltagare-02 och resultat-05: inga resultatdata i svaret (0.877125ms)
+    ✔ deltagare-02 och resultat-05: samma svar som resultat-99 (1.589291ms)
+  ✔ deltagare-02 (15.148916ms)
+  ▶ deltagare-03
+    ✔ deltagare-03 och resultat-01: svaret är 404 (0.8455ms)
+    ✔ deltagare-03 och resultat-01: inga resultatdata i svaret (0.877834ms)
+    ✔ deltagare-03 och resultat-01: samma svar som resultat-99 (1.682333ms)
+    ✔ deltagare-03 och resultat-02: svaret är 404 (0.941958ms)
+    ✔ deltagare-03 och resultat-02: inga resultatdata i svaret (0.867333ms)
+    ✔ deltagare-03 och resultat-02: samma svar som resultat-99 (1.621083ms)
+    ✔ deltagare-03 får läsa sitt eget resultat-03 (0.826459ms)
+    ✔ deltagare-03 och resultat-04: svaret är 404 (1.014167ms)
+    ✔ deltagare-03 och resultat-04: inga resultatdata i svaret (0.815083ms)
+    ✔ deltagare-03 och resultat-04: samma svar som resultat-99 (1.556541ms)
+    ✔ deltagare-03 och resultat-05: svaret är 404 (0.893625ms)
+    ✔ deltagare-03 och resultat-05: inga resultatdata i svaret (0.82075ms)
+    ✔ deltagare-03 och resultat-05: samma svar som resultat-99 (1.706083ms)
+  ✔ deltagare-03 (14.889959ms)
+  ▶ deltagare-04
+    ✔ deltagare-04 och resultat-01: svaret är 404 (0.97875ms)
+    ✔ deltagare-04 och resultat-01: inga resultatdata i svaret (0.882667ms)
+    ✔ deltagare-04 och resultat-01: samma svar som resultat-99 (1.6295ms)
+    ✔ deltagare-04 och resultat-02: svaret är 404 (0.812208ms)
+    ✔ deltagare-04 och resultat-02: inga resultatdata i svaret (0.866917ms)
+    ✔ deltagare-04 och resultat-02: samma svar som resultat-99 (1.632709ms)
+    ✔ deltagare-04 och resultat-03: svaret är 404 (0.794459ms)
+    ✔ deltagare-04 och resultat-03: inga resultatdata i svaret (0.872916ms)
+    ✔ deltagare-04 och resultat-03: samma svar som resultat-99 (1.639375ms)
+    ✔ deltagare-04 får läsa sitt eget resultat-04 (1.820625ms)
+    ✔ deltagare-04 och resultat-05: svaret är 404 (1.197375ms)
+    ✔ deltagare-04 och resultat-05: inga resultatdata i svaret (1.024417ms)
+    ✔ deltagare-04 och resultat-05: samma svar som resultat-99 (2.884458ms)
+  ✔ deltagare-04 (17.360208ms)
+  ▶ deltagare-05
+    ✔ deltagare-05 och resultat-01: svaret är 404 (0.891458ms)
+    ✔ deltagare-05 och resultat-01: inga resultatdata i svaret (0.790333ms)
+    ✔ deltagare-05 och resultat-01: samma svar som resultat-99 (1.574125ms)
+    ✔ deltagare-05 och resultat-02: svaret är 404 (0.862375ms)
+    ✔ deltagare-05 och resultat-02: inga resultatdata i svaret (0.813625ms)
+    ✔ deltagare-05 och resultat-02: samma svar som resultat-99 (1.475375ms)
+    ✔ deltagare-05 och resultat-03: svaret är 404 (0.763708ms)
+    ✔ deltagare-05 och resultat-03: inga resultatdata i svaret (0.81325ms)
+    ✔ deltagare-05 och resultat-03: samma svar som resultat-99 (1.632834ms)
+    ✔ deltagare-05 och resultat-04: svaret är 404 (0.826208ms)
+    ✔ deltagare-05 och resultat-04: inga resultatdata i svaret (0.815792ms)
+    ✔ deltagare-05 och resultat-04: samma svar som resultat-99 (1.548041ms)
+    ✔ deltagare-05 får läsa sitt eget resultat-05 (0.778791ms)
+  ✔ deltagare-05 (13.83275ms)
+✔ F1: en student kan bara läsa sina egna resultat (155.577833ms)
+▶ F8: ett resultat som inte finns ger 404
+  ✔ resultat-99 ger 404 (0.846083ms)
+  ✔ resultat-99 ger inget som liknar ett resultat (0.793125ms)
+✔ F8: ett resultat som inte finns ger 404 (1.717792ms)
+▶ F5: detaljvyn får samma giltiga publiceringsdatum som översikten
+  ✔ deltagare-01 och resultat-01: publiceringsdatumet är 2026-11-13 (0.8155ms)
+  ✔ deltagare-01 och resultat-01: publiceringsdatumet är ett giltigt datum (0.8595ms)
+  ✔ deltagare-01 och resultat-01: samma publiceringsdatum som i översikten (1.758708ms)
+  ✔ deltagare-02 och resultat-02: publiceringsdatumet är 2026-11-13 (0.788209ms)
+  ✔ deltagare-02 och resultat-02: publiceringsdatumet är ett giltigt datum (0.799334ms)
+  ✔ deltagare-02 och resultat-02: samma publiceringsdatum som i översikten (1.536875ms)
+  ✖ deltagare-03 och resultat-03: publiceringsdatumet är 2026-11-12 (1.358583ms)
+  ✖ deltagare-03 och resultat-03: publiceringsdatumet är ett giltigt datum (0.935084ms)
+  ✖ deltagare-03 och resultat-03: samma publiceringsdatum som i översikten (1.758708ms)
+  ✔ deltagare-04 och resultat-04: publiceringsdatumet är 2026-11-12 (0.909833ms)
+  ✔ deltagare-04 och resultat-04: publiceringsdatumet är ett giltigt datum (0.938208ms)
+  ✔ deltagare-04 och resultat-04: samma publiceringsdatum som i översikten (2.197458ms)
+  ✔ deltagare-05 och resultat-05: publiceringsdatumet är 2026-11-14 (0.913875ms)
+  ✔ deltagare-05 och resultat-05: publiceringsdatumet är ett giltigt datum (0.930708ms)
+  ✔ deltagare-05 och resultat-05: samma publiceringsdatum som i översikten (1.753708ms)
+✖ F5: detaljvyn får samma giltiga publiceringsdatum som översikten (18.689708ms)
+▶ Oförändrat beteende
+  ✔ ett anrop utan token ger 401 (0.1815ms)
+  ✔ översikten för deltagare-01 innehåller bara resultat-01 (0.98875ms)
+  ✔ översikten för deltagare-02 innehåller bara resultat-02 (0.881417ms)
+  ✔ översikten för deltagare-03 innehåller bara resultat-03 (0.823542ms)
+  ✔ översikten för deltagare-04 innehåller bara resultat-04 (0.824666ms)
+  ✔ översikten för deltagare-05 innehåller bara resultat-05 (0.760958ms)
+✔ Oförändrat beteende (4.629125ms)
+ℹ tests 88
+ℹ suites 9
+ℹ pass 85
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 262.055
+
+✖ failing tests:
+
+test at checks/results.test.js:100:5
+✖ deltagare-03 och resultat-03: publiceringsdatumet är 2026-11-12 (1.358583ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'okänt'
+  - '2026-11-12'
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:103:14)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'okänt',
+    expected: '2026-11-12',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:106:5
+✖ deltagare-03 och resultat-03: publiceringsdatumet är ett giltigt datum (0.935084ms)
+  AssertionError [ERR_ASSERTION]: publiceringsdatumet ska vara ett datum på formen ÅÅÅÅ-MM-DD, inte "okänt"
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:108:14)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at checks/results.test.js:114:5
+✖ deltagare-03 och resultat-03: samma publiceringsdatum som i översikten (1.758708ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + 'okänt'
+  - '2026-11-12'
+  
+      at TestContext.<anonymous> (file:///app/checks/results.test.js:120:14)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Suite.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'okänt',
+    expected: '2026-11-12',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

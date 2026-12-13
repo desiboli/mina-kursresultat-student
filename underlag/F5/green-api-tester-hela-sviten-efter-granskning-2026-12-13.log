@@ -1,0 +1,247 @@
+ Image mina-kursresultat-student-api-checks Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 630B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 515B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24-alpine
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 58B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 480B done
+#5 DONE 0.0s
+
+#6 [source 1/6] FROM docker.io/library/node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4
+#6 resolve docker.io/library/node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 done
+#6 DONE 0.0s
+
+#7 [source 2/6] WORKDIR /app
+#7 CACHED
+
+#8 [source 4/6] RUN npm ci
+#8 CACHED
+
+#9 [source 5/6] COPY tsconfig.json ./
+#9 CACHED
+
+#10 [source 3/6] COPY package.json package-lock.json ./
+#10 CACHED
+
+#11 [source 6/6] COPY src ./src
+#11 CACHED
+
+#12 [checks 1/1] COPY checks ./checks
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:7ff3d48d5e134f04b93a3de335f6c0344164b7d486b0c6d229d936ff7b3be39e done
+#13 exporting config sha256:d4ac80be8e462ac1d9c826ebcda78893f99844a7b50fa64802b5a99d40a9162e done
+#13 exporting attestation manifest sha256:d2421244faa8894d4340c28385060eb4ebf85de3f373f8754286e40bf558c749 done
+#13 exporting manifest list sha256:b121fa35a96377a4e146c4f495fb550bb5d3b8c7b39c0733e9ef400aa9677147
+#13 exporting manifest list sha256:b121fa35a96377a4e146c4f495fb550bb5d3b8c7b39c0733e9ef400aa9677147 done
+#13 naming to docker.io/library/mina-kursresultat-student-api-checks:latest done
+#13 unpacking to docker.io/library/mina-kursresultat-student-api-checks:latest done
+#13 DONE 0.0s
+
+#14 resolving provenance for metadata file
+#14 DONE 0.0s
+ Image mina-kursresultat-student-api-checks Built 
+ Container mina-kursresultat-student-api-checks-run-b71ba98e47df Creating 
+ Container mina-kursresultat-student-api-checks-run-b71ba98e47df Created 
+
+> mina-kursresultat-api@1.0.0 test
+> npm run build && node --test --test-timeout=30000 'checks/*.test.js'
+
+
+> mina-kursresultat-api@1.0.0 build
+> tsc
+
+▶ F3: API-loggen innehåller aldrig studentens token
+  ▶ översikten med giltig token
+    ✔ loggen innehåller inte token (18.130458ms)
+    ✔ loggen visar GET, sökvägen och 200 (2.878291ms)
+  ✔ översikten med giltig token (21.382667ms)
+  ▶ eget resultat med giltig token
+    ✔ loggen innehåller inte token (2.141583ms)
+    ✔ loggen visar GET, sökvägen och 200 (2.131458ms)
+  ✔ eget resultat med giltig token (4.457667ms)
+  ▶ någon annans resultat med giltig token
+    ✔ loggen innehåller inte token (1.181375ms)
+    ✔ loggen visar GET, sökvägen och 404 (1.107084ms)
+  ✔ någon annans resultat med giltig token (2.647209ms)
+  ▶ resultat som inte finns med giltig token
+    ✔ loggen innehåller inte token (1.162417ms)
+    ✔ loggen visar GET, sökvägen och 404 (1.28575ms)
+  ✔ resultat som inte finns med giltig token (2.623166ms)
+  ▶ token som har gått ut
+    ✔ loggen innehåller inte token (2.818541ms)
+    ✔ loggen visar GET, sökvägen och 401 (1.484167ms)
+  ✔ token som har gått ut (4.460542ms)
+  ▶ token utan federated_claims
+    ✔ loggen innehåller inte token (0.989ms)
+    ✔ loggen visar GET, sökvägen och 401 (0.906042ms)
+  ✔ token utan federated_claims (1.99875ms)
+  ▶ token signerad med en annan nyckel
+    ✔ loggen innehåller inte token (1.221542ms)
+    ✔ loggen visar GET, sökvägen och 401 (1.362458ms)
+  ✔ token signerad med en annan nyckel (2.741792ms)
+  ▶ värde som inte är en JWT
+    ✔ loggen innehåller inte token (0.362583ms)
+    ✔ loggen visar GET, sökvägen och 401 (0.09175ms)
+  ✔ värde som inte är en JWT (0.501541ms)
+  ▶ anrop utan Authorization-huvud
+    ✔ loggen visar GET, sökvägen och 401 (0.081875ms)
+  ✔ anrop utan Authorization-huvud (0.108917ms)
+✔ F3: API-loggen innehåller aldrig studentens token (111.149416ms)
+▶ F1: en student kan bara läsa sina egna resultat
+  ▶ deltagare-01
+    ✔ deltagare-01 får läsa sitt eget resultat-01 (18.590375ms)
+    ✔ deltagare-01 och resultat-02: svaret är 404 (1.949667ms)
+    ✔ deltagare-01 och resultat-02: inga resultatdata i svaret (1.604916ms)
+    ✔ deltagare-01 och resultat-02: samma svar som resultat-99 (2.127875ms)
+    ✔ deltagare-01 och resultat-03: svaret är 404 (0.851ms)
+    ✔ deltagare-01 och resultat-03: inga resultatdata i svaret (0.907334ms)
+    ✔ deltagare-01 och resultat-03: samma svar som resultat-99 (2.103666ms)
+    ✔ deltagare-01 och resultat-04: svaret är 404 (0.95275ms)
+    ✔ deltagare-01 och resultat-04: inga resultatdata i svaret (0.958083ms)
+    ✔ deltagare-01 och resultat-04: samma svar som resultat-99 (1.597334ms)
+    ✔ deltagare-01 och resultat-05: svaret är 404 (0.877417ms)
+    ✔ deltagare-01 och resultat-05: inga resultatdata i svaret (0.900375ms)
+    ✔ deltagare-01 och resultat-05: samma svar som resultat-99 (1.760542ms)
+  ✔ deltagare-01 (36.141125ms)
+  ▶ deltagare-02
+    ✔ deltagare-02 och resultat-01: svaret är 404 (0.977166ms)
+    ✔ deltagare-02 och resultat-01: inga resultatdata i svaret (0.818916ms)
+    ✔ deltagare-02 och resultat-01: samma svar som resultat-99 (1.594542ms)
+    ✔ deltagare-02 får läsa sitt eget resultat-02 (0.795458ms)
+    ✔ deltagare-02 och resultat-03: svaret är 404 (0.848375ms)
+    ✔ deltagare-02 och resultat-03: inga resultatdata i svaret (1.043375ms)
+    ✔ deltagare-02 och resultat-03: samma svar som resultat-99 (1.5585ms)
+    ✔ deltagare-02 och resultat-04: svaret är 404 (0.74025ms)
+    ✔ deltagare-02 och resultat-04: inga resultatdata i svaret (0.857333ms)
+    ✔ deltagare-02 och resultat-04: samma svar som resultat-99 (1.736291ms)
+    ✔ deltagare-02 och resultat-05: svaret är 404 (0.898167ms)
+    ✔ deltagare-02 och resultat-05: inga resultatdata i svaret (0.856708ms)
+    ✔ deltagare-02 och resultat-05: samma svar som resultat-99 (1.852917ms)
+  ✔ deltagare-02 (15.017208ms)
+  ▶ deltagare-03
+    ✔ deltagare-03 och resultat-01: svaret är 404 (0.910917ms)
+    ✔ deltagare-03 och resultat-01: inga resultatdata i svaret (0.905667ms)
+    ✔ deltagare-03 och resultat-01: samma svar som resultat-99 (1.862417ms)
+    ✔ deltagare-03 och resultat-02: svaret är 404 (0.880958ms)
+    ✔ deltagare-03 och resultat-02: inga resultatdata i svaret (1.312417ms)
+    ✔ deltagare-03 och resultat-02: samma svar som resultat-99 (1.962125ms)
+    ✔ deltagare-03 får läsa sitt eget resultat-03 (1.034709ms)
+    ✔ deltagare-03 och resultat-04: svaret är 404 (1.035917ms)
+    ✔ deltagare-03 och resultat-04: inga resultatdata i svaret (0.988834ms)
+    ✔ deltagare-03 och resultat-04: samma svar som resultat-99 (2.043625ms)
+    ✔ deltagare-03 och resultat-05: svaret är 404 (0.815834ms)
+    ✔ deltagare-03 och resultat-05: inga resultatdata i svaret (1.573625ms)
+    ✔ deltagare-03 och resultat-05: samma svar som resultat-99 (2.762625ms)
+  ✔ deltagare-03 (18.753625ms)
+  ▶ deltagare-04
+    ✔ deltagare-04 och resultat-01: svaret är 404 (1.168667ms)
+    ✔ deltagare-04 och resultat-01: inga resultatdata i svaret (0.918625ms)
+    ✔ deltagare-04 och resultat-01: samma svar som resultat-99 (1.80625ms)
+    ✔ deltagare-04 och resultat-02: svaret är 404 (0.952041ms)
+    ✔ deltagare-04 och resultat-02: inga resultatdata i svaret (0.920083ms)
+    ✔ deltagare-04 och resultat-02: samma svar som resultat-99 (1.690666ms)
+    ✔ deltagare-04 och resultat-03: svaret är 404 (0.9255ms)
+    ✔ deltagare-04 och resultat-03: inga resultatdata i svaret (0.855208ms)
+    ✔ deltagare-04 och resultat-03: samma svar som resultat-99 (1.647584ms)
+    ✔ deltagare-04 får läsa sitt eget resultat-04 (1.764083ms)
+    ✔ deltagare-04 och resultat-05: svaret är 404 (1.470916ms)
+    ✔ deltagare-04 och resultat-05: inga resultatdata i svaret (2.84ms)
+    ✔ deltagare-04 och resultat-05: samma svar som resultat-99 (2.16975ms)
+  ✔ deltagare-04 (19.697625ms)
+  ▶ deltagare-05
+    ✔ deltagare-05 och resultat-01: svaret är 404 (1.014333ms)
+    ✔ deltagare-05 och resultat-01: inga resultatdata i svaret (0.959333ms)
+    ✔ deltagare-05 och resultat-01: samma svar som resultat-99 (1.680834ms)
+    ✔ deltagare-05 och resultat-02: svaret är 404 (0.811708ms)
+    ✔ deltagare-05 och resultat-02: inga resultatdata i svaret (0.86ms)
+    ✔ deltagare-05 och resultat-02: samma svar som resultat-99 (1.504916ms)
+    ✔ deltagare-05 och resultat-03: svaret är 404 (0.83225ms)
+    ✔ deltagare-05 och resultat-03: inga resultatdata i svaret (0.803917ms)
+    ✔ deltagare-05 och resultat-03: samma svar som resultat-99 (1.614875ms)
+    ✔ deltagare-05 och resultat-04: svaret är 404 (0.977542ms)
+    ✔ deltagare-05 och resultat-04: inga resultatdata i svaret (1.007333ms)
+    ✔ deltagare-05 och resultat-04: samma svar som resultat-99 (1.658167ms)
+    ✔ deltagare-05 får läsa sitt eget resultat-05 (0.834542ms)
+  ✔ deltagare-05 (14.921791ms)
+✔ F1: en student kan bara läsa sina egna resultat (140.099458ms)
+▶ F8: ett resultat som inte finns ger 404
+  ✔ resultat-99 ger 404 (0.91675ms)
+  ✔ resultat-99 ger inget som liknar ett resultat (0.848958ms)
+✔ F8: ett resultat som inte finns ger 404 (1.871125ms)
+▶ F5: detaljvyn får samma giltiga publiceringsdatum som översikten
+  ✔ deltagare-01 och resultat-01: publiceringsdatumet är 2026-11-13 (0.857708ms)
+  ✔ deltagare-01 och resultat-01: publiceringsdatumet är ett giltigt datum (0.889541ms)
+  ✔ deltagare-01 och resultat-01: samma publiceringsdatum som i översikten (1.816542ms)
+  ✔ deltagare-02 och resultat-02: publiceringsdatumet är 2026-11-13 (0.844584ms)
+  ✔ deltagare-02 och resultat-02: publiceringsdatumet är ett giltigt datum (0.921208ms)
+  ✔ deltagare-02 och resultat-02: samma publiceringsdatum som i översikten (1.555042ms)
+  ✔ deltagare-03 och resultat-03: publiceringsdatumet är 2026-11-12 (0.7345ms)
+  ✔ deltagare-03 och resultat-03: publiceringsdatumet är ett giltigt datum (0.764166ms)
+  ✔ deltagare-03 och resultat-03: samma publiceringsdatum som i översikten (1.558375ms)
+  ✔ deltagare-04 och resultat-04: publiceringsdatumet är 2026-11-12 (0.849375ms)
+  ✔ deltagare-04 och resultat-04: publiceringsdatumet är ett giltigt datum (0.801458ms)
+  ✔ deltagare-04 och resultat-04: samma publiceringsdatum som i översikten (1.752959ms)
+  ✔ deltagare-05 och resultat-05: publiceringsdatumet är 2026-11-14 (0.770292ms)
+  ✔ deltagare-05 och resultat-05: publiceringsdatumet är ett giltigt datum (0.846875ms)
+  ✔ deltagare-05 och resultat-05: samma publiceringsdatum som i översikten (1.617417ms)
+✔ F5: detaljvyn får samma giltiga publiceringsdatum som översikten (16.923791ms)
+▶ Oförändrat beteende
+  ✔ ett anrop utan token ger 401 (0.195042ms)
+  ✔ översikten för deltagare-01 innehåller bara resultat-01 (0.859791ms)
+  ✔ översikten för deltagare-02 innehåller bara resultat-02 (0.852917ms)
+  ✔ översikten för deltagare-03 innehåller bara resultat-03 (0.767625ms)
+  ✔ översikten för deltagare-04 innehåller bara resultat-04 (0.806625ms)
+  ✔ översikten för deltagare-05 innehåller bara resultat-05 (0.806584ms)
+✔ Oförändrat beteende (4.443167ms)
+▶ F4: underlag som lämnar teamet innehåller ingen token och inga personuppgifter
+  ▶ översikten, 200
+    ✔ ingen del av token finns kvar (0.425459ms)
+    ℹ rensningssteg: dist/underlag.js
+    ✔ inga personuppgifter finns kvar (0.099375ms)
+    ✔ underlaget går fortfarande att felsöka med (1.951792ms)
+  ✔ översikten, 200 (20.836458ms)
+  ▶ eget resultat, 200
+    ✔ ingen del av token finns kvar (0.124041ms)
+    ℹ rensningssteg: dist/underlag.js
+    ✔ inga personuppgifter finns kvar (0.062542ms)
+    ✔ underlaget går fortfarande att felsöka med (0.22825ms)
+  ✔ eget resultat, 200 (4.89225ms)
+  ▶ resultat som inte finns, 404
+    ✔ ingen del av token finns kvar (0.099334ms)
+    ℹ rensningssteg: dist/underlag.js
+    ✔ inga personuppgifter finns kvar (0.110625ms)
+    ✔ underlaget går fortfarande att felsöka med (0.118667ms)
+  ✔ resultat som inte finns, 404 (2.034416ms)
+  ▶ token som har gått ut, 401
+    ✔ ingen del av token finns kvar (0.21925ms)
+    ℹ rensningssteg: dist/underlag.js
+    ✔ inga personuppgifter finns kvar (0.034708ms)
+    ✔ underlaget går fortfarande att felsöka med (0.044ms)
+  ✔ token som har gått ut, 401 (2.180875ms)
+✔ F4: underlag som lämnar teamet innehåller ingen token och inga personuppgifter (102.388917ms)
+▶ F4: rensningssteget maskerar token med båda sina skydd
+  ✔ Authorization maskeras även när token inte är en JWT (2.790916ms)
+  ✔ en JWT maskeras även i ett annat huvud än Authorization (1.247042ms)
+✔ F4: rensningssteget maskerar token med båda sina skydd (4.200792ms)
+ℹ tests 119
+ℹ suites 25
+ℹ pass 119
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 256.712208

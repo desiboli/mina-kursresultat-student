@@ -1,0 +1,84 @@
+ Image mina-kursresultat-student-frontend-checks Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 660B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 449B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24-alpine
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 70B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 2.34kB done
+#5 DONE 0.0s
+
+#6 [source 1/6] FROM docker.io/library/node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4
+#6 resolve docker.io/library/node:24-alpine@sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4 done
+#6 DONE 0.0s
+
+#7 [source 2/6] WORKDIR /app
+#7 CACHED
+
+#8 [source 4/6] RUN npm ci
+#8 CACHED
+
+#9 [source 5/6] COPY index.html tsconfig.json vite.config.ts ./
+#9 CACHED
+
+#10 [source 3/6] COPY package.json package-lock.json ./
+#10 CACHED
+
+#11 [source 6/6] COPY src ./src
+#11 CACHED
+
+#12 [checks 1/1] COPY checks ./checks
+#12 CACHED
+
+#13 exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:3ea0beb4fe783caf46a72086632f99a945ed77f6127cf4bced79806dd376ec88 done
+#13 exporting config sha256:ccce7ac9923a7596698339a8192b231949f5c7e2e025a9638d879472d5d87836 done
+#13 exporting attestation manifest sha256:b3c141e472187d5ec370e02c6a0229b8f22e18bc85e973c1405597ea08312788 done
+#13 exporting manifest list sha256:d5a0a1a0f76f0c81bc3cb0581248c08dd0a793038f78d415fac2c79935e2ce8c
+#13 exporting manifest list sha256:d5a0a1a0f76f0c81bc3cb0581248c08dd0a793038f78d415fac2c79935e2ce8c done
+#13 naming to docker.io/library/mina-kursresultat-student-frontend-checks:latest done
+#13 unpacking to docker.io/library/mina-kursresultat-student-frontend-checks:latest done
+#13 DONE 0.0s
+
+#14 resolving provenance for metadata file
+#14 DONE 0.0s
+ Image mina-kursresultat-student-frontend-checks Built 
+ Container mina-kursresultat-student-frontend-checks-run-e8b3673291ec Creating 
+ Container mina-kursresultat-student-frontend-checks-run-e8b3673291ec Created 
+
+> mina-kursresultat-frontend@1.0.0 test
+> vite build --ssr checks/detail.test.jsx --outDir dist-checks && node --test dist-checks/detail.test.js
+
+vite v8.3.8 building ssr environment for production...
+transforming...
+✓ 4 modules transformed.
+rendering chunks...
+computing gzip size...
+dist-checks/detail.test.js  3.11 kB │ gzip: 1.24 kB
+
+✓ built in 18ms
+✔ Resultatvyn visar kursnamn och återkoppling (6.523208ms)
+▶ F2: detaljvyn visar betyget som API:t skickar
+  ✔ betyget IG visas som IG (0.710083ms)
+  ✔ betyget G visas som G (0.354916ms)
+  ✔ betyget VG visas som VG (0.263334ms)
+✔ F2: detaljvyn visar betyget som API:t skickar (1.526875ms)
+ℹ tests 4
+ℹ suites 1
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 81.045583
