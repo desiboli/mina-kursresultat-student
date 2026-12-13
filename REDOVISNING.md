@@ -208,7 +208,11 @@ docker-compose run --rm --build api-checks
   - **I webbläsaren:** Inloggad som deltagare 01 gav både `/resultat/resultat-02` och `/resultat/resultat-99` sidan "Resultatet finns inte." med länken tillbaka till översikten. Båda anropen gav `404`. Sidhuvudet med Deltagare 01 och **Logga ut** fanns kvar, och konsolen visade inget `RangeError`. AI-assistenten (Claude Code) gjorde kontrollen med Playwright. Inga skärmbilder sparades.
   - **Svaren går inte att skilja åt:** Ett resultat som tillhör någon annan och ett som inte finns gav samma status, samma svarshuvuden och samma svar. Det kontrollerades med testtokens mot den byggda API-koden.
   - **Testet fångar felen:** När ägarkontrollen eller statuskoden `404` togs bort i en kopia av koden, eller när ägaren togs från fel fält i token, misslyckades testet. Se avsnittet Mutationskontroll i `underlag/F1/testplan-regressionstest.md`.
-  - [TODO: Min egen kontroll efter ändringen, med skärmbilder.]
+  - **Min egen kontroll:** Den 13 december 2026 loggade jag in i Chrome som deltagare 01. Mitt eget `resultat-01` visades med betyget VG, och `GET /api/results/resultat-01` gav `200`. Adressen `/resultat/resultat-02` gav sidan "Resultatet finns inte." med länken tillbaka till översikten, och `GET /api/results/resultat-02` gav `404`. Adressen `/resultat/resultat-99` gav samma sida och också `404`. Sidhuvudet med Deltagare 01 och **Logga ut** fanns kvar. Skärmbilderna finns i bilaga B. [TODO: Vad konsolen visade, och om jag provade `resultat-03`–`05`.]
+
+    ![Inloggad som deltagare 01 ger resultat-02 sidan "Resultatet finns inte." och status 404](underlag/F1/05-deltagare01-resultat-02-404.png)
+
+    ![Inloggad som deltagare 01 ger resultat-99 samma sida och status 404](underlag/F1/06-deltagare01-resultat-99-404.png)
 
 #### Kontroll av F2
 
@@ -428,7 +432,13 @@ Testdatat visar att resultatet tillhör deltagare 02. `resultat-02` har `ownerId
 | [green-api-tester-2026-12-13.log](underlag/F1/green-api-tester-2026-12-13.log) | Utdata från API-testet efter ändringen: 73 godkända |
 | [dokumentationsunderlag-F1-F8.md](underlag/F1/dokumentationsunderlag-F1-F8.md) | Sammanställning av fynden, ändringen och kontrollerna |
 
-[TODO: Skärmbilder från min egen kontroll efter ändringen.]
+**Skärmbilder från min egen kontroll efter ändringen.** Jag tog bilderna i Chrome som deltagare 01 den 13 december 2026. De visar adressfältet, sidan och utvecklarverktygens nätverksvy. Fliken Headers, som visar token, är inte öppen på bilderna.
+
+| Bild | Adress | Inloggad som | Visar |
+|------|--------|--------------|-------|
+| [04-deltagare01-eget-resultat-01.png](underlag/F1/04-deltagare01-eget-resultat-01.png) | `/resultat/resultat-01` | Deltagare 01 | Det egna resultatet: Gräva guld, betyg VG och återkopplingen "Du jämförde lika stora grusprov …". I fliken Preview innehåller svaret `id: "resultat-01"` och `grade: "VG"`. |
+| [05-deltagare01-resultat-02-404.png](underlag/F1/05-deltagare01-resultat-02-404.png) | `/resultat/resultat-02` | Deltagare 01 | Sidan "Resultatet finns inte." med länken tillbaka till översikten. Sidhuvudet visar Deltagare 01 och **Logga ut**. I nätverksvyn ger `resultat-01` `200` och `resultat-02` `404`. |
+| [06-deltagare01-resultat-99-404.png](underlag/F1/06-deltagare01-resultat-99-404.png) | `/resultat/resultat-99` | Deltagare 01 | Samma sida som för `resultat-02`. I nätverksvyn ger `resultat-02` och tre anrop till `resultat-99` `404`, och alla fyra svaren är 0,2 kB. |
 
 ### F2: tester och loggar
 
